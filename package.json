@@ -30,6 +30,7 @@
     "@types/qrcode": "^1.5.5",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "jsqr": "^1.4.0",
     "typescript": "^5.9.3"
   }
 }

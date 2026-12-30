@@ -74,3 +74,21 @@ test('all module references and workshop sections are present',()=>{
  }
 })
 
+
+test('every project and guided check has an Indonesian and English version',()=>{
+ for(const t of tracks){
+  for(const text of [t.brief,t.review,...t.lessons.map(l=>l.work.guide)]){
+    assert.equal(text.split('|').length,2)
+    assert.ok(text.split('|').every(s=>s.trim().length>=20))
+  }
+ }
+})
+test('eight-module cybersecurity exam requires at least seven correct answers',()=>{
+ const t=tracks[5]
+ const records=t.lessons.map(l=>({check:l.work.check.key,lab:l.options[0],quiz:l.answers[0],exam:l.work.exam.key}))
+ records[0].exam='?'
+ assert.deepEqual(assess(t,records),{score:87,modules:8})
+ records[1].exam='?'
+ assert.equal(assess(t,records),null)
+})
+

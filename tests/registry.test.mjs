@@ -18,6 +18,11 @@ test('Postgres policies separate owners, public profiles and credentials',async(
  for(const name of ['schema','v2'])await db.exec(await fs.readFile(new URL('../supabase/'+name+'.sql',import.meta.url),'utf8'))
  const command="insert into credentials(owner_id,course,title,who,modules,score) values ($1,5,'Cybersecurity Fundamentals','Guest',8,100)"
  await db.exec('set role authenticated')
+ await db.query("insert into journeys(id,state) values ($1,'{}')",[id])
+ await assert.rejects(db.query("insert into journeys(id,state) values ($1,'{}')",[other]))
+ await db.query("insert into feedback(category,message,rating) values ('Content','Please review',4)")
+ assert.equal((await db.query('select * from feedback')).rows.length,0)
+ for(let i=1;i<=11;i++)assert.equal((await db.query('select take_tutor_credit() as ok')).rows[0].ok,i<=10)
  await assert.rejects(db.query(command,[id]))
  await db.query("insert into public_profiles(id,name,repos) values ($1,'Guest','[]')",[id])
  await assert.rejects(db.query("insert into public_profiles(id,name,repos) values ($1,'Other','[]')",[other]))

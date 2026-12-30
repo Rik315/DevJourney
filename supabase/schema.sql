@@ -1,4 +1,4 @@
--- Run once on a new Supabase project. No service key is used in the app.
+-- Run once on a new Supabase project. Then apply v2.sql. Keep service keys on the server.
 begin;
 create table public.journeys (
  id uuid primary key references auth.users(id) on delete cascade,

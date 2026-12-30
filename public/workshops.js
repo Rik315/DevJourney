@@ -298,3 +298,59 @@ for(let n=0;n<rows.length;n+=6){
 }
 })(window.tracks)
 
+
+;(function(tracks){
+const guidance=`
+0-0 Jumlahkan dulu banyak barang milik kedua pembeli. Kalikan dengan harga satuan dan tulis tanpa titik.|Combine both quantities, then multiply by the unit price. Omit separators.
+0-1 Uji nilai yang persis sama dengan batas. Di bawah dan di atasnya kedua operator sepakat.|At which input are the two operands equal? Both operators agree on either side.
+0-2 Mulai dari nol dan hentikan perulangan sebelum membaca angka ketiga.|Start at zero and stop before reading the third value.
+1-0 Bedakan teks yang dilihat pembaca dengan alamat yang dipakai browser saat tautan dipilih.|Separate the visible link text from the address the browser follows.
+1-1 Sisihkan jarak antarkolom dari 912 px. Bagikan sisanya menurut jumlah bagian fr.|Subtract the gap from 912 px. Divide what remains by the total number of fr units.
+1-2 page.tsx mengisi satu rute. Cari berkas yang membungkus children untuk beberapa rute. Sertakan ekstensi.|A page fills one route. Which file wraps children for several routes? Include the extension.
+2-0 Nol ditulis tanpa titik desimal, akhiran L atau tanda kutip. Ingat tipe bilangan bulat bawaan Kotlin untuk nilai kecil.|Zero has no decimal point, L suffix or quotes. Recall Kotlin’s default type for small whole numbers.
+2-1 Buat satu tanda tiap kali onClick dijalankan. Penggambaran ulang saja tidak menambah hitungan.|Mark each onClick call. Recomposition alone adds nothing.
+2-2 Bayangkan nama dan nomor berada pada dua baris berbeda. Row menata anak ke samping. Apa pasangannya?|Name and number appear on separate lines. Row lays children out horizontally. What is its counterpart?
+3-0 Cari objek yang menerima teks. Nama kelas Qt biasanya dimulai dengan Q.|Find the object receiving the text. Qt class names usually begin with Q.
+3-1 Bedakan efek menyimpan berkas dari nilai yang dikirim kembali oleh fungsi. Gunakan istilah Python.|Separate saving a file from the value returned to the caller. Use Python terminology.
+3-2 Hitung pengatur posisi vertikal dan horizontal saja. Tombol serta kolom teks adalah widget.|Count only the vertical and horizontal arrangements. Buttons and text fields are widgets.
+4-0 Gambar dua panah dari nama branch ke commit awal. Pindahkan hanya panah branch aktif.|Draw two arrows pointing to the initial commit. Move only the active branch.
+4-1 Hari ketujuh masih dalam batas. Geser kalender satu hari lagi.|Day seven is still allowed. Move forward one day.
+4-2 Stok negatif perlu dinaikkan sampai batas terendah. Nilai mutlak akan keliru menambah stok.|Clamp negative stock to its lower bound. Taking the absolute value would create inventory.
+5-0 Fokus pada siapa yang bisa membaca. Pilih huruf awal istilah bahasa Inggris untuk kerahasiaan.|Who can read the record? Enter the first letter of the English term for secrecy in the triad.
+5-1 Garisbawahi nama wilayah dalam surat tugas. Hitung wilayah yang disebut secara eksplisit.|Underline the locations expressly named in the assignment. Count just those branches.
+5-2 Bagi durasi di tengah malam. Tambahkan waktu dari pukul 22.00 ke tengah malam dan dari tengah malam ke pukul 10.00.|Split the interval at midnight. Add the hours before midnight to the hours after it.
+5-3 Hitung berkas daftar pengiriman yang ada sebelum langkah pengamanan diterapkan.|Count the shipping lists that exist before any safeguards are applied.
+5-4 Kelompokkan kedua rahasia berdasarkan apa yang diketahui, dimiliki, atau melekat pada seseorang.|Classify each secret as something you know, have or are. Count distinct categories.
+5-5 Ikuti dokumen selama perjalanan melalui jaringan, ketika disimpan, dan saat dibaca aplikasi.|Follow the document over the network, into storage and while the application reads it.
+5-6 Perangkat yang versinya tertinggal juga sudah diperiksa. Abaikan yang belum melapor.|Devices known to be out of date were also checked. Exclude those that have not reported.
+5-7 Gunakan waktu pembatasan akses sebagai titik akhir. Pemeriksaan berikutnya dilakukan belakangan.|Stop the clock when access is restricted. The subsequent review comes later.
+6-0 Tandai baris catatan yang diminta. Jumlah peringatan di antrean tidak menentukan panjang catatan.|Count the requested note fields separately from the number of queued alerts.
+6-1 WIB tujuh jam lebih cepat daripada UTC. Kurangi jamnya dan pertahankan menitnya.|WIB is seven hours ahead of UTC. Subtract hours and keep the minutes.
+6-2 Gunakan selisih dua cap waktu. Jangan ikut menghitung menit pertama sebagai satu menit penuh.|Subtract the timestamps. The initial instant is not a full minute.
+7-0 Hitung selisih waktu mulai dan berakhir pada surat izin, lalu kalikan jam dengan 60.|Find the length of the approved window in hours and multiply by 60.
+7-1 Buat satu baris per peran dan satu kolom per tindakan. Hitung semua sel di dalam tabel.|Draw one row per role and one column per action. Count the interior cells.
+7-2 Periksa apakah contoh sudah bisa dipahami dengan alias saja. Berapa identitas asli yang masih dibutuhkan?|If an alias preserves the example, how many real names are still necessary?
+8-0 Temukan label gateway. Hindari menyalin alamat laptop atau printer. Hapus bagian yang dimulai garis miring.|Locate the gateway label rather than the laptop or printer. Drop the slash and suffix.
+8-1 Ubah tiga menit menjadi detik sebelum menguranginya dari TTL awal.|Convert three minutes to seconds before subtracting from the original TTL.
+8-2 DNS mencari alamat. Pada urutan dalam contoh, tahap berikutnya membuat koneksi transport sebelum negosiasi keamanan.|DNS resolves a name. Which step establishes transport before the security negotiation here?
+9-0 Satu pengguna bisa menghasilkan lebih dari satu catatan. Hitung baris masukan sebelum pemetaan.|One user can produce several records. Count input rows before mapping.
+9-1 Pindahkan event di batas kanan jendela pertama ke jendela kedua. Saring berdasarkan akun.|Move the event at the first right boundary into the next window. Filter by account.
+9-2 Gunakan semua alert yang ditinjau sebagai penyebut. Kalikan pecahan dengan 100.|Divide relevant alerts by all alerts reviewed, then multiply by 100.
+10-0 Kelompokkan berdasarkan nomor mahasiswa. Nama boleh berulang.|Group by student number. Names may repeat.
+10-1 Nol adalah nilai yang tercatat. Cari baris dengan NULL.|Zero is a recorded grade. Find the rows with NULL.
+10-2 Hitung semua baris kelas A, kemudian kurangi dengan banyaknya nilai yang terisi.|Count class A rows and subtract the number with a recorded grade.
+11-0 Sepasang kurung menandai wadah. Hitung benda di dalamnya.|Brackets mark a container. Count items inside it.
+11-1 Baca bagian terakhir alamat di header Location. Abaikan angka status HTTP.|Read the final segment of the Location address. Ignore the HTTP status.
+12-0 Baca tiga posisi rwx dari kiri ke kanan. Pilih simbol di tengah.|Read rwx from left to right. Pick the middle symbol.
+12-1 Saring dulu berdasarkan nama unit, baru hitung barisnya. Waktu saja tidak menentukan sumber pesan.|Filter by unit name first, then count rows. Time alone does not identify a source.
+13-0 Hitung keanggotaan untuk Rio saja. Pisahkan jumlah grup dengan jumlah izin dalam grup.|Count only Rio’s memberships. A single group may grant multiple permissions.
+13-1 Pisahkan PC1 dan PC2 sebelum menghitung selisih waktu.|Separate PC1 from PC2 before calculating elapsed time.
+14-0 Bandingkan isi editor dengan snapshot saat git add. Pertanyaan ini meminta isi editor terakhir.|Compare the editor with the staged snapshot. Report the latest editor content.
+14-1 Dalam git push, nama remote mendahului nama branch. Abaikan opsi berawalan tanda hubung.|In git push, the remote comes before the branch. Skip options beginning with a dash.
+`.trim().split('\n')
+for(const line of guidance){
+ const [i,j]=line.split(' ')[0].split('-')
+ tracks[i].lessons[j].work.guide=line.slice(line.indexOf(' ')+1)
+}
+})(window.tracks)
+

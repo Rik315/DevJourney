@@ -18,7 +18,9 @@ test('home, first lab, quiz and no premature certificate',async({page})=>{
  await page.locator('[data-do=grade]').click()
  await expect(page.locator('dialog')).toContainText('Modul tuntas')
  await page.goto('/certificate/0')
- await expect(page.locator('h2')).toContainText('Koleksimu masih kosong')
+ await expect(page.locator('h2')).toContainText('Mulai dari satu kursus')
+ await expect(page.locator('.cert strong')).toHaveText('Nama Kamu')
+ await expect(page.locator('#qr')).toHaveCount(0)
 })
 test('mobile home and navigation',async({page})=>{
  await page.setViewportSize({width:390,height:844})
@@ -122,3 +124,92 @@ test('public registry fails closed without credentials',async({request})=>{
  expect((await request.get('/api/awards?id=DJ-00000000-0000-4000-8000-000000000000')).status()).toBe(503)
  expect((await request.post('/api/awards',{data:{}})).status()).toBe(403)
 })
+
+test('mobile profile, year of activity and pinned projects',async({page})=>{
+ await page.setViewportSize({width:375,height:812})
+ await page.goto('/profile')
+ await expect(page.locator('.calendar i')).toHaveCount(365)
+ await page.fill('[name=repo]','Rik315/DevJourney')
+ await page.click('#repo button')
+ await page.reload()
+ const pin=page.locator('a[href="https://github.com/Rik315/DevJourney"]')
+ await expect(pin).toBeVisible()
+ expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(375)
+ await page.click('[data-do="unpin:0"]')
+ await expect(pin).toHaveCount(0)
+})
+import jsQR from 'jsqr'
+test('issued QR decodes to canonical URL, verification reflects registry status (fixture)',async({page})=>{
+ const key='DJ-12345678-1234-4567-8123-123456789ABC'
+ const verifyUrl='https://devjourney.example/verify/'+key
+ const record={course:5,who:'Learner',title:'Cybersecurity Fundamentals',key,verifyUrl,modules:8,date:'2026-12-30',revoked:false}
+ // Supply an in-memory auth adapter. The actual Next QR encoder and UI still run.
+ await page.route('**/app.js',async route=>{
+  const src=await route.fetch()
+  await route.fulfill({response:src,body:await src.text()+`
+  const startWithFixture=window.mountJourney
+  const db={select(){return db},eq(){return db},maybeSingle(){return {data:null}}}
+  window.mountJourney=(root,_,qr)=>startWithFixture(root,{
+    auth:{getSession:async()=>({data:{session:{user:{id:'mock'},access_token:'fixture'}}})},from:()=>db
+  },qr)`})
+ })
+ let status=200
+ await page.route('**/api/awards*',route=>route.fulfill({status,json:route.request().url().includes('?')?record:[record]}))
+ await page.goto('/certificate/5')
+ await expect(page.locator('#qr')).toBeVisible()
+ const pixels=await page.locator('#qr').evaluate((img:HTMLImageElement)=>{
+   const canvas=document.createElement('canvas')
+   canvas.width=canvas.height=256
+   const ctx=canvas.getContext('2d')!
+   ctx.drawImage(img,0,0)
+   return Array.from(ctx.getImageData(0,0,256,256).data)
+ })
+ expect(jsQR(new Uint8ClampedArray(pixels),256,256)?.data).toBe(verifyUrl)
+ await page.click('a[href="/verify/'+key+'"]')
+ await expect(page.locator('#validity')).toContainText('Terverifikasi')
+ await expect(page.locator('#validity')).toContainText(record.title)
+ await expect(page.locator('#validity')).toContainText('8/8')
+ status=410
+ await page.reload()
+ await expect(page.locator('#validity')).toContainText('dicabut')
+})
+
+
+test('SIEM time boundary, SQL null filtering and project self-review',async({page})=>{
+ await page.goto('/learn/9-1')
+ await expect(page.locator('#trace')).toContainText('Jumlah event = 2')
+ await page.selectOption('#experiment','1')
+ await expect(page.locator('#trace')).toContainText('12:05 · A')
+ await expect(page.locator('#trace')).toContainText('Jumlah event = 1')
+ await page.fill('#knowledge input','3')
+ await page.click('#knowledge button')
+ await expect(page.locator('#explain')).toContainText('batas kanan')
+ await page.goto('/learn/10-1')
+ await page.selectOption('#experiment','2')
+ await expect(page.locator('#trace')).toHaveText('id 8 · score NULL')
+ await page.goto('/projects/9')
+ await page.fill('[data-project="9"]','A / 02:01 UTC')
+ await page.locator('details[open] details summary').click()
+ await expect(page.locator('details[open] details p')).toContainText('02.05')
+ await page.reload()
+ await expect(page.locator('[data-project="9"]')).toHaveValue('A / 02:01 UTC')
+})
+test('complete bilingual catalog renders on narrow screen',async({page})=>{
+ await page.setViewportSize({width:360,height:800})
+ await page.goto('/paths')
+ await expect(page.locator('.card')).toHaveCount(15)
+ const failures=await page.evaluate(()=>{
+  const errors:string[]=[]
+  for(let n=0;n<2;n++){
+   for(const course of (window as any).tracks)for(const lesson of course.lessons){
+    history.replaceState({},'', '/learn/'+lesson.id)
+    window.dispatchEvent(new PopStateEvent('popstate'))
+    if(!document.querySelector('#knowledge input')||document.documentElement.scrollWidth>360||document.querySelector('.prose')?.textContent?.includes('undefined|'))errors.push(lesson.id)
+   }
+   document.querySelector<HTMLButtonElement>('[data-do=lang]')!.click()
+  }
+  return errors
+ })
+ expect(failures).toEqual([])
+})
+

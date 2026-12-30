@@ -1,75 +1,70 @@
-# DevJourney
+# DevJourney 2.0 · beta 1
 
-**Learn. Build. Evolve.** Aplikasi belajar mandiri dari hemzstudio. Versi awal ini memuat 24 materi pengantar dalam 8 jalur. Bahasa Indonesia dan Inggris tersedia dari navigasi atas.
+Platform belajar mandiri berbahasa Indonesia dan Inggris dari hemzstudio. Beranda ada di `/`. Coba buka **Karier → SOC Analyst → Networking Fundamentals** untuk menelusuri satu jalur dari awal. Progres kursus yang sama berlaku di semua jalur.
 
-[Unduh ZIP branch pengembangan](https://github.com/Rik315/DevJourney/archive/refs/heads/feat/devjourney.zip) · [Riwayat pengujian](https://github.com/Rik315/DevJourney/actions)
+## Menjalankan di VS Code
 
-## Coba di Windows tanpa instalasi
+Gunakan Node.js 22.14 atau lebih baru. Buka terminal di folder hasil clone yang berisi `.git`. Jika sebelumnya sedang mengerjakan perubahan lain, simpan dahulu pekerjaanmu.
 
-1. Unduh ZIP, klik kanan dan pilih **Extract All**. Pertahankan susunan folder, terutama `public`.
-2. Buka `index.html` di Chrome atau Edge. Klik **Coba Demo** untuk satu pertanyaan, atau **Mulai Belajar** untuk membuat profil lokal.
-3. Pilih **Programming Fundamentals → Fungsi & nilai balik**. Baca contoh, kerjakan lab, lalu lulus kuis. Setiap kelulusan pertama memberi 100 XP, 10 gems dan satu sertifikat Aurora.
-4. Pada sertifikat, pilih **Cetak / simpan PDF**. Gunakan orientasi lanskap, aktifkan grafis latar belakang dan matikan header/footer browser jika perlu.
-
-Progres disimpan di localStorage pada browser dan alamat yang sama. Memindahkan folder atau membuka salinan baru bisa menghasilkan profil lokal terpisah. Gunakan **Dasbor → Pengaturan → JSON** untuk mengekspor data. Belum ada impor otomatis. Catatan, draf, dan nama pada ekspor bersifat pribadi. Jangan commit berkas ekspor.
-
-## Menjalankan Next.js
-
-Gunakan Node.js 22.14 atau lebih baru. Dari folder proyek, jalankan perintah berikut di terminal.
-
-```sh
-npm install
+```powershell
+git fetch origin
+git switch feat/devjourney-v2
+npm ci
 npm run dev
 ```
 
-Buka [localhost:3000](http://localhost:3000). Pada Next.js, rute menggunakan path seperti `/learn/0-0`. Versi tanpa server menggunakan hash seperti `#/learn/0-0`. Keduanya memakai berkas aplikasi yang sama. Halaman `/` selalu menampilkan beranda. Belum ada deployment publik.
+Buka [localhost:3000](http://localhost:3000) atau alamat yang dicetak Next.js. Jika branch lokal sudah ada, perbarui dengan `git pull --ff-only` setelah berpindah branch. Untuk berkas ZIP, ekstrak seluruh folder dan mulai dari `npm ci` di folder yang berisi package.json.
 
-| Bagian | Kemampuan pada rilis ini |
-|---|---|
-| Belajar | Jalur bebas, contoh, petunjuk, sumber, lab wajib, kuis, marka, catatan, laporan koreksi |
-| Playground | Konsol JavaScript, pratinjau HTML/CSS tanpa skrip, Python via Pyodide. Next.js menyajikan runtime lokal setelah instalasi npm. Versi index.html mengunduh runtime dari jsDelivr dan memerlukan internet |
-| Progres | Target harian, level, streak lokal berdasarkan kelulusan baru, peta aktivitas 28 hari, lencana, penukaran gems untuk warna aksen |
-| Proyek | Brief dan jurnal proyek mandiri per jalur. Tidak ada pemeriksaan proyek otomatis |
-| Sertifikat | Cetak ke PDF, ID unik, dan QR pada Next.js. ID hanya dicocokkan dengan profil yang sedang aktif |
-| Kritik dan saran | Tersimpan lokal dan bisa diekspor jika cloud belum dikonfigurasi. Dengan Supabase, tiket masuk ke pengelola |
-| Tutor | Petunjuk bawaan tanpa koneksi. Gemini opsional untuk pertanyaan terkait materi melalui API server |
+**Tanpa konfigurasi akun**, kamu bisa langsung belajar. Untuk demo ringan buka `index.html` bersama folder `public`. Penyimpanan file lokal bergantung pada browser. Playground Python versi file memerlukan internet. Versi Next.js menyiapkan Pyodide saat predev atau prebuild. Gunakan Next.js untuk menguji layanan server.
 
-## Sambungan opsional
+## Apa yang ada di beta ini
 
-Aplikasi bisa digunakan tanpa kredensial. Untuk mengaktifkan fitur server, salin `.env.example` menjadi `.env.local` lalu mulai ulang Next.js setelah mengisi variabel. Jangan mengunggah rahasia ke GitHub.
+- Delapan jalur karier, 15 kursus dan 46 modul. Baca [panduan kurikulum](docs/CURRICULUM.md) untuk cakupan dan sumber.
+- Contoh terurai, cek pemahaman, petunjuk khusus soal, empat lab kode JavaScript dan 42 latihan keputusan berbasis kasus. Ada juga diagram dan simulasi pada modul tertentu. Playground mencakup JavaScript, HTML/CSS dan Python.
+- Satu kuis per modul dan satu ujian akhir per kursus. Setiap soal akhir mewakili satu modul. Semua modul harus tuntas. Batas lulus 80% tanpa pembulatan ke atas. Untuk Cybersecurity Fundamentals perlu minimal 7 dari 8, untuk kursus 2 atau 3 modul semua jawaban harus benar.
+- Sertifikat Aurora Technology per kursus. Versi lokal dapat dicetak ke PDF dan tidak memiliki QR publik. QR hanya tersedia untuk kredensial terdaftar dengan alamat situs yang dikonfigurasi. Sertifikat menunjukkan penyelesaian belajar mandiri. Identitas peserta tidak diperiksa secara formal.
+- Catatan, bookmark, jurnal proyek dengan pembahasan, ekspor README, XP, streak, tema, kontrol gerak, kalender 365 hari dan kritik serta saran. Masukan tanpa koneksi Supabase disimpan di perangkat.
+- GitHub bersifat baca. Pengguna dapat menghubungkan akun, melihat kalender kontribusi dan hingga enam repo publik terakhir, menyematkan repo serta meninjau README sebelum membuat commit sendiri. Menuntaskan modul tidak membuat commit GitHub.
 
-1. Gunakan proyek Supabase baru. Jalankan [skema](supabase/schema.sql) satu kali lewat SQL Editor. Isikan URL dan publishable key ke dua variabel `NEXT_PUBLIC_SUPABASE_*`. Jangan gunakan service role.
-2. Aktifkan [email dan kata sandi](https://supabase.com/docs/guides/auth/passwords) atau [Google](https://supabase.com/docs/guides/auth/social-login/auth-google). Izinkan redirect ke `http://localhost:3000/login` dan URL produksi yang benar jika nanti dihosting. Buka `/login`. Profil akun dan profil lokal terpisah. Sinkronisasi memakai salinan profil terakhir, sehingga hindari mengedit profil yang sama di beberapa tab sekaligus.
-3. Untuk admin, tetapkan `app_metadata.role` ke `admin` hanya lewat administrasi tepercaya. Login ulang dan buka `/admin` untuk membaca dan menutup tiket. Pengguna biasa tidak mendapat hak baca tiket. Sebelum penggunaan publik, tambahkan proteksi spam dan kebijakan retensi data untuk formulir tamu.
-4. Untuk Journey AI, isikan `GEMINI_API_KEY` dan `GEMINI_MODEL` di sisi server sesuai [dokumentasi Gemini](https://ai.google.dev/gemini-api/docs/text-generation). Hanya judul, bahasa dan pertanyaan yang disampaikan ke penyedia. Jangan kirim rahasia. Batas aplikasi 10 permintaan per akun per hari. Tetapkan juga batas penggunaan di penyedia. Kuota gratis tidak dijamin.
-5. Untuk Vercel, pilih preset Next.js, gunakan branch pengembangan untuk preview dan atur variabel lingkungan sesuai kebutuhan. Pertahankan `main` sampai perubahan disetujui.
+## Penyimpanan dan perpindahan dari v1
 
-## Referensi dan batasan
+Profil tamu terikat pada browser dan origin. Masuk dengan akun membuka profil terpisah. Ekspor progres melalui Pengaturan sebelum berpindah perangkat atau menghapus data. Ekspor adalah arsip JSON, belum ada impor otomatis. Untuk sertifikat publik, belajar dari akun yang sama sejak awal.
 
-Materi ditulis mandiri dengan referensi yang dapat dibuka per pelajaran. Empat lab menguji fungsi JavaScript dan 20 lainnya berupa keputusan berdasarkan contoh kasus. Mobile dan desktop membahas konsep lewat simulasi, tanpa emulator atau SDK native. SOC dan White Hat memakai data fiktif untuk triase, desain kontrol, etika, dan pelaporan. Jalur ini merupakan pengantar, tanpa afiliasi, akreditasi, atau jaminan kelulusan ujian profesi.
+Jika memakai penyimpanan v1 pada origin dan profil yang sama, riwayat XP serta catatan dengan ID lama dipertahankan. Selesaikan cek, lab dan kuis v2 untuk membuka ujian. Sertifikat per materi lama tidak dikonversi menjadi bukti lulus satu kursus. Hindari membuka v1 dan v2 bersamaan untuk akun yang sama. Sinkronisasi menulis satu salinan profil, perubahan terakhir bisa menggantikan perubahan sebelumnya.
 
-- [CS50x](https://cs50.harvard.edu/x/), [MDN Curriculum](https://developer.mozilla.org/en-US/curriculum/core/), [Next.js App Router](https://nextjs.org/docs/app), [Pro Git](https://git-scm.com/book/en/v2)
-- [Android Basics with Compose](https://developer.android.com/courses/android-basics-compose/course), [Flutter](https://docs.flutter.dev/learn/pathway), [Qt for Python](https://doc.qt.io/qtforpython-6/tutorials/index.html)
-- [NIST CSF](https://www.nist.gov/cyberframework), [NICE](https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center), [SC-200](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200), [NIST SP 800-61r3](https://csrc.nist.gov/pubs/sp/800/61/r3/final), [OWASP Top 10](https://owasp.org/Top10/2025/)
+## Mengaktifkan layanan opsional
 
-Penilaian dan sertifikat berada di sisi klien untuk belajar mandiri, sehingga dapat diubah pemilik profil. Untuk kredensial publik perlu penilaian tepercaya di server dan registri independen. Editor menggunakan textarea, bukan IDE lengkap. Gunakan kode latihan sendiri saja. Worker memiliki batas waktu, tanpa batas memori terjamin. Fitur lanjutan seperti kurikulum penuh, ujian modul, editor multi-file, dan pengelolaan materi melalui admin masih di luar rilis ini.
+Salin `.env.example` ke `.env.local`. Jangan unggah rahasia ke repository. Biaya penyedia dan kuota tergantung pengaturan akun masing-masing. Semua latihan inti dapat dipakai tanpa kunci API berbayar.
 
-## Pengujian
+1. **Supabase**. Pada proyek baru jalankan [schema.sql](supabase/schema.sql) satu kali, lalu [v2.sql](supabase/v2.sql). Untuk database v1 yang sudah memakai schema.sql, buat cadangan dan jalankan hanya v2.sql. Uji dahulu di staging. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+2. **Login**. Aktifkan email dan provider Google atau GitHub yang dipakai. Pasang callback milik Supabase di masing-masing provider. Daftarkan URL aplikasi yang berakhir dengan `/login` pada daftar redirect Supabase, termasuk `http://localhost:3000/login` untuk pengembangan. Izinkan manual identity linking jika ingin memakai tombol Hubungkan GitHub. [Dokumentasi GitHub OAuth Supabase](https://supabase.com/docs/guides/auth/social-login/auth-github).
+3. **GitHub**. Masuk dengan GitHub untuk sinkronisasi awal. Jika izin tidak lagi tersedia, masuk ulang lewat GitHub. Ringkasan aktivitas tersimpan bersama progres privat. Profil publik opsional menampilkan salinan nama dan tautan proyek yang disematkan. Tarik publikasi untuk menghapus salinan atau terbitkan kembali setelah perubahan.
+4. **Registri**. Isi `SUPABASE_SERVICE_ROLE_KEY` hanya pada server dan `DEVJOURNEY_ORIGIN` dengan origin HTTPS publik persis tanpa garis miring akhir. Contoh format `https://belajar.example.org`. Gunakan domain yang stabil. Server menilai ulang bukti yang dikirim setelah peserta menyetujui publikasi. Pindai QR cetak dengan perangkat berbeda, periksa nama, kursus, tanggal, jumlah modul dan ID di `/verify/<ID>`. Gunakan [catatan keamanan](docs/SECURITY.md) untuk pengujian staging.
+5. **Tutor**. Isi `GEMINI_API_KEY` dan `GEMINI_MODEL` sesuai model yang tersedia di akun server. Pertanyaan dikirim ke Gemini. Jangan menyertakan rahasia atau data pribadi. Batas internal sepuluh permintaan per akun per hari database, termasuk percobaan setelah kuota diambil bila penyedia gagal. Petunjuk lokal selalu ada.
+6. **Admin**. Hanya administrator tepercaya yang boleh memberi `app_metadata.role` bernilai `admin` di Supabase. Tab Admin Studio membuka masukan pengguna. Jangan memakai metadata yang dapat diubah sendiri oleh pengguna untuk otorisasi.
 
-```sh
+Mulai ulang server setelah mengubah konfigurasi. Bangun ulang untuk perubahan variabel publik. Gunakan hosting dengan runtime Next.js dan HTTPS untuk registri dan tutor. Hosting HTML statis saja tidak menjalankan route API.
+
+## Pengujian pengembang
+
+Dalam lingkungan uji lokal tanpa kunci produksi, jalankan dari direktori proyek.
+
+```powershell
+npm ci
 npm test
 npm run build
 npx playwright install chromium
 npm run test:e2e
+npm audit --omit=dev
 ```
 
-Hentikan server dev sebelum pengujian browser. Playwright akan menjalankan server produksi pada port 3000. Gunakan lingkungan tanpa konfigurasi cloud untuk pengujian lokal. Tes Python memanfaatkan runtime dari paket npm yang disiapkan sebelum build. Fitur akun, pengiriman tiket cloud, dan respons Gemini perlu diuji terpisah dengan proyek uji dan kredensial sendiri.
+Kosongkan port 3000 sebelum Playwright. Tes membuat server produksi lokal sendiri. Variabel opsional `CHROMIUM_PATH` memilih executable Chromium lain. Tes QR memakai registri simulasi dan membaca kembali piksel dari gambar. Tes PostgreSQL menggunakan PGlite dengan peran uji. Keduanya belum menguji akun dan infrastruktur publik sesungguhnya.
 
-## Struktur
+## Struktur proyek
 
-- `app/` memuat shell Next.js dengan TypeScript dan endpoint tutor.
-- `public/courses.js` memuat materi, sumber, kasus dan kuis. Pertahankan ID materi yang sudah digunakan saat menambah konten.
-- `public/engine.js` mengelola skor dan runtime browser. `public/app.js` menangani navigasi, profil dan interaksi.
-- `public/art.js` menggambar pemandangan dan ikon. `public/journey.css` berisi tema, responsivitas, gerakan dan format cetak.
-- `supabase/` dan `tests/` memuat skema database dan pengujian.
+- `app/` memuat shell Next.js, API sertifikat dan tutor.
+- `public/courses.js`, `public/academy.js`, `public/workshops.js` memuat kurikulum, tugas dan pembahasan.
+- `public/app.js`, `engine.js`, `art.js`, `journey.css` di folder public mengatur interaksi dan tampilan.
+- `scripts/runtime.mjs` menyalin runtime dan membangun rubrik dari materi yang dilacak Git. Jalankan ulang dev atau build setelah mengganti materi.
+- `lib/grading.mjs` menilai jawaban untuk registri. Lihat [batas keamanan](docs/SECURITY.md) sebelum membuka pendaftaran publik.
 

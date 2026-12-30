@@ -7,6 +7,14 @@ const fields='key,course,title,who,date,modules,revoked'
 function reply(status:number, result:unknown=null){
  return Response.json(result,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
 }
+function siteOrigin(){
+ const value=process.env.DEVJOURNEY_ORIGIN
+ if(!value)return null
+ try{
+  const url=new URL(value)
+  return url.protocol==='https:'&&url.origin===value&&!/^(localhost|127\.|\[::1\])/.test(url.hostname)?value:null
+ }catch{return null}
+}
 function dbClient(){
  const url=process.env.NEXT_PUBLIC_SUPABASE_URL
  const key=process.env.SUPABASE_SERVICE_ROLE_KEY
@@ -36,14 +44,15 @@ export async function GET(req:Request){
   const uid=await owner(req,db)
   if(!uid)return reply(401)
   const {data,error}=await db.from('credentials').select(fields).eq('owner_id',uid)
-  return error?reply(503):reply(200,data)
+  const origin=siteOrigin()
+  return error?reply(503):reply(200,data.map(c=>({...c,verifyUrl:origin?origin+'/verify/'+c.key:null})))
  }catch{return reply(503)}
 }
 
 export async function POST(req:Request){
  try{
-  const origin=process.env.DEVJOURNEY_ORIGIN
-  if(!origin||!origin.startsWith('https://')||origin!==req.headers.get('origin'))return reply(403)
+  const origin=siteOrigin()
+  if(!origin||origin!==req.headers.get('origin'))return reply(403)
   if(!req.headers.get('content-type')?.startsWith('application/json'))return reply(415)
   const size=Number(req.headers.get('content-length'))
   if(!size||size>24000)return reply(413)

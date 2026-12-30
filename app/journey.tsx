@@ -28,7 +28,7 @@ export default function Journey(){
       if(cancelled) return
       stop = (window as any).mountJourney(root.current,client,async (text:string)=>{
         const qr = await import('qrcode')
-        return qr.toDataURL(text,{margin:2,width:256})
+        return qr.toDataURL(text,{margin:4,width:256})
       })
     }).catch(()=>{if(root.current) root.current.textContent='Gagal memuat aplikasi. Muat ulang halaman.'})
     return ()=>{cancelled=true; stop?.()}

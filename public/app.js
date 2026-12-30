@@ -2,10 +2,11 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  const {tracks,engine,art}=window,{blank,stats,finish,escape:E,today}=engine,{icon:I}=art
  const lessons=tracks.flatMap(t=>t.lessons),find=id=>lessons.find(l=>l.id===id)
  const local=!makeQR, careers=window.careers
+ let githubToken=null
  let registry=[], remote=null, cloudError=false
  const modules=t=>t.lessons.filter(l=>p.completed[l.id]).length
  const match=(x,y)=>typeof x==='string'&&x.trim().toLowerCase()===y.toLowerCase()
- const credential=t=>registry.find(c=>c.course===t.id)||p.awards[t.id]
+ const credential=t=>registry.find(c=>c.course===t.id)||(p.awards[t.id]?{...p.awards[t.id],public:false}:null)
  const rubric=l=>l.work
  const stamp=()=>{const d=today();if(!p.days.includes(d))p.days.push(d)}
  const authenticated=async()=>({Authorization:'Bearer '+(await cloud.auth.getSession()).data.session?.access_token})
@@ -75,7 +76,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  <div class="pitch">
  <small class="eyebrow"><i></i>${T('PLATFORM BELAJAR INTERAKTIF','INTERACTIVE LEARNING PLATFORM')}</small>
  <h1>${T('Belajar coding.','Learn to code.')}<br><em>${T('Naik level.','Level up.')}</em></h1>
- <p>${T('Dari baris kode pertama hingga proyek nyata. Pilih jalurmu, taklukkan lab, dan raih sertifikat di setiap langkah.','From your first line of code to real projects. Choose a path, solve hands-on labs and earn a certificate at every step.')}</p>
+ <p>${T('Dari baris kode pertama hingga proyek nyata. Pilih jalurmu, taklukkan lab, dan raih sertifikat setelah lulus ujian akhir.','From your first line of code to real projects. Choose a path, solve hands-on labs and earn a certificate after the final exam.')}</p>
  <div class="row">${link(p.name?'dashboard':'onboarding',T(p.name?'Lanjut Belajar':'Mulai Belajar',p.name?'Continue':'Start Learning')+I('arrow'),'primary')}${btn('demo',I('play',17)+T('Coba Demo','Try Demo'),'glass')}</div>
  <div class="facts">${tags('map',T('8 karier','8 careers'))}${tags('lab',T('46 lab','46 labs'))}${tags('badge',T('Sertifikat','Certificates'))}</div>
  </div></div></section>
@@ -123,10 +124,13 @@ function profile(){
 }
 function dashboard(){
  if(!p.name)return profile()
- const s=stats(p),next=(p.last&&!p.completed[p.last]&&find(p.last))||tracks[p.focus].lessons.find(l=>!p.completed[l.id])||lessons.find(l=>!p.completed[l.id])
+ const focused=tracks[p.focus]||tracks[0]
+ const ready=t=>!credential(t)&&modules(t)===t.lessons.length
+ const examDue=ready(focused)?focused:tracks.find(ready)
+ const s=stats(p),next=(p.last&&!p.completed[p.last]&&find(p.last))||focused.lessons.find(l=>!p.completed[l.id])||lessons.find(l=>!p.completed[l.id])
  return `${title(user?'CLOUD':'LOCAL',T('Halo, ','Hello, ')+E(p.name)+'!')}<div class="grid stats">${[['bolt',s.xp,'XP'],['flame',s.streak,T('Hari beruntun','Day streak')],['gem',s.gems,'Gems'],['badge',tracks.filter(t=>credential(t)).length,T('Sertifikat','Certificates')]].map(([i,v,l])=>`<section class="panel">${I(i,24)}<h2>${v}</h2>${l}</section>`).join('')}</div>
- <div class="split"><div class="panel"><small>LEVEL ${s.level} / ${['Beginner','Explorer','Builder','Developer','Specialist','Expert','Master'][Math.min(6,s.level-1)]}</small><progress max="400" value="${s.xp%400}"></progress>${next?`<h2>${L(next.title)}</h2><p>${tracks[next.track].name}</p>${link('learn/'+next.id,T('Lanjut belajar','Continue')+I('arrow'),'primary')}`:`<h2>${T('Semua materi selesai','All lessons completed')}</h2>`}</div>
- <div class="panel"><small>${T('MISI HARI INI','DAILY QUEST')}</small><h2>${s.daily} / ${p.target}</h2><p>${T('Materi selesai hari ini','Lessons completed today')}</p><progress max="${p.target}" value="${s.daily}"></progress><div class="row">${link('rewards',I('cup')+' Rewards','soft')}${link('settings',T('Pengaturan','Settings'),'soft')}</div></div></div>
+ <div class="split"><div class="panel"><small>LEVEL ${s.level} / ${['Beginner','Explorer','Builder','Developer','Specialist','Expert','Master'][Math.min(6,s.level-1)]}</small><progress max="400" value="${s.xp%400}"></progress>${examDue?`<h2>${examDue.name}</h2>${link('exam/'+examDue.id,T('Ikuti ujian akhir','Take final exam')+I('arrow'),'primary')}`:next?`<h2>${L(next.title)}</h2><p>${tracks[next.track].name}</p>${link('learn/'+next.id,T('Lanjut belajar','Continue')+I('arrow'),'primary')}`:`<h2>${T('Semua materi selesai','All lessons completed')}</h2>`}</div>
+ <div class="panel"><small>${T('MISI HARI INI','DAILY QUEST')}</small><h2>${s.daily} / ${Number(p.target)||1}</h2><p>${T('Materi selesai hari ini','Lessons completed today')}</p><progress max="${Number(p.target)||1}" value="${s.daily}"></progress><div class="row">${link('rewards',I('cup')+' Rewards','soft')}${link('settings',T('Pengaturan','Settings'),'soft')}</div></div></div>
  <div class="row filters">${link('profile',I('user')+T('Profil','Profile'),'soft')}${link('careers',I('map')+T('Karier','Careers'),'soft')}${user?.app_metadata?.role==='admin'?link('admin','Admin Studio','soft'):''}${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
  <section class="panel"><small>${T('AKTIVITAS 28 HARI','28-DAY ACTIVITY')}</small><div class="heat">${Array.from({length:28},(_,i)=>{let d=new Date;d.setDate(d.getDate()+i-27);return `<i title="${today(d)}" class="${p.days.includes(today(d))?'hit':''}"></i>`}).join('')}</div>${tracks.map(t=>`<div class="row spread"><span>${t.name}</span><progress max="${t.lessons.length}" value="${t.lessons.filter(l=>p.completed[l.id]).length}"></progress></div>`).join('')}</section>`
 }
@@ -139,13 +143,13 @@ function notebook(){
  return title('DASHBOARD',T('Catatan & marka','Notes & bookmarks'))+(lessons.filter(l=>p.notes[l.id]||p.favorites.includes(l.id)).map(l=>link('learn/'+l.id,`<h3>${p.favorites.includes(l.id)?I('star'):''} ${L(l.title)}</h3><p>${E(p.notes[l.id])}</p>`,'panel note')).join('')||link('paths',T('Buka materi untuk menambahkan catatan','Open a lesson to add notes')+I('arrow'),'accent'))
 }
 function projects(){
- return title('PORTFOLIO',T('Proyek mandiri','Independent projects'),T('Simpan rancangan, hasil, dan tautan proyek.','Save your plans, findings and project links.'))+tracks.map(t=>`<details ${String(t.id)===id?'open':''}><summary>${t.name}${p.projects[t.id]?' •':''}</summary><p>${L(t.project)}</p><textarea aria-label="${t.name}" data-project="${t.id}">${E(p.projects[t.id])}</textarea><div class="row">${btn('readme:'+t.id,I('down')+' README.md')}${repoAnchor(p.repos[t.id])}<a class="soft" href="https://github.com/new" target="_blank" rel="noreferrer">GitHub ${I('up')}</a></div></details>`).join('')
+ return title('PORTFOLIO',T('Proyek mandiri','Independent projects'),T('Simpan rancangan, hasil, dan tautan proyek.','Save your plans, findings and project links.'))+tracks.map(t=>`<details ${String(t.id)===id?'open':''}><summary>${t.name}${p.projects[t.id]?' •':''}</summary><p>${L(t.project)}</p><div class="focus"><small>${T('SKENARIO LATIHAN','PROJECT BRIEF')}</small><p>${E(L(t.brief))}</p></div><p>${T('Tulis hasil dan alasanmu sebelum membuka pembahasan.','Record your findings and reasoning before opening the review.')}</p><textarea aria-label="${t.name}" data-project="${t.id}">${E(p.projects[t.id])}</textarea><details><summary>${T('Periksa hasil proyek','Review your work')}</summary><p>${E(L(t.review))}</p></details><div class="row">${btn('readme:'+t.id,I('down')+' README.md')}${repoAnchor(p.repos[t.id])}<a class="soft" href="https://github.com/new" target="_blank" rel="noreferrer">GitHub ${I('up')}</a></div></details>`).join('')
 }
 function sample(c,l){
  return `<div class="cert"><div class="row spread"><b>Dev<span>Journey</span></b><svg width="9%" viewBox="0 0 54 30" stroke="white" stroke-width="4" fill="none"><path d="M3 2v26M3 15h17M20 2v26M51 4H35L29 10l19 10-5 6H27"/></svg></div>
  <div class="certTitle">Certificate of Completion</div>
  <div>This certificate is awarded to</div><strong>${c?E(c.who):T('Nama Kamu','Your Name')}</strong>
- <div>For completing the course and its final assessment</div><b>${l?E(l.name):'Programming Fundamentals'}</b><hr><div class="row spread"><div>${c?E(c.key)+' · '+E(c.date):'PREVIEW'}<br>${c&&!c.public?T('Catatan lokal · Tidak terdaftar','Local record · Unregistered'):'Issued by hemzstudio · DevJourney'}</div>${c?.public&&makeQR?'<img id="qr" alt="QR" hidden>':''}</div></div>`
+ <div>For completing the course and its final assessment</div><b>${l?E(l.name):'Programming Fundamentals'}</b><hr><div class="row spread"><div>${c?E(c.key)+' · '+E(c.date):'PREVIEW'}<br>${c&&!c.public?T('Catatan lokal · Tidak terdaftar','Local record · Unregistered'):'Issued by hemzstudio · DevJourney'}</div>${c?.public&&c.verifyUrl&&makeQR?'<img id="qr" alt="QR" hidden>':''}</div></div>`
 }
 function feedback(){
  return `<div class="compact">${title('HEMZSTUDIO',T('Kritik dan saran','Feedback'),cloud?T('Masukan dikirim ke pengelola DevJourney.','Feedback goes to the DevJourney team.'):T('Mode lokal menyimpan masukan di browser. Unduh salinan untuk dibagikan ke pengelola.','Local mode keeps feedback in this browser. Download a copy to share with the maintainer.'))}
@@ -165,6 +169,7 @@ function modal(html){
 }
 function input(e){
  const el=e.target
+ if(el.id==='experiment'){$('#trace').textContent=trace(+el.value);return}
  if(el.id==='simulate'){$('#live').textContent=simulation(+el.value);return}
  if(el.id==='demoRange'){$('#num').textContent=el.value;$('#sum').textContent=(el.value*20)+' XP';return}
  if(el.id==='note')p.notes[id]=el.value
@@ -194,6 +199,7 @@ async function submit(e){
    Object.assign(p,{name:values.name.trim(),focus,target:+values.target});save()
    if(pending){const back=pending;pending='';go(back)}else go('dashboard')
   }else if(form.id==='auth'){
+   sessionStorage.removeItem('dj:oauth')
    const signup=button?.value==='signup'
    const {data,error}=signup?await cloud.auth.signUp({...values,options:{emailRedirectTo:location.origin+'/login'}}):await cloud.auth.signInWithPassword(values)
    if(error)throw error
@@ -298,14 +304,15 @@ async function click(e){
    }
    p.skin=+arg;save();render(true);break
  case 'github': case 'google':{
-   const {error}=await cloud.auth.signInWithOAuth({provider:op,scopes:op==='github'?'read:user user:email':undefined,options:{redirectTo:location.origin+'/login'}})
+   sessionStorage.setItem('dj:oauth',op)
+   const {error}=await cloud.auth.signInWithOAuth({provider:op,options:{scopes:op==='github'?'read:user user:email':undefined,redirectTo:location.origin+'/login'}})
    if(error)throw error;break
  }
- case 'logout':save();await queue;await cloud.auth.signOut();location.assign('/');break
+ case 'logout':sessionStorage.removeItem('dj:oauth');githubToken=null;save();await queue;await cloud.auth.signOut();location.assign('/');break
  case 'tickets':{
    const {data,error}=await cloud.from('feedback').select('*').order('created_at',{ascending:false}).limit(80)
    if(error)throw error
-   $('#tickets').innerHTML=data.map(t=>`<article class="panel"><small>${E(t.category)} / ${E(t.lesson)} / ${t.rating} / ${E(t.status)}</small><p>${E(t.message)}</p><p>${E(t.email)}</p>${t.status==='open'?btn('resolve:'+t.id,'Resolve'):''}</article>`).join('')||T('Tidak ada tiket yang dapat diakses.','No accessible tickets.')
+   $('#tickets').innerHTML=data.map(t=>`<article class="panel"><small>${E(t.category)} / ${E(t.lesson)} / ${Number(t.rating)} / ${E(t.status)}</small><p>${E(t.message)}</p><p>${E(t.email)}</p>${t.status==='open'?btn('resolve:'+t.id,'Resolve'):''}</article>`).join('')||T('Tidak ada tiket yang dapat diakses.','No accessible tickets.')
    break
  }
  case 'resolve':{
@@ -360,7 +367,7 @@ function learn(){
   body+=`<p class="lead">${E(parts.shift())}</p><div class="focus"><small>${T('TUJUAN PRAKTIK','PRACTICE GOAL')}</small><p>${E(L(l.task))}</p></div>
   <h3>${T('Memahami konsep','Understand the concept')}</h3><p>${E(L(l.concept))}</p><p>${E(parts.shift())}</p>
   <h3>${T('Contoh untuk ditelusuri','Worked example')}</h3><pre>${E(l.example)}</pre>
-  ${interactive(l)}
+  ${interactive(l)}${experiment()}
   ${parts.map(x=>`<p>${E(x)}</p>`).join('')}
   <form id="knowledge" class="focus"><small>KNOWLEDGE CHECK</small><p>${E(L(w.check.prompt))}</p><label>${T('Jawaban singkat','Short answer')}<input name="value" maxlength="80" required autocomplete="off" value="${E(p.checks[id]||'')}"></label><button class="soft">${T('Cek jawaban','Check answer')}</button><div id="explain" role="status">${p.checks[id]?T('Tuntas','Complete'):''}</div></form>
   <details><summary>${T('Referensi dan versi','Source and version')}</summary><a class="accent" href="${l.source}" target="_blank" rel="noreferrer">${E(new URL(l.source).hostname)} ${I('up',16)}</a><p>v2.0 · 30 Dec 2026 · ${T('Ulasan pengajar independen masih diperlukan.','Independent educator review pending.')}</p></details>
@@ -377,6 +384,40 @@ function learn(){
  <section class="panel"><h3>${I('spark')} Journey AI</h3>${btn('hint',T('Petunjuk mandiri','Study hint'))}${user?`<form id="ai"><label>${T('Tanya Gemini tanpa data pribadi','Ask Gemini without personal data')}<textarea name="question" required maxlength="800"></textarea></label><button class="soft">${T('Kirim','Send')}</button></form><p id="reply"></p>`:''}</section>
  ${link('feedback/'+id,T('Laporkan kesalahan materi','Report an issue'),'accent')}</aside></div>`
 }
+function experiment(){
+ const config={
+ '8-0':[T('Tujuan dari 10.1.2.8/24','Destination from 10.1.2.8/24'),['10.1.2.30','10.1.3.30','10.1.20.30']],
+ '8-1':[T('Waktu permintaan','Request time'),['09:00','09:01','09:02','09:03','09:04','09:05']],
+ '8-2':[T('Bukti terakhir','Last observation'),['DNS error','TCP timeout','TLS error','HTTP 404','HTTP 503']],
+ '9-0':[T('Kolom pencarian','Search field'),['principal','username','normalized.user']],
+ '9-1':[T('Filter per akun dan waktu','Filter by account and time'),['A · [12:00, 12:05)','A · [12:05, 12:10)','B · [12:00, 12:05)','B · [12:05, 12:10)']],
+ '10-0':[T('Hubungkan dengan student_id','Join on student_id'),['7','8']],
+ '10-1':['WHERE',['score >= 75','score < 75','score IS NULL','score IS NOT NULL']],
+ '10-2':['GROUP BY class',['COUNT(*)','COUNT(score)','AVG(score)']]
+ }[id]
+ if(!config)return ''
+ return `<section class="focus"><small>${T('COBA UBAH SATU HAL','CHANGE ONE VARIABLE')}</small><label>${config[0]}<select id="experiment">${config[1].map((s,i)=>`<option value="${i}">${E(s)}</option>`).join('')}</select></label><pre id="trace" aria-live="polite">${E(trace(0))}</pre></section>`
+}
+function trace(i){
+ switch(id){
+ case '8-0':return (i?'10.1.2.8 → 10.1.2.1 → … → 10.1.'+(i===1?3:20)+'.30':'10.1.2.8 → 10.1.2.30')+'\n'+(i?T('Prefiks berbeda. Gunakan gateway bila tidak ada rute lebih spesifik.','Different prefix. Use the gateway unless a more specific route exists.'):T('Prefiks sama. Kirim lewat jaringan lokal.','Same prefix. Deliver locally.'))
+ case '8-1':return i<5?'192.0.2.8 · '+(300-i*60)+' s\n'+T('Alamat masih tersimpan di cache.','Cached address is still fresh.'):T('TTL habis. Jika diminta lagi, resolver dapat mengambil 192.0.2.9.','TTL expired. A fresh lookup can return 192.0.2.9.')
+ case '8-2':return [T('Belum mendapat alamat tujuan.','No destination address yet.'),T('Alamat ditemukan. Koneksi belum terbentuk.','Resolved the address. Connection not established.'),T('TCP berhasil. Negosiasi TLS gagal.','TCP succeeded. TLS negotiation failed.'),T('HTTP menjawab. Periksa alamat halaman.','HTTP answered. Review the resource path.'),T('HTTP menjawab. Layanan sementara tidak tersedia.','HTTP answered. Service temporarily unavailable.')][i]
+ case '9-0':return ['Mail → sari','Portal → sari','Mail → sari\nPortal → sari'][i]+'\n'+T('Jumlah event','Event count')+' = '+(i===2?2:1)
+ case '9-1':{
+  const start=i%2*5,who=i<2?'A':'B'
+  const rows=[[0,'A'],[2,'B'],[4,'A'],[5,'A']].filter(([m,a])=>a===who&&m>=start&&m<start+5)
+  return [...rows.map(([m,a])=>'12:0'+m+' · '+a),T('Jumlah event','Event count')+' = '+rows.length].join('\n')
+ }
+ case '10-0':return i?'8 · Ana → course_id 3':'7 · Ana → '+T('tidak ada pendaftaran','no registrations')
+ case '10-1':{
+  const rows=[[7,80],[8,null],[9,72]].filter(([,v])=>[v!==null&&v>=75,v!==null&&v<75,v===null,v!==null][i])
+  return rows.map(([k,v])=>'id '+k+' · score '+(v??'NULL')).join('\n')
+ }
+ case '10-2':return ['A → 3\nB → 1','A → 2\nB → 1','A → (80 + 90) / 2 = 85\nB → 75'][i]
+ }
+}
+
 function interactive(l){
  const flows={'8-0':['Laptop','Gateway','Server'],'8-1':['09:00 · 300 s','09:03 · 120 s','09:05 · 0 s'],'8-2':['DNS','TCP','TLS','HTTP'],'6-1':['09:10 WIB','02:10 UTC','02:14 UTC'],'5-7':['14:00','14:05','14:12'],'14-0':['Working tree','Index','Commit'],'0-2':['0','+8','−3','+2','= 7'],'1-2':['app','produk','baru','page.tsx']}
  const seq=flows[l.id]
@@ -421,16 +462,16 @@ function certificates(){
 function certificate(){
  const t=tracks[id]
  if(!t?.lessons||!credential(t))return certificates()
- const c=credential(t),url=location.origin+'/verify/'+encodeURIComponent(c.key)
+ const c=credential(t),url=c.verifyUrl
  if(c.revoked)return title('HEMZSTUDIO',T('Sertifikat dicabut','Revoked credential'))
  return `<div class="award">${sample(c,t)}<p>${T('Bukti penyelesaian kursus internal hemzstudio. Tidak terakreditasi.','Internal completion record issued by hemzstudio. Not accredited.')}</p>
- <div class="row">${btn('print',I('down')+T('Cetak / PDF','Print / PDF'),'primary')}${c.public?link('verify/'+c.key,T('Verifikasi','Verify'),'soft')+`<a class="soft" target="_blank" rel="noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">LinkedIn ${I('up',16)}</a>`:link('dashboard',T('Dasbor','Dashboard'),'soft')}</div>
+ <div class="row">${btn('print',I('down')+T('Cetak / PDF','Print / PDF'),'primary')}${c.public&&url?link('verify/'+c.key,T('Verifikasi','Verify'),'soft')+`<a class="soft" target="_blank" rel="noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">LinkedIn ${I('up',16)}</a>`:link('dashboard',T('Dasbor','Dashboard'),'soft')}</div>
  ${!c.public?`<p>${T('Versi lokal tidak memiliki QR publik. Penerbitan publik memerlukan akun, validasi server dan situs HTTPS yang dapat dijangkau.','Local records have no public QR. Publication requires an account, server validation and reachable HTTPS hosting.')}</p>${user?`<form class="panel" id="issue"><label><input type="checkbox" name="allow" required> ${T('Saya setuju nama, kursus, ID dan tanggal dapat dibaca siapa pun yang memiliki tautan. Nilai tetap privat.','I agree that my name, course, ID and date will be visible to anyone with the link. Scores remain private.')}</label><button class="primary">${T('Validasi dan terbitkan','Validate and issue')}</button></form>`:''}`:''}</div>`
 }
 async function qr(){
  const img=$('#qr')
  if(!img||!makeQR)return
- try{img.src=await makeQR(location.origin+'/verify/'+encodeURIComponent(credential(tracks[id]).key));await img.decode();img.hidden=false}catch{show(T('QR gagal dimuat. Gunakan ID.','QR unavailable. Use ID.'))}
+ try{img.src=await makeQR(credential(tracks[id]).verifyUrl);await img.decode();img.hidden=false}catch{show(T('QR gagal dimuat. Gunakan ID.','QR unavailable. Use ID.'))}
 }
 function verification(){
  return title('HEMZSTUDIO / DEVJOURNEY',T('Verifikasi sertifikat','Certificate verification'))+
@@ -446,7 +487,7 @@ async function verify(){
   if(r.status===410){box.textContent=T('Sertifikat dicabut.','Certificate revoked.');return}
   if(!r.ok)throw Error()
   const c=await r.json()
-  box.innerHTML=`<hr><h2 class="good">${I('shield',29)} ${T('Terverifikasi','Verified')}</h2><h3>${E(c.who)}</h3><p>${E(c.title)}</p><small>${E(c.key)} · ${E(c.date)}</small><p>${c.modules}/${c.modules} ${T('modul selesai · Ujian akhir lulus','modules completed · Passed final exam')}</p><p>${T('Bukti belajar mandiri, tanpa akreditasi industri.','Self-study credential without industry accreditation.')}</p>`
+  box.innerHTML=`<hr><h2 class="good">${I('shield',29)} ${T('Terverifikasi','Verified')}</h2><h3>${E(c.who)}</h3><p>${E(c.title)}</p><small>${E(c.key)} · ${E(c.date)}</small><p>${Number(c.modules)}/${Number(c.modules)} ${T('modul selesai · Ujian akhir lulus','modules completed · Passed final exam')}</p><p>${T('Bukti belajar mandiri, tanpa akreditasi industri.','Self-study credential without industry accreditation.')}</p>`
  }catch{box.textContent=T('Registri tidak tersedia. Status belum dapat dipastikan.','Registry unavailable. Status unknown.')}
 }
 async function loadRegistry(){
@@ -463,7 +504,7 @@ async function handleForm(form,v){
    p.checks[id]=v.value;stamp();save()
    $('#afterCheck').innerHTML=btn('stage:1',T('Masuk lab','Start lab')+I('arrow'),'primary')
   }
-  $('#explain').textContent=correct?T('Tepat. Lanjutkan ke lab.','Correct. Continue to the lab.'):T('Belum tepat. Periksa satuan, urutan kejadian atau istilah pada contoh.','Check the units, sequence or term in the example.')
+  $('#explain').textContent=correct?T('Tepat. Lanjutkan ke lab.','Correct. Continue to the lab.'):T('Belum tepat. ','Try again. ')+L(current.work.guide)
   return true
  }
  if(form.id==='final'){
@@ -497,7 +538,7 @@ async function handleForm(form,v){
  return false
 }
 function calendar(entries,green=false){
- const end=new Date(),start=new Date()
+ const end=new Date(),start=new Date(end)
  start.setDate(end.getDate()-364)
  const days=[]
  for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
@@ -510,11 +551,11 @@ function learner(){
  const daily={}
  for(const d of p.days)daily[d]=1
  for(const d of Object.values(p.done))daily[d.date]=(daily[d.date]||0)+1
- return title('DEVJOURNEY',E(p.name||T('Pengguna lokal','Local learner')))+`<div class="row">${link('dashboard',T('Dasbor','Dashboard'),'soft')}${link('settings',T('Pengaturan','Settings'),'soft')}${user?btn('shareProfile',p.shared?T('Jadikan privat','Make private'):T('Publikasikan profil','Publish profile')):''}${p.shared&&user?link('member/'+user.id,T('Lihat publik','Public view'),'accent'):''}</div>
+ return title('DEVJOURNEY',E(p.name||T('Pengguna lokal','Local learner')))+`<div class="row">${link('dashboard',T('Dasbor','Dashboard'),'soft')}${link('settings',T('Pengaturan','Settings'),'soft')}${user?btn('shareProfile',p.shared?T('Tarik publikasi','Unpublish'):T('Publikasikan profil','Publish profile')):''}${p.shared&&user?link('member/'+user.id,T('Lihat publik','Public view'),'accent')+'<p>'+T('Tarik publikasi dan terbitkan kembali untuk membagikan perubahan.','Unpublish and publish again to share changes.')+'</p>':''}</div>
  <section class="panel activity"><h3>${T('Aktivitas belajar','Study activity')}</h3><p>${T('Satu poin per hari aktif ditambah modul baru yang selesai.','One point per active day plus newly finished modules.')}</p>${calendar(daily)}</section>
  <section class="panel activity"><h3>GitHub ${p.github?' · @'+E(p.github.login):''}</h3>${p.github?calendar(p.github.days,true)+`<p>${T('Sinkronisasi terakhir','Last sync')} · ${E(p.github.date)}</p><div class="row">${p.github.repos.map(repo=>repoAnchor(repo)).join('')}</div>`:`<p>${T('Hubungkan akun untuk melihat kontribusi GitHub. Kalender hanya muncul setelah data berhasil dimuat.','Connect to show your GitHub contributions. The calendar appears after a successful sync.')}</p>`}
  <div class="row">${cloud?user?btn('sync',T('Sinkronkan','Sync'))+btn('connect',T('Hubungkan GitHub','Connect GitHub')):link('login',T('Masuk dengan GitHub','Sign in with GitHub'),'soft'):T('OAuth tersedia pada server dengan Supabase.','OAuth requires a Supabase server.')}</div></section>
- <section class="panel activity"><h3>${T('Proyek pilihan','Pinned projects')}</h3><div class="row">${Object.values(p.repos).map(repoAnchor).join('')}</div><p>${T('Hubungkan repository milikmu. Buat commit di GitHub setelah meninjau perubahan.','Link a repository you control. Commit on GitHub after reviewing your changes.')}</p>
+ <section class="panel activity"><h3>${T('Proyek pilihan','Pinned projects')}</h3><div class="row">${Object.entries(p.repos).map(([i,r])=>repoAnchor(r)+btn('unpin:'+Number(i),T('Lepas','Unpin'))).join('')}</div><p>${T('Hubungkan repository milikmu. Buat commit di GitHub setelah meninjau perubahan.','Link a repository you control. Commit on GitHub after reviewing your changes.')}</p>
  <form id="repo"><select name="course" aria-label="Course">${tracks.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><input name="repo" required placeholder="owner/repository" aria-label="Repository"><button class="soft">${T('Sematkan','Pin')}</button></form>
  ${link('projects',T('Jurnal & README','Journal & README'),'accent')}</section>`
 }
@@ -523,11 +564,12 @@ function repoAnchor(repo){
 }
 async function syncGitHub(){
  const {data}=await cloud.auth.getSession()
- const token=data.session?.provider_token
- if(!token||data.session?.user?.app_metadata?.provider!=='github')return false
- const res=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({query:`query { viewer { login contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } repositories(first:6,privacy:PUBLIC,ownerAffiliations:[OWNER],orderBy:{field:UPDATED_AT,direction:DESC}){ nodes{nameWithOwner} } } }`})})
+ const token=githubToken
+ const identity=data.session?.user?.identities?.find(i=>i.provider==='github')
+ if(!token||!identity||data.session.user.id!==user.id)return false
+ const res=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({query:`query { viewer { databaseId login contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } repositories(first:6,privacy:PUBLIC,ownerAffiliations:[OWNER],orderBy:{field:UPDATED_AT,direction:DESC}){ nodes{nameWithOwner} } } }`})})
  const v=(await res.json())?.data?.viewer
- if(!res.ok||!v?.contributionsCollection?.contributionCalendar)return false
+ if(!res.ok||!v?.contributionsCollection?.contributionCalendar||!v.databaseId||String(v.databaseId)!==String(identity.id))return false
  const days={}
  for(const w of v.contributionsCollection.contributionCalendar.weeks)for(const d of w.contributionDays)days[d.date]=d.contributionCount
  p.github={login:v.login,repos:v.repositories.nodes.map(x=>x.nameWithOwner),date:today(),days}
@@ -541,6 +583,9 @@ async function member(){
  el.innerHTML=data?`<h1>${E(data.name)}</h1><div class="row">${data.repos.map(repoAnchor).join('')}</div>`:T('Profil privat atau tidak tersedia','Private or unavailable')
 }
 async function processAction(op,arg,target){
+ if(op==='unpin'){
+  delete p.repos[arg];save();render(true);return true
+ }
  if(op==='shareProfile'&&user){
   if(!p.shared&&!confirm(T('Publikasikan nama dan tautan proyek yang disematkan?','Make name and pinned repository links public?')))return true
   const table=cloud.from('public_profiles')
@@ -554,13 +599,14 @@ async function processAction(op,arg,target){
   return true
  }
  if(op==='connect'){
+  sessionStorage.setItem('dj:oauth','github')
   const {error}=await cloud.auth.linkIdentity({provider:'github',options:{scopes:'read:user user:email',redirectTo:location.origin+'/login'}})
   if(error)throw error
   return true
  }
  if(op==='readme'){
   const t=tracks[arg],anchor=document.createElement('a')
-  const text='# '+t.name+'\n\n'+L(t.project)+'\n\n'+(p.projects[arg]||'')+'\n'
+  const text='# '+t.name+'\n\n'+L(t.project)+'\n\n'+L(t.brief)+'\n\n'+(p.projects[arg]||'')+'\n'
   anchor.href=URL.createObjectURL(new Blob([text],{type:'text/markdown'}))
   anchor.download='README.md';anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);return true
  }
@@ -582,6 +628,10 @@ async function processAction(op,arg,target){
    try{
     const {data}=await cloud.auth.getSession()
     user=data.session?.user
+    if(!closed&&location.pathname==='/login'){
+      if(sessionStorage.getItem('dj:oauth')==='github')githubToken=data.session?.provider_token
+      sessionStorage.removeItem('dj:oauth')
+    }
     if(user){
       key=user.id;p={...blank(),...read(key,{})}
       const res=await cloud.from('journeys').select('state').eq('id',key).maybeSingle()
@@ -593,7 +643,7 @@ async function processAction(op,arg,target){
   if(closed)return
   if(user){
    await loadRegistry()
-   if(location.pathname==='/login')await syncGitHub().catch(()=>false)
+   if(githubToken)await syncGitHub().catch(()=>false)
   }
   if(user&&(location.pathname==='/login'||location.pathname==='/register'))return go(p.name?'dashboard':'onboarding')
   navigate()
