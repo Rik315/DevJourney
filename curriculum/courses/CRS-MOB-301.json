@@ -1,0 +1,235 @@
+{
+  "id": "CRS-MOB-301",
+  "number": 28,
+  "name": "Android Jetpack Compose",
+  "source": "https://developer.android.com/courses/android-basics-compose/course",
+  "prerequisites": [
+    "CRS-CS-101",
+    "CRS-GIT-101"
+  ],
+  "sourceHours": 45,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-MOB-301-M01",
+      "title": "Konfigurasi BOM Terbaru & Declarative UI",
+      "lessons": [
+        {
+          "id": "LES-MOB-301-M01-L01",
+          "title": "Konfigurasi BOM Terbaru & Declarative UI",
+          "body": "Jetpack Compose menggunakan fungsi Kotlin beranotasi `@Composable` untuk mendeskripsikan UI. Compose BOM membantu memilih versi library Compose yang kompatibel. Ikuti setup resmi sesuai versi Android Studio dan SDK yang dipakai."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Deklarasi untuk target yang hanya diisi sekali, val atau var? Pilih yang mencegah penugasan ulang.",
+          "en": "Which declaration prevents reassignment of a fixed target?",
+          "options": []
+        }
+      ],
+      "titleEn": "Declarative Compose UI",
+      "note": "Compose mendeskripsikan UI lewat fungsi @Composable. BOM menyelaraskan library, tetapi Android SDK dan Kotlin perlu kompatibilitas yang diperiksa.",
+      "noteEn": "Compose describes UI in @Composable functions. BOM aligns library versions; check Android SDK and Kotlin compatibility in official setup docs.",
+      "check": {
+        "id": "check",
+        "prompt": "Anotasi fungsi UI Compose?",
+        "en": "Annotation for a Compose UI function?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Dua Text dalam Column. Berapa elemen teks?",
+        "en": "Two Text calls inside Column. Number of text elements?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Kotlin & data",
+          "titleEn": "Kotlin & data",
+          "body": "Aplikasi penghitung langkah perlu menyimpan target dan jumlah langkah saat ini. Keduanya angka, tetapi hanya penghitung yang ditugasi nilai baru setiap kali sensor melaporkan perubahan. Pilihan val atau var mengikuti kebutuhan penugasan ulang, bukan jenis datanya.\n\nSaat Kotlin membaca var steps = 0, kompiler menyimpulkan Int dari angka 0. Operasi steps += 1 membaca nilai lama, menambahkan satu lalu menyimpan hasil. Menulis \"1\" dengan tanda kutip akan mengubah jenis data yang terlibat.\n\nCoba ubah steps menjadi val dan perkirakan baris mana yang ditolak kompiler. Sebagai pembanding, val items = mutableListOf(1) masih mengizinkan items.add(2). Nama items tetap merujuk daftar yang sama walaupun isi daftar berubah.",
+          "bodyEn": "A step tracker has a target and a running count. Both are numbers. Only the count needs reassignment on every update.\n\nKotlin infers Int from 0. The += operation reads the old value, adds one and stores the result. Quoting the number changes its type.\n\nPredict what happens when steps becomes val. Compare that to val items = mutableListOf(1). Calling items.add(2) mutates the list without rebinding its name.",
+          "source": "https://developer.android.com/courses/android-basics-compose/course"
+        }
+      ]
+    },
+    {
+      "id": "MOD-MOB-301-M02",
+      "title": "State Hoisting & Unidirectional Data Flow (UDF)",
+      "lessons": [
+        {
+          "id": "LES-MOB-301-M02-L01",
+          "title": "State Hoisting & Unidirectional Data Flow (UDF)",
+          "body": "- **`remember` & `mutableStateOf`:** Mempertahankan state selama *recomposition*.\n- **State Hoisting:** Pindahkan state ke komponen induk (*caller*), oper nilai ke bawah (`value`), dan oper event ke atas (`onValueChange`). Ini membuat komponen UI jauh lebih mudah diuji dan dipakai ulang."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Nama parameter callback untuk ketukan tombol pada contoh?",
+          "en": "Name the callback parameter for button taps.",
+          "options": []
+        }
+      ],
+      "titleEn": "State hoisting",
+      "note": "State hoisting menempatkan sumber kebenaran di pemanggil dan mengirim event ke atas. remember hidup selama komposisi, rememberSaveable dapat memulihkan state yang cocok.",
+      "noteEn": "Hoist state to a caller and send events upward. remember survives recomposition; rememberSaveable can restore suitably saveable state.",
+      "check": {
+        "id": "check",
+        "prompt": "State turun, event naik disebut UDF atau SQL?",
+        "en": "State down, events up is UDF or SQL?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Counter 0 ditekan tiga kali, tanpa reset. Nilai?",
+        "en": "Counter 0 clicked three times, no reset. Result?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "State di Compose",
+          "titleEn": "State in Compose",
+          "body": "Saat pengguna menekan Tambah, angka di layar harus berubah. Dalam Compose, Text membaca state ketika antarmuka disusun. Callback onClick baru dijalankan ketika ada ketukan. Memisahkan dua waktu ini mencegah angka naik sendiri setiap kali layar disusun ulang.\n\nTelusuri contoh dari nilai nol. Ketukan pertama memperbarui n.value menjadi 1. Compose menjadwalkan pembaruan bagian yang membaca nilai tersebut. remember membuat objek state yang sama tersedia selama posisi composable dipertahankan.\n\nUji dua peristiwa terpisah di Android Studio, ketuk tiga kali lalu putar perangkat. Pembuatan ulang Activity dapat menghilangkan state biasa. Gunakan rememberSaveable untuk nilai kecil yang didukung. Untuk riwayat transaksi yang harus bertahan setelah aplikasi ditutup, pilih penyimpanan persisten.",
+          "bodyEn": "Text reads state when Compose builds the UI. onClick runs later on a tap. Mixing these moments could increment the counter during recomposition.\n\nA tap changes n.value from zero to one. Compose schedules updates for readers. remember retains the object while its composition position survives.\n\nTest three taps and a rotation separately. Activity recreation may lose ordinary state. Use rememberSaveable for small supported values and persistent storage for durable history.",
+          "source": "https://developer.android.com/courses/android-basics-compose/course"
+        }
+      ]
+    },
+    {
+      "id": "MOD-MOB-301-M03",
+      "title": "Tipografi Multibahasa & Adaptive Layout",
+      "lessons": [
+        {
+          "id": "LES-MOB-301-M03-L01",
+          "title": "Tipografi Multibahasa & Adaptive Layout",
+          "body": "UI adaptif menyesuaikan tata letak menurut lebar yang tersedia dan preferensi ukuran font. Uji teks Indonesia dan Inggris yang panjang, ukuran font besar, orientasi dan jendela sempit."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Bagaimana menguji UI pada layar sempit?",
+          "options": [
+            "Periksa keterbacaan dan luapan pada berbagai ukuran",
+            "Kunci orientasi tanpa tes",
+            "Gunakan satu ukuran teks tetap",
+            "Hilangkan label"
+          ]
+        }
+      ],
+      "titleEn": "Adaptive layouts",
+      "note": "Gunakan ukuran layar tersedia dan preferensi teks, bukan ukuran piksel tetap. Uji layar sempit dan font besar.",
+      "noteEn": "Adapt layouts to available window size and text settings, not fixed pixels. Test narrow screens and large fonts.",
+      "check": {
+        "id": "check",
+        "prompt": "Apakah teks harus mendukung font lebih besar? ya/tidak",
+        "en": "Should text support larger font settings? yes/no.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Dua kolom masing-masing 180dp pada lebar 320dp. Muat tanpa gap? ya/tidak",
+        "en": "Two 180dp columns in 320dp width. Fit without gaps? yes/no.",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-MOB-301-M04",
+      "title": "UI testing",
+      "lessons": [
+        {
+          "id": "LES-MOB-301-M04-L01",
+          "title": "UI testing dengan semantik",
+          "body": "Tes UI Compose dapat mencari node semantik, menjalankan aksi dan memeriksa keadaan UI. Simpan log dan tangkapan layar ketika tes gagal menggunakan fasilitas runner yang tersedia."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Anotasi untuk fungsi Compose?",
+          "options": [
+            "@Override",
+            "@Composable",
+            "@Inject",
+            "@Test"
+          ]
+        }
+      ],
+      "titleEn": "UI testing",
+      "note": "Tes UI berinteraksi dengan komponen melalui semantik. Periksa keadaan awal, aksi dan hasil. Jalankan pada emulator/perangkat yang didukung.",
+      "noteEn": "UI tests interact using semantics. Verify initial state, action and outcome on a supported emulator or device.",
+      "check": {
+        "id": "check",
+        "prompt": "Apakah tes harus memeriksa hasil setelah klik? ya/tidak",
+        "en": "Should tests verify outcomes after clicks? yes/no.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Counter mulai 5, tombol reset mengatur 0. Nilai yang harus dites?",
+        "en": "Counter starts at 5; reset sets it to 0. Expected test value?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Mengapa Compose menggunakan BOM untuk dependensi?",
+      "options": [
+        "Mengatur versi library Compose yang kompatibel",
+        "Mengubah semua kode menjadi Java",
+        "Menghapus pengujian",
+        "Mengganti Android SDK"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Apa tujuan state hoisting?",
+      "options": [
+        "Menyimpan state di pemanggil dan meneruskan nilai serta event",
+        "Menghapus fungsi Kotlin",
+        "Menonaktifkan recomposition",
+        "Mengganti XML dengan HTML"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Bagaimana menguji UI pada layar sempit?",
+      "options": [
+        "Periksa keterbacaan dan luapan pada berbagai ukuran",
+        "Kunci orientasi tanpa tes",
+        "Gunakan satu ukuran teks tetap",
+        "Hilangkan label"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Anotasi untuk fungsi Compose?",
+      "options": [
+        "@Override",
+        "@Composable",
+        "@Inject",
+        "@Test"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Apa manfaat tes UI otomatis?",
+      "options": [
+        "Menambah ukuran APK",
+        "Menemukan regresi interaksi UI",
+        "Menghapus log",
+        "Mengubah bahasa"
+      ]
+    }
+  ],
+  "intro": "Jetpack Compose adalah toolkit Android untuk membangun UI menggunakan Kotlin dengan pendekatan deklaratif. Compose dipakai untuk aplikasi Android yang memerlukan komponen, state dan layout adaptif; build dan pengujian tetap membutuhkan toolchain Android yang kompatibel.",
+  "introEn": "Jetpack Compose is Android’s declarative UI toolkit for Kotlin. It supports components, state and adaptive layouts, and requires a compatible Android toolchain for building and testing.",
+  "project": "Buat penghitung tugas Android dengan state hoisting, tombol reset, label aksesibel, dan tes UI semantik. Jalankan pada emulator dan uji font besar."
+}

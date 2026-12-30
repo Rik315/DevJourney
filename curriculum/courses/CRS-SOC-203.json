@@ -1,0 +1,262 @@
+{
+  "id": "CRS-SOC-203",
+  "number": 26,
+  "name": "SIEM Fundamentals & Operations",
+  "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview",
+  "prerequisites": [
+    "CRS-NET-101",
+    "CRS-SYS-101",
+    "CRS-CYB-101"
+  ],
+  "sourceHours": 45,
+  "pass": 85,
+  "modules": [
+    {
+      "id": "MOD-SOC-203-M01",
+      "title": "Arsitektur SIEM, Log Ingestion & Normalisasi",
+      "lessons": [
+        {
+          "id": "LES-SOC-203-M01-L01",
+          "title": "Arsitektur SIEM, Log Ingestion & Normalisasi",
+          "body": "**SIEM** (*Security Information and Event Management*) mengumpulkan log dari server, firewall, endpoint Windows/Linux, dan cloud ke satu tempat terpusat untuk: **parsing/normalisasi → korelasi → alerting → investigasi**.  \nTanpa SIEM, analis harus masuk satu per satu ke puluhan server saat terjadi insiden."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Masuk 85 event dan 81 berhasil dinormalisasi tanpa duplikasi. Berapa yang perlu ditelusuri?",
+          "en": "85 incoming records, 81 normalized without duplicates. How many need investigation?",
+          "options": []
+        }
+      ],
+      "titleEn": "SIEM ingestion and normalization",
+      "note": "SIEM menerima log, mempertahankan sumber asli, menormalisasi field dan memperkaya konteks. Waktu seragam memudahkan korelasi; data hilang perlu ditandai.",
+      "noteEn": "SIEM ingests logs, retains provenance, normalizes fields and enriches context. Align time zones to correlate events and identify missing records.",
+      "check": {
+        "id": "check",
+        "prompt": "Zona waktu baku yang dipakai dalam latihan?",
+        "en": "Common time zone in this exercise?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Mail user=A dan portal principal=A, satu event tiap sumber. Jumlah setelah normalisasi tanpa dedup?",
+        "en": "One mail and one portal record for account A. Count after normalization without deduplication?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Sumber dan normalisasi log",
+          "titleEn": "Log sources and normalization",
+          "body": "Tim kampus menerima log dari layanan email dan portal. Permintaan sederhana “berapa aktivitas Sari pagi ini?” menghasilkan angka berbeda karena satu sumber menyebut pengguna principal dan sumber lain menyebutnya username. Pencarian pada satu kolom mengabaikan sebagian catatan.\n\nMulailah dari satu event mentah per sumber. Bacalah arti setiap kolom menurut dokumentasi sumber. Pindahkan identitas ke kolom user, hasil ke outcome dan tambahkan sumber asli. Nilai ok dan success boleh dipetakan sebagai berhasil jika definisinya setara. Simpan kode mentah agar pemetaan dapat diperiksa lagi.\n\nPerhatikan identitas yang tampak sama. Nama sari di sistem tamu belum tentu orang yang sama dengan sari di direktori mahasiswa. Gunakan pengenal stabil dan ruang identitas yang jelas. Bila pemetaan belum dapat dibuktikan, jangan menyatukan kedua orang hanya karena ejaannya cocok.\n\nHitung jumlah baris sebelum dan sesudah transformasi. Dua event berbeda dari akun yang sama tetap dua aktivitas. Normalisasi kolom tidak menghapus kejadian. Jika satu baris hilang, periksa rekaman yang gagal diproses sebelum menarik kesimpulan.",
+          "bodyEn": "A mail system records principal while a portal records username. A query against only one field misses activity.\n\nRead source definitions before mapping identity to user and result to outcome. Keep raw codes and source identifiers. Only map ok and success together if their definitions agree.\n\nA guest and a student can share the name sari. Match stable identifiers inside the correct identity domain. Do not merge users on spelling alone.\n\nCompare row counts before and after transformation. Two events by one person remain two events. Investigate parsing failures before interpreting the totals.",
+          "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+        },
+        {
+          "title": "Korelasi log",
+          "titleEn": "Log correlation",
+          "body": "Pukul 09.10 WIB pengguna masuk ke portal. Log laporan bertanda 02.14 UTC terlihat hampir tujuh jam lebih awal jika diurutkan sebagai teks. Sebelum menyimpulkan bahwa laporan dibuat sebelum login, periksa zona waktu dan ketepatan jam sumber.\n\nSalin waktu mentah ke kolom pertama dan tulis waktu UTC di kolom kedua. Kurangi tujuh jam untuk WIB. Jika hasilnya negatif, mundur satu hari. Misalnya 02.00 WIB hari Selasa sama dengan 19.00 UTC hari Senin. Pertahankan tanggal agar urutan lintas tengah malam tetap benar.\n\nSelanjutnya cocokkan ID sesi beserta sistem asal. Dua layanan berbeda dapat menerbitkan ID pendek yang sama. Bila catatan berasal dari domain identitas yang sama, ID sesi dapat memperkuat hubungan. Jika tidak, minta bukti tambahan sebelum mengaitkan dua kejadian.\n\nBandingkan waktu kejadian dengan waktu penerimaan SIEM. Perangkat yang sempat offline mungkin mengirim log lama belakangan. Simpan kedua kolom agar keterlambatan pengiriman tidak dianggap sebagai urutan aktivitas pengguna.",
+          "bodyEn": "A 09:10 WIB login appears later than a 02:14 UTC report if sorted as text. Check time zones and source clock quality first.\n\nKeep raw time and add UTC. Subtract seven hours for WIB, rolling back the day where necessary. Tuesday 02:00 WIB is Monday 19:00 UTC.\n\nMatch the session ID and issuing system. Short identifiers from different systems can collide.\n\nSeparate event time from ingestion time. An offline device may deliver old records later.",
+          "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200"
+        }
+      ]
+    },
+    {
+      "id": "MOD-SOC-203-M02",
+      "title": "Wazuh Open-Source SIEM/XDR *(versi yang didukung)*",
+      "lessons": [
+        {
+          "id": "LES-SOC-203-M02-L01",
+          "title": "Wazuh Open-Source SIEM/XDR *(versi yang didukung)*",
+          "body": "Wazuh gratis dan open-source sehingga sangat ideal untuk home-lab SOC peserta Indonesia:\n- **Wazuh Agent:** Dipasang di endpoint Linux/Windows untuk membaca log, *File Integrity Monitoring* (FIM), dan inventaris sistem.\n- **Wazuh Server / Manager:** Mendekode log mentah, mencocokkan dengan *ruleset*, dan menerbitkan alert.\n- **Wazuh Indexer & Dashboard:** Menyimpan event terindeks untuk pencarian cepat dan visualisasi pemetaan **MITRE ATT&CK**."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Pada log keamanan Windows, Event ID **`4625`** menandakan...",
+          "options": [
+            "Komputer dimatikan",
+            "Kegagalan proses login (*logon failure*)",
+            "Pembaruan wallpaper",
+            "Printer kehabisan kertas"
+          ]
+        }
+      ],
+      "titleEn": "Wazuh architecture",
+      "note": "Agent mengirim telemetri, manager memproses dan mencocokkan aturan, indexer menyediakan pencarian, dashboard menyajikan data. Gunakan data sintetis untuk memahami alur tanpa instalasi.",
+      "noteEn": "Agents collect telemetry; the manager processes records and rules, indexer stores searchable events and dashboard presents them. Use synthetic events for the browser lab.",
+      "check": {
+        "id": "check",
+        "prompt": "Komponen endpoint Wazuh?",
+        "en": "Wazuh endpoint component?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Empat perangkat memakai agent, satu manager. Jumlah agent?",
+        "en": "Four endpoints have agents and one manager. Agent count?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-SOC-203-M03",
+      "title": "Splunk SPL & Microsoft Sentinel KQL Dasar",
+      "lessons": [
+        {
+          "id": "LES-SOC-203-M03-L01",
+          "title": "Splunk SPL & Microsoft Sentinel KQL Dasar",
+          "body": "- **Splunk (konsep pencarian SPL):** memfilter indeks log dan merangkai pipa perintah `|` untuk agregasi (`stats`, `timechart`).\n- **Microsoft Sentinel (KQL — *Kusto Query Language*):** kompetensi inti sertifikasi **SC-200**:\n```kql\nSecurityEvent\n| where EventID == 4625\n| summarize FailedCount = count() by Account, IpAddress\n| where FailedCount >= 5\n| order by FailedCount desc\n```\n*(Kueri ilustratif untuk menemukan akun/IP dengan ≥ 5 kegagalan login Windows — Event ID `4625` = An account failed to log on.)*"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Pada [08:00,08:10), hitung 07:59, 08:00, 08:03, 08:09, 08:10 yang masuk.",
+          "en": "Count 07:59, 08:00, 08:03, 08:09 and 08:10 falling in [08:00,08:10).",
+          "options": []
+        }
+      ],
+      "titleEn": "Log queries and aggregation",
+      "note": "Kueri agregasi menghitung event sesuai filter. Tentukan jendela waktu, pengenal akun dan konteks sebelum interpretasi. Keluaran agregasi bukan bukti serangan.",
+      "noteEn": "Aggregate queries count filtered events. Define time window, account identifiers and context beforehand. A count alone does not prove an attack.",
+      "check": {
+        "id": "check",
+        "prompt": "Bahasa query Sentinel?",
+        "en": "Sentinel query language?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Catatan sintetis akun A tiga kegagalan, B dua. Berapa total event gagal?",
+        "en": "Synthetic account A has three failures, B has two. Total failure events?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Jendela waktu",
+          "titleEn": "Time windows",
+          "body": "Seorang analis ingin menghitung banyaknya aktivitas per akun setiap lima menit. Ia menulis dua rentang, 12.00 sampai 12.05 dan 12.05 sampai 12.10. Jika kedua ujung rentang dihitung, aktivitas tepat pukul 12.05 akan tampil dua kali.\n\nGunakan aturan awal termasuk dan akhir tidak termasuk. Notasi [12.00, 12.05) berarti waktu event lebih besar atau sama dengan 12.00 dan lebih kecil dari 12.05. Jendela berikutnya dimulai persis pada batas akhir sebelumnya.\n\nAmbil kartu kertas untuk setiap baris contoh. Pisahkan berdasarkan akun, lalu tempatkan kartu pada rentang yang benar. Akun A memiliki dua kartu pertama dalam jendela awal dan satu pada jendela berikutnya. Akun B dihitung terpisah walaupun waktunya berada di tengah.\n\nPeriksa jumlah semua kelompok terhadap jumlah awal. Jika berbeda, cari batas waktu yang terhitung dua kali, sumber yang mengirim ulang data atau baris yang tidak terpetakan. Catat juga apakah aturan memakai waktu event atau waktu diterima.",
+          "bodyEn": "Five-minute windows sharing inclusive endpoints double-count events exactly at 12:05.\n\nUse [12:00,12:05) followed by [12:05,12:10). The start is included and the end excluded.\n\nPut each sample row on a card. Separate accounts before assigning windows. A contributes two cards to the first window and one to the next. B is independent.\n\nReconcile grouped totals with raw rows and distinguish event time from receipt time. Investigate duplicated boundaries, retransmission and missing mappings.",
+          "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+        }
+      ]
+    },
+    {
+      "id": "MOD-SOC-203-M04",
+      "title": "Alert Triage: True Positive vs False Positive & Eskalasi",
+      "lessons": [
+        {
+          "id": "LES-SOC-203-M04-L01",
+          "title": "Alert Triage: True Positive vs False Positive & Eskalasi",
+          "body": "Setiap alert wajib dievaluasi dengan konteks sebelum dieskalasi:\n- **True Positive (TP):** Aktivitas berbahaya nyata.\n- **False Positive (FP):** Aktivitas sah yang memicu alert (mis. admin lupa password saat maintenance).\n- **Benign True Positive (BTP):** Aktivitas sesuai aturan (mis. pemindaian internal berizin) namun tidak berbahaya.\n- Catat selalu: *timeline*, host/akun terdampak, indikator (IP/hash), bukti log, dan taktik **MITRE ATT&CK** terkait."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Aturan mendeteksi 9 dari 12 kejadian relevan. Berapa persen recall tanpa simbol?",
+          "en": "Nine of twelve relevant cases detected. Recall as a whole percentage?",
+          "options": []
+        }
+      ],
+      "titleEn": "Triage and escalation",
+      "note": "Klasifikasi alert bergantung pada kondisi aturan dan tujuan deteksi. Aktivitas sah dapat berupa benign true positive jika aturan tepat mendeteksinya; catat bukti dan ketidakpastian.",
+      "noteEn": "Alert classification depends on rule semantics and detection objectives. Legitimate behavior may be a benign true positive when the rule correctly identifies it. Record evidence and uncertainty.",
+      "check": {
+        "id": "check",
+        "prompt": "Apakah alert selalu bukti insiden? ya/tidak",
+        "en": "Does an alert always prove an incident? yes/no.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "20 alert ditinjau, 12 relevan. Presisi persen tanpa simbol?",
+        "en": "20 alerts reviewed, 12 relevant. Precision percentage number?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Menilai kualitas alert",
+          "titleEn": "Evaluating alerts",
+          "body": "Minggu pertama tim menerima 20 alert. Setelah ditinjau, 12 memang relevan. Tinjauan terpisah atas insiden yang diketahui menemukan tiga kejadian relevan lain yang terlewat. Kepala tim bertanya apakah aturan itu bagus. Satu persentase saja belum menjawab pertanyaannya.\n\nUntuk memperkirakan beban tinjauan, mulai dari semua alert yang muncul. Sebanyak 12 dari 20 relevan sehingga presisi 60%. Untuk mengukur jangkauan terhadap kejadian relevan yang diketahui, gunakan 12 dibagi 15. Recall 80%. Kedelapan alert lain menghabiskan waktu, sementara tiga kejadian terlewat menandai celah cakupan.\n\nBayangkan aturan diubah dan kini hanya lima alert muncul, semuanya tepat. Presisi meningkat ke 100%. Jika 15 kejadian relevan yang sama masih menjadi pembanding, recall turun ke sekitar 33%. Tim harus mempertimbangkan konsekuensi keduanya sebelum menyatakan perbaikan.\n\nGunakan periode dan cara pemberian label yang konsisten. Jika kasus terlewat belum diukur secara independen, laporkan bahwa recall belum diketahui. Jangan mengisi angka nol sebagai pengganti data yang hilang.",
+          "bodyEn": "Twenty alerts yield twelve relevant cases. An independent review finds three more relevant incidents that were missed. One percentage cannot summarize both outcomes.\n\nPrecision is 12 of 20, or 60%. Recall is 12 of 15, or 80%. Eight irrelevant alerts cost review time and three missed cases expose coverage gaps.\n\nA revised rule producing five correct alerts might have 100% precision but only about 33% recall on the same fifteen cases.\n\nKeep periods and labeling consistent. If missed cases are unknown, report recall as unknown rather than assuming zero misses.",
+          "source": "https://learn.microsoft.com/en-us/azure/sentinel/overview"
+        },
+        {
+          "title": "Triase alert",
+          "titleEn": "Alert triage",
+          "body": "Pukul 08.00, tiga peringatan masuk ke antrean SOC saat pergantian shift. Satu menghentikan server demo yang sudah dijadwalkan. Satu menyangkut perubahan peran pada sistem penggajian. Satu lagi muncul di lingkungan latihan. Urutan kedatangan saja tidak memberi tahu kita mana yang paling mendesak.\n\nMulailah dari layanan yang dipengaruhi. Penggajian memuat data pribadi dan kewenangan pembayaran. Perubahan peran yang tidak memiliki catatan persetujuan perlu diperiksa segera karena dampak yang mungkin terjadi. Namun catatan persetujuan yang belum ditemukan belum membuktikan bahwa perubahan itu disengaja untuk merugikan.\n\nBuat catatan triase dengan empat baris. Sebutkan aset, fakta yang tersedia, alasan prioritas dan pertanyaan berikutnya. Dalam kasus penggajian, tanyakan kepada pemilik aplikasi apakah ada tiket perubahan yang sah dengan waktu dan identitas yang cocok.\n\nSetelah peninjauan, pilih antara meneruskan kasus, meminta data tambahan atau menutup dengan alasan yang tercatat. Dua peringatan lain tetap membutuhkan pencocokan dengan jadwal. Label demo tidak otomatis membuat semua aktivitas aman.",
+          "bodyEn": "Three alerts arrive at shift change. Arrival order alone cannot prioritize a scheduled demo restart, a payroll role change and a lab event.\n\nStart with service impact. Payroll includes payment authority. Missing approval warrants prompt review without proving malicious intent.\n\nWrite the asset, available facts, reason for priority and next question. Ask the owner for a change ticket matching time and identity.\n\nEscalate, request evidence or document closure. Even a demo alert needs comparison to its schedule.",
+          "source": "https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/sc-200"
+        },
+        {
+          "title": "Catatan insiden",
+          "titleEn": "Incident notes",
+          "body": "Sebuah monitor hanya mengirim dua observasi. Pada 02.00 UTC aplikasi pembayaran gagal dijangkau. Pada 02.06 UTC layanan menjawab normal. Menulis “layanan mati tepat enam menit” terasa masuk akal tetapi memuat dua asumsi, yakni gangguan dimulai bersamaan dengan pemeriksaan pertama dan selesai tepat pada pemeriksaan kedua.\n\nBedakan interval observasi dari durasi gangguan. Minta catatan pemeriksaan sebelum dan sesudah interval, hasil transaksi aplikasi dan laporan pengguna. Jika satu monitor saja yang gagal menjangkau layanan, kemungkinan gangguan berada pada jalur monitor juga perlu dipertimbangkan.\n\nPada laporan serah terima, tuliskan jam observasi, sumber, status terakhir dan siapa yang bertugas memeriksa transaksi tertunda. Hindari membuat dugaan penyebab menjadi judul laporan. Gunakan label “belum dikonfirmasi” hingga ada bukti yang mendukung.\n\nCoba baca ulang laporan dari posisi petugas pengganti. Bila ia masih harus bertanya di mana bukti disimpan dan keputusan apa yang harus diambil, tambahkan kedua informasi itu.",
+          "bodyEn": "The monitor reports failure at 02:00 UTC and health at 02:06. Exact downtime would require knowing the start and end instants.\n\nDistinguish sampling interval from outage duration. Request adjacent checks and transaction evidence. One monitor may have a connectivity problem of its own.\n\nInclude source, timestamp, latest state and the owner of pending checks. Keep cause unconfirmed pending evidence.\n\nRead the report as the next responder. Can they find the records and identify the pending decision?",
+          "source": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Fungsi utama **SIEM** dalam operasi SOC adalah...",
+      "options": [
+        "Mengganti kabel jaringan",
+        "Mengumpulkan, menormalisasi, mengorelasikan log, dan menerbitkan alert keamanan terpusat",
+        "Mengedit foto",
+        "Mengompilasi aplikasi mobile"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Pada log keamanan Windows, Event ID **`4625`** menandakan...",
+      "options": [
+        "Komputer dimatikan",
+        "Kegagalan proses login (*logon failure*)",
+        "Pembaruan wallpaper",
+        "Printer kehabisan kertas"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Seorang admin IT berizin salah mengetik password 5 kali pada VM staging dan memicu alert brute-force. Klasifikasi paling tepat adalah...",
+      "options": [
+        "Malware kritis",
+        "False Positive / aktivitas sah terkonfirmasi",
+        "Kebocoran fisik",
+        "DDoS eksternal"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Bahasa kueri utama yang digunakan pada **Microsoft Sentinel** (SC-200) adalah...",
+      "options": [
+        "KQL (*Kusto Query Language*)",
+        "HTML",
+        "CSS",
+        "YAML"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Pada arsitektur **Wazuh**, komponen yang dipasang di endpoint Linux/Windows untuk mengirim log dan melakukan *File Integrity Monitoring* adalah...",
+      "options": [
+        "Wazuh Agent",
+        "Browser Extension",
+        "Printer Driver",
+        "DHCP Relay"
+      ]
+    }
+  ],
+  "intro": "SIEM (Security Information and Event Management) mengumpulkan serta mengolah kejadian keamanan dari berbagai sumber. Tujuannya membantu analis mendeteksi pola, menyelidiki alert dan mendokumentasikan eskalasi; SIEM bukan mesin yang otomatis membuktikan serangan. Kursus ini adalah spesialisasi awal setelah networking, Linux dan dasar keamanan.",
+  "introEn": "SIEM collects and analyzes security events from diverse sources. It helps analysts detect patterns, investigate alerts and document escalation; alerts are not proof of an attack. This introductory specialization follows networking, Linux and security fundamentals.",
+  "project": "Buat lima event autentikasi fiktif, normalisasikan field waktu, akun dan hasil, lalu buat tabel agregasi. Tinjau satu alert dengan hipotesis, bukti yang mendukung/menolak, dan keputusan eskalasi."
+}

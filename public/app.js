@@ -32,6 +32,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  }
  const address=path=>local?'#/'+path:'/'+path
  function go(path=''){
+   if(!local&&path.startsWith('academy')){location.href='/'+path;return}
    if(local){if(location.hash!==address(path)){location.hash=address(path);return}}
    else history.pushState({},'',address(path))
    navigate()
@@ -49,7 +50,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  const btn=(action,label,cls='soft',title='')=>`<button type="button" data-do="${action}" class="${cls}" ${title?`aria-label="${title}" title="${title}"`:''}>${label}</button>`
  const title=(k,h,desc='')=>`<div class="title"><small>${k}</small><h1>${h}</h1>${desc?`<p>${desc}</p>`:''}</div>`
  const tags=(icon,label)=>`<span class="tag">${I(icon,17)}${label}</span>`
- const navLinks=()=>[['',T('Beranda','Home')],['careers',T('Karier','Careers')],['paths',T('Kursus','Courses')],['playground','Playground'],['certificates',T('Sertifikat','Certificates')],['feedback',T('Kritik & Saran','Feedback')]].map(([url,name])=>link(url,name,page===url?'active':'')).join('')
+ const navLinks=()=>[['',T('Beranda','Home')],...(!local?[['academy','Learning Center']]:[]),['careers',T('Karier','Careers')],['paths',T('Kursus','Courses')],['playground','Playground'],['certificates',T('Sertifikat','Certificates')],['feedback',T('Kritik & Saran','Feedback')]].map(([url,name])=>link(url,name,page===url?'active':'')).join('')
  function header(){
    return `<header><div class="wrap bar">${brand()}<nav>${navLinks()}</nav><div class="actions">${btn('lang',I('globe',17)+pref.lang.toUpperCase(),'plain','ID / EN')}${btn('theme',I(pref.light?'moon':'sun'),'plain',T('Ganti tema','Switch theme'))}${link(p.name?'dashboard':'login',p.name?I('user',17)+T('Dasbor','Dashboard'):T('Masuk','Sign in')+I('up',16),'outline account')}${btn('menu',I('menu'),'plain menu','Menu')}</div></div><nav id="drawer" hidden>${navLinks()}</nav></header>`
  }
@@ -78,7 +79,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  <h1>${T('Belajar coding.','Learn to code.')}<br><em>${T('Naik level.','Level up.')}</em></h1>
  <p>${T('Dari baris kode pertama hingga proyek nyata. Pilih jalurmu, taklukkan lab, dan raih sertifikat setelah lulus ujian akhir.','From your first line of code to real projects. Choose a path, solve hands-on labs and earn a certificate after the final exam.')}</p>
  <div class="row">${link(p.name?'dashboard':'onboarding',T(p.name?'Lanjut Belajar':'Mulai Belajar',p.name?'Continue':'Start Learning')+I('arrow'),'primary')}${btn('demo',I('play',17)+T('Coba Demo','Try Demo'),'glass')}</div>
- <div class="facts">${tags('map',T('8 karier','8 careers'))}${tags('lab',T('46 lab','46 labs'))}${tags('badge',T('Sertifikat','Certificates'))}</div>
+ ${!local?link('academy','Learning Center v2.1 '+I('arrow'),'soft'):''}<div class="facts">${tags('map',T('8 karier','8 careers'))}${tags('lab',T('46 lab','46 labs'))}${tags('badge',T('Sertifikat','Certificates'))}</div>
  </div></div></section>
  <div class="wrap below">${careerList(true)}<div class="row spread"><div><small>${T('KURIKULUM','CURRICULUM')}</small><h2>${T('Pilih jalur belajarmu','Choose your path')}</h2></div>${link('paths',T('Lihat semua','View all')+I('arrow',18),'accent')}</div>
  <div class="grid tracks">${cards([0,1,2,5])}</div>
@@ -131,7 +132,7 @@ function dashboard(){
  return `${title(user?'CLOUD':'LOCAL',T('Halo, ','Hello, ')+E(p.name)+'!')}<div class="grid stats">${[['bolt',s.xp,'XP'],['flame',s.streak,T('Hari beruntun','Day streak')],['gem',s.gems,'Gems'],['badge',tracks.filter(t=>credential(t)).length,T('Sertifikat','Certificates')]].map(([i,v,l])=>`<section class="panel">${I(i,24)}<h2>${v}</h2>${l}</section>`).join('')}</div>
  <div class="split"><div class="panel"><small>LEVEL ${s.level} / ${['Beginner','Explorer','Builder','Developer','Specialist','Expert','Master'][Math.min(6,s.level-1)]}</small><progress max="400" value="${s.xp%400}"></progress>${examDue?`<h2>${examDue.name}</h2>${link('exam/'+examDue.id,T('Ikuti ujian akhir','Take final exam')+I('arrow'),'primary')}`:next?`<h2>${L(next.title)}</h2><p>${tracks[next.track].name}</p>${link('learn/'+next.id,T('Lanjut belajar','Continue')+I('arrow'),'primary')}`:`<h2>${T('Semua materi selesai','All lessons completed')}</h2>`}</div>
  <div class="panel"><small>${T('MISI HARI INI','DAILY QUEST')}</small><h2>${s.daily} / ${Number(p.target)||1}</h2><p>${T('Materi selesai hari ini','Lessons completed today')}</p><progress max="${Number(p.target)||1}" value="${s.daily}"></progress><div class="row">${link('rewards',I('cup')+' Rewards','soft')}${link('settings',T('Pengaturan','Settings'),'soft')}</div></div></div>
- <div class="row filters">${link('profile',I('user')+T('Profil','Profile'),'soft')}${link('careers',I('map')+T('Karier','Careers'),'soft')}${user?.app_metadata?.role==='admin'?link('admin','Admin Studio','soft'):''}${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
+ <div class="row filters">${!local?link('academy','Learning Center v2.1','primary'):''}${link('profile',I('user')+T('Profil','Profile'),'soft')}${link('careers',I('map')+T('Karier','Careers'),'soft')}${user?.app_metadata?.role==='admin'?link('admin','Admin Studio','soft'):''}${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
  <section class="panel"><small>${T('AKTIVITAS 28 HARI','28-DAY ACTIVITY')}</small><div class="heat">${Array.from({length:28},(_,i)=>{let d=new Date;d.setDate(d.getDate()+i-27);return `<i title="${today(d)}" class="${p.days.includes(today(d))?'hit':''}"></i>`}).join('')}</div>${tracks.map(t=>`<div class="row spread"><span>${t.name}</span><progress max="${t.lessons.length}" value="${t.lessons.filter(l=>p.completed[l.id]).length}"></progress></div>`).join('')}</section>`
 }
 function rewards(){
@@ -333,7 +334,7 @@ function careerDetail(){
  if(!item)return missing()
  const [,name,icon,list,project]=item
  const complete=list.filter(i=>credential(tracks[i])).length
- return link('careers',I('back')+' Career Roadmap','accent')+title('CAREER ROADMAP',name,T('Ikuti urutan ini jika baru mulai. Setiap kursus dapat dibuka secara mandiri.','New here? Start at the top. You can also open any course directly.'))+
+ return link('careers',I('back')+' Career Roadmap','accent')+(!local?link('academy','Learning Center v2.1','soft'):'')+title('CAREER ROADMAP',name,T('Ikuti urutan ini jika baru mulai. Setiap kursus dapat dibuka secara mandiri.','New here? Start at the top. You can also open any course directly.'))+
  `<div class="split wide"><div class="route">${list.map((i,k)=>{
  const t=tracks[i]
  return link('path/'+i,`<b>${credential(t)?I('check'):k+1}</b><div><h3>${t.name}</h3><span>${L(t.desc)}</span><small>${modules(t)}/${t.lessons.length} ${T('modul','modules')} · ±${t.lessons.length*25} ${T('menit','min')}</small></div>${I('right')}`,'panel step')}).join('')}</div>

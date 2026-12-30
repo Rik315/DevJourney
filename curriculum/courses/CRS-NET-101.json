@@ -1,0 +1,241 @@
+{
+  "id": "CRS-NET-101",
+  "number": 22,
+  "name": "Networking Fundamentals",
+  "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work",
+  "prerequisites": [
+    "CRS-CS-101"
+  ],
+  "sourceHours": 36,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-NET-101-M01",
+      "title": "OSI Model (7 Layer) & TCP/IP Suite (4 Layer)",
+      "lessons": [
+        {
+          "id": "LES-NET-101-M01-L01",
+          "title": "OSI Model (7 Layer) & TCP/IP Suite (4 Layer)",
+          "body": "Model **OSI** mempermudah diagnosis masalah jaringan dengan membagi komunikasi menjadi 7 lapisan:\n\n1. **Physical** (kabel, sinyal Wi-Fi, bit) · 2. **Data Link** (MAC address, switch, frame) · 3. **Network** (IP address, router, packet) · 4. **Transport** (TCP/UDP, port, segment) · 5. **Session** · 6. **Presentation** · 7. **Application** (HTTP, DNS, SSH).\n\n**TCP vs UDP:**\n\n* **TCP** (*connection-oriented*, *3-way handshake*: `SYN → SYN-ACK → ACK`): andal, menjamin urutan data (dipakai oleh HTTP/S, SSH, FTP).\n\n* **UDP** (*connectionless*): sangat cepat dengan overhead kecil tanpa jaminan pengiriman ulang (dipakai oleh DNS lookup, streaming live, VoIP)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Urutan proses **TCP 3-Way Handshake** yang benar adalah...",
+          "options": [
+            "`ACK → SYN → FIN`",
+            "`SYN → SYN-ACK → ACK`",
+            "`GET → POST → OK`",
+            "`DNS → ARP → NAT`"
+          ]
+        }
+      ],
+      "titleEn": "Networking layers and transport",
+      "note": "Model OSI membantu mengelompokkan fungsi; pemetaan protokol nyata tidak selalu satu banding satu. TCP menawarkan byte stream andal, UDP datagram tanpa jaminan bawaan.",
+      "noteEn": "OSI is a conceptual layering model. TCP is a reliable ordered byte stream; UDP supplies datagrams without built-in delivery guarantees.",
+      "check": {
+        "id": "check",
+        "prompt": "IP bekerja pada lapisan network atau application?",
+        "en": "IP belongs to network or application?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Transport mengurutkan segmen dan retransmisi. TCP atau UDP?",
+        "en": "Which transport offers ordered reliable delivery, TCP or UDP?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-NET-101-M02",
+      "title": "IPv4/IPv6 Addressing, CIDR & Subnetting Praktis",
+      "lessons": [
+        {
+          "id": "LES-NET-101-M02-L01",
+          "title": "IPv4/IPv6 Addressing, CIDR & Subnetting Praktis",
+          "body": "Alamat IPv4 terdiri atas **32 bit** (4 oktet × 8 bit). **Notasi CIDR** (`/24`, `/26`, dst.) menyatakan berapa bit yang menjadi bagian **jaringan (*network*)**, sedangkan sisanya adalah bit **host**. Rumus host usable: `2^(jumlah_bit_host) - 2` (dikurangi *network address* dan *broadcast address*).\n\n| CIDR | Subnet Mask | Network Address | Broadcast Address | Jumlah Host Usable | Rentang Host Valid | \n| ----- | ----- | ----- | ----- | ----- | ----- | \n| `192.168.10.0/24` | `255.255.255.0` | `192.168.10.0` | `192.168.10.255` | **254** | `.1` – `.254` | \n| `192.168.10.0/26` | `255.255.255.192` | `192.168.10.0` | `192.168.10.63` | **62** | `.1` – `.62` | \n| `172.16.4.128/25` | `255.255.255.128` | `172.16.4.128` | `172.16.4.255` | **126** | `.129` – `.254` | \n| `10.0.0.0/8` | `255.0.0.0` | `10.0.0.0` | `10.255.255.255` | **16.777.214** | `10.0.0.1` – `10.255.255.254` |"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Berapakah jumlah **host usable** pada jaringan **`192.168.10.0/26`**?",
+          "options": [
+            "30",
+            "62",
+            "64",
+            "254"
+          ]
+        }
+      ],
+      "titleEn": "IP addressing and prefixes",
+      "note": "CIDR menyatakan bit prefiks. Untuk subnet IPv4 biasa /26, enam bit host memberi 64 alamat, 62 host konvensional. /31 dan /32 memiliki kegunaan khusus.",
+      "noteEn": "CIDR specifies prefix bits. A typical /26 IPv4 subnet has 64 addresses and 62 conventional host addresses; /31 and /32 have special uses. IPv6 does not use broadcast.",
+      "check": {
+        "id": "check",
+        "prompt": "Jumlah bit alamat IPv4?",
+        "en": "Number of IPv4 bits?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Jumlah host usable konvensional subnet /27?",
+        "en": "Conventional usable host count in /27?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-NET-101-M03",
+      "title": "Routing, Switching, ARP, DHCP, NAT & VLAN",
+      "lessons": [
+        {
+          "id": "LES-NET-101-M03-L01",
+          "title": "Routing, Switching, ARP, DHCP, NAT & VLAN",
+          "body": "* **Switch** bekerja di Layer 2 memakai **MAC address**. **Router** bekerja di Layer 3 memakai **IP address**.\n\n* **ARP:** Menanyakan *\"siapa pemilik MAC address dari IP lokal ini?\"*.\n\n* **DHCP:** Memberikan IP, subnet mask, gateway, dan DNS secara otomatis kepada klien baru.\n\n* **NAT:** Menerjemahkan banyak IP privat lokal (`192.168.x.x`) ke IP publik untuk akses internet.\n\n* **VLAN:** Memecah satu switch fisik menjadi beberapa jaringan logis terisolasi (bagus untuk keamanan!)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Untuk laptop 10.1.2.8/24, pilih alamat lokal antara 10.1.2.90 dan 10.1.3.90.",
+          "en": "For 10.1.2.8/24, which is local, 10.1.2.90 or 10.1.3.90?",
+          "options": []
+        }
+      ],
+      "titleEn": "Switching, routing and addressing",
+      "note": "Switch meneruskan frame dalam segmen; router menghubungkan jaringan IP. DHCP memberikan konfigurasi; ARP menemukan alamat link untuk IPv4 lokal. VLAN memerlukan kebijakan routing yang sesuai.",
+      "noteEn": "Switches forward frames, routers forward IP packets. DHCP supplies configuration; ARP maps local IPv4 addresses to link addresses. VLAN segmentation needs routing policy.",
+      "check": {
+        "id": "check",
+        "prompt": "Protokol pemberi konfigurasi jaringan otomatis?",
+        "en": "Protocol supplying network configuration automatically?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Laptop 10.0.1.8/24 menghubungi 10.0.2.9 tanpa rute khusus. Gunakan switch saja atau gateway?",
+        "en": "Laptop 10.0.1.8/24 contacts 10.0.2.9 without specific route. Local switch only or gateway?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Jaringan lokal & gateway",
+          "titleEn": "Local networks & gateways",
+          "body": "Laptop di ruang kelas masih bisa mencetak dokumen ke printer lokal, tetapi portal perpustakaan di jaringan lain tidak terbuka. Apakah kesimpulan “Wi-Fi pasti rusak” cukup kuat? Kita perlu memahami bagian perjalanan yang digunakan bersama dan bagian yang berbeda.\n\nAlamat IPv4 dapat ditulis sebagai empat bilangan. Awalan /24 berarti 24 bit pertama menandai jaringan. Masing-masing bilangan mewakili delapan bit sehingga pada contoh /24 kita dapat membandingkan tiga bilangan awal. Cara cepat ini tidak berlaku untuk semua panjang awalan. Untuk /25 misalnya, sebagian bilangan terakhir ikut menentukan jaringan.\n\nLaptop 10.1.2.8/24 dan printer 10.1.2.60/24 berada dalam jaringan 10.1.2.0/24. Laptop dapat mengirim frame ke printer dalam jaringan lokal melalui switch. Server 10.1.3.19 berada di jaringan lain. Dengan asumsi hanya ada rute lokal dan rute bawaan, laptop menyerahkan frame kepada gateway. Tujuan IP paket tetap alamat server.\n\nGambar dua garis dari laptop. Garis pertama berakhir di printer, garis kedua melewati router. Keberhasilan cetak menguatkan bukti bahwa bagian lokal berfungsi pada saat itu. Catat bahwa ketersediaan portal, resolusi nama, serta jalur di luar router belum diuji. Ini cara membatasi kesimpulan agar sesuai bukti.",
+          "bodyEn": "A laptop can print locally but cannot open a library portal on another network. Is Wi-Fi necessarily broken? Separate the common path from what differs.\n\nIPv4 has four eight-bit octets. A /24 prefix uses the first 24 bits, so comparing the first three octets works here. With /25 one more bit matters.\n\nThe laptop and printer share 10.1.2.0/24. Local switching delivers frames between them. The server is outside that prefix. With only connected and default routes the laptop sends the frame to the gateway while keeping the server as the IP destination.\n\nDraw both paths. Printing supports local connectivity at the observation time. It does not establish the state of DNS, the remote path or the portal.",
+          "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/How_does_the_Internet_work"
+        }
+      ]
+    },
+    {
+      "id": "MOD-NET-101-M04",
+      "title": "Protokol Aplikasi & Port Penting",
+      "lessons": [
+        {
+          "id": "LES-NET-101-M04-L01",
+          "title": "Protokol Aplikasi & Port Penting",
+          "body": "`DNS` (UDP/TCP **53**) · `HTTP` (TCP **80**) · `HTTPS / TLS 1.3` (TCP **443**) · `SSH` (TCP **22**)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "TTL 600 detik diterima 13:52. Pukul berapa berakhir dalam model ini? Gunakan HH:MM.",
+          "en": "A 600-second TTL starts at 13:52. Expiry time in HH:MM?",
+          "options": []
+        }
+      ],
+      "titleEn": "Application protocols",
+      "note": "Port adalah konvensi endpoint transport, bukan bukti pasti aplikasi. DNS dapat memakai TCP atau UDP; HTTPS dapat memakai TCP atau QUIC.",
+      "noteEn": "Ports are conventions, not proof of application identity. DNS uses TCP or UDP; HTTPS may run over TCP or QUIC.",
+      "check": {
+        "id": "check",
+        "prompt": "Port konvensional DNS?",
+        "en": "Conventional DNS port?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Server HTTPS standar pada TCP menggunakan port berapa?",
+        "en": "Standard HTTPS over TCP port?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "DNS dan nama layanan",
+          "titleEn": "DNS and service names",
+          "body": "Pukul sembilan pagi portal kampus pindah server. Dari ruang dosen halaman baru langsung terbuka, tetapi dari laboratorium halaman lama masih muncul. Keduanya mengetik nama yang sama. Sebelum menyalahkan cache HTML, periksa apakah kedua klien memperoleh alamat tujuan yang sama.\n\nBayangkan resolver laboratorium memperoleh record pada 09.00 dengan TTL 300 detik. Selama masa cache itu, resolver dapat menjawab menggunakan informasi sebelumnya. Perubahan record di sumber otoritatif pukul 09.01 tidak mengirim perintah penghapusan ke setiap resolver yang pernah bertanya.\n\nGambarkan garis waktu. Pada 09.03 umur jawaban adalah 180 detik. Dalam model cache sederhana masih tersisa 120 detik. Resolver lain yang baru bertanya setelah perubahan mungkin sudah menerima alamat baru. Perbedaan ini dapat terjadi walau kedua resolver berjalan sesuai aturan.\n\nCatat nama, jenis record, waktu, sumber jawaban, alamat dan TTL tersisa. Jika kedua alamat sudah sama tetapi halaman berbeda, pertimbangkan bukti tambahan dari cache konten atau layanan aplikasi. DNS memberi informasi lokasi layanan, bukan isi halaman.",
+          "bodyEn": "At 09:00 a campus portal moves servers. The staff room sees the new site while the lab still sees the old one. Compare destination addresses before assuming an HTML cache issue.\n\nA resolver caching a 300-second answer at 09:00 can keep serving it after the authority changes at 09:01. The update does not flush every resolver.\n\nAt 09:03 the answer is 180 seconds old, leaving 120 seconds in a simple cache. A second resolver asking after the change may have the newer address.\n\nRecord name, type, time, resolver, answer and remaining TTL. If addresses agree but pages differ, investigate application or content caching.",
+          "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+        },
+        {
+          "title": "Dari koneksi ke HTTP",
+          "titleEn": "From connection to HTTP",
+          "body": "Dua pengguna mengatakan “internet mati”. Pengguna pertama melihat pesan bahwa nama layanan tidak ditemukan. Pengguna kedua melihat halaman 404 dengan logo kampus. Memperlakukan keduanya sebagai gangguan yang sama dapat menghabiskan waktu tim jaringan dan tim aplikasi.\n\nIkuti alur contoh HTTPS melalui TCP. Klien mencari alamat, membangun koneksi, menyepakati saluran TLS lalu mengirim permintaan HTTP. Jika ada respons HTTP 404 dari layanan perantara, setidaknya ada pihak HTTP yang berhasil merespons. Hal itu belum memastikan permintaan mencapai server asal.\n\nBandingkan alamat yang diminta dengan kontrak aplikasi. Sebuah tautan lama bisa menuju sumber daya yang sudah dipindahkan. Pada kasus resolusi nama gagal, bahkan alamat tujuan mungkin belum tersedia. Meneliti daftar halaman aplikasi terlalu dini pada kasus itu.\n\nBuat tabel hasil setiap tahap dengan kategori berhasil, gagal, atau belum diketahui. Jangan mengisi kolom yang tidak memiliki bukti. Diagram ini mengasumsikan koneksi baru tanpa cache, proxy khusus atau HTTP/3.",
+          "bodyEn": "Two users report an outage. One sees a name lookup failure. The other receives a branded 404. They need different evidence.\n\nFor a new HTTPS connection over TCP, the client resolves a name, connects, negotiates TLS and exchanges HTTP messages. A 404 indicates an HTTP responder, possibly an intermediary rather than the origin.\n\nCompare the requested address with application routes. A stale link can reach a missing page. In a lookup failure the destination may still be unknown.\n\nMark each stage successful, failed or unobserved. This simplified path excludes cached responses and HTTP/3.",
+          "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Urutan proses **TCP 3-Way Handshake** yang benar adalah...",
+      "options": [
+        "`ACK → SYN → FIN`",
+        "`SYN → SYN-ACK → ACK`",
+        "`GET → POST → OK`",
+        "`DNS → ARP → NAT`"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Berapakah jumlah **host usable** pada jaringan **`192.168.10.0/26`**?",
+      "options": [
+        "30",
+        "62",
+        "64",
+        "254"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Protokol standar untuk akses remote terminal terenkripsi pada port **TCP 22** adalah...",
+      "options": [
+        "Telnet",
+        "HTTP",
+        "SSH",
+        "FTP"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Perangkat jaringan yang meneruskan paket antar jaringan berbeda berdasarkan **alamat IP (Layer 3)** adalah...",
+      "options": [
+        "Router",
+        "Kabel UTP",
+        "Repeater",
+        "Keyboard"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Mengapa **UDP** umum dipilih untuk streaming suara/video live?",
+      "options": [
+        "Overhead kecil & latensi rendah",
+        "Selalu mengenkripsi payload dengan TLS",
+        "Menjamin urutan ulang setiap paket",
+        "Hanya bekerja pada `/24`"
+      ]
+    }
+  ],
+  "intro": "Networking adalah cara perangkat berkomunikasi melalui jaringan. Alamat IP, subnet, routing, transport dan protokol aplikasi memungkinkan paket mencapai tujuan. SOC analyst menggunakan konsep ini untuk memahami log dan aliran trafik; web developer membutuhkannya saat mendiagnosis DNS, latensi maupun koneksi.",
+  "introEn": "Networking enables devices to communicate. IP addressing, subnets, routing, transport and application protocols carry data across networks. SOC analysts interpret traffic and developers diagnose DNS and connectivity.",
+  "project": "Rancang diagram dua subnet IPv4 fiktif, gateway dan layanan DNS/HTTPS. Hitung kapasitas host, jelaskan aliran paket antarsubnet, dan uji model di simulator atau jaringan lokal milik sendiri."
+}

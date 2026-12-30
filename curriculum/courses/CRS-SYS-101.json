@@ -1,0 +1,234 @@
+{
+  "id": "CRS-SYS-101",
+  "number": 23,
+  "name": "Linux Fundamentals & Bash",
+  "source": "https://www.gnu.org/software/bash/manual/",
+  "prerequisites": [
+    "CRS-CS-101"
+  ],
+  "sourceHours": 32,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-SYS-101-M01",
+      "title": "Filesystem Hierarchy & Navigasi CLI",
+      "lessons": [
+        {
+          "id": "LES-SYS-101-M01-L01",
+          "title": "Filesystem Hierarchy & Navigasi CLI",
+          "body": "Linux tidak memakai drive huruf seperti `C:\\`; seluruh direktori berakar pada **`/`** (*root*):\n\n* `/etc`: file konfigurasi sistem\n\n* `/home`: direktori pengguna biasa\n\n* `/var/log`: lokasi utama log sistem & layanan (sangat penting untuk analis SOC!)\n\n* `/tmp`: file sementara\n\nPerintah dasar navigasi: `pwd` (posisi saat ini), `ls -la` (lihat semua file termasuk tersembunyi `.`), `cd`, `cp`, `mv`, `cat`/`less`."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Direktori standar Linux tempat penyimpanan log sistem dan layanan adalah...",
+          "options": [
+            "`/var/log`",
+            "`/bin`",
+            "`/tmp`",
+            "`/dev`"
+          ]
+        }
+      ],
+      "titleEn": "Filesystem and shell navigation",
+      "note": "Path absolut mulai /, relatif dari direktori kerja. Gunakan folder latihan dan baca man page sebelum mengubah file.",
+      "noteEn": "Absolute paths start at /; relative paths start at the current directory. Work in a practice folder and consult manual pages before modifying files.",
+      "check": {
+        "id": "check",
+        "prompt": "Perintah menampilkan direktori kerja?",
+        "en": "Command showing current working directory?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "cwd /home/rik, path relatif notes.txt. Path absolut?",
+        "en": "cwd /home/rik, relative path notes.txt. Absolute path?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-SYS-101-M02",
+      "title": "User, Group, Permission (`chmod`/`chown`) & `sudo`",
+      "lessons": [
+        {
+          "id": "LES-SYS-101-M02-L01",
+          "title": "User, Group, Permission (`chmod`/`chown`) & `sudo`",
+          "body": "Perhatikan string izin file **`-rwxr-x---`**:\n\n* **Digit 1 (`-`):** file biasa (`d` = direktori).\n\n* **Owner (`rwx` = 4+2+1 = `7`):** baca, tulis, eksekusi.\n\n* **Group (`r-x` = 4+0+1 = `5`):** baca & eksekusi.\n\n* **Others (`---` = `0`):** tanpa akses. Sehingga `-rwxr-x---` setara mode oktal **`750`**.\n\n  **Prinsip *Least Privilege*:** Bekerja sehari-hari sebagai user biasa, gunakan **`sudo`** hanya saat tugas administrasi diperlukan — **jangan** selalu login sebagai `root`!"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Tulis triplet baca dan tulis tanpa eksekusi.",
+          "en": "Triplet for read and write without execute.",
+          "options": []
+        }
+      ],
+      "titleEn": "Permissions and least privilege",
+      "note": "Triplet rwx bernilai 4,2,1. Izin direktori memiliki semantik berbeda dari file; ACL dan kebijakan tambahan dapat memengaruhi akses.",
+      "noteEn": "rwx corresponds to 4,2,1. Directory permission semantics differ from file permissions; ACLs and other controls may affect access.",
+      "check": {
+        "id": "check",
+        "prompt": "Nilai oktal untuk rw-?",
+        "en": "Octal digit for rw-?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Mode rw-r----- dalam oktal?",
+        "en": "Octal mode for rw-r-----?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Izin berkas",
+          "titleEn": "File permissions",
+          "body": "Maya dapat memperbarui laporan bulanan. Rafi anggota tim yang sama bisa membacanya, tetapi gagal menyimpan perubahan. Sebelum meminta perluasan hak akses, tentukan apakah hak tulis memang bagian dari pekerjaan Rafi.\n\nPisahkan satu karakter pertama sebagai tipe berkas. Sembilan karakter sisanya dibaca tiga per tiga untuk pemilik, grup dan lainnya. Di contoh pemilik memiliki rw-, grup r-- dan lainnya ---. Rafi memakai kelompok grup jika ia bukan pemilik dan menjadi anggota team.\n\nUntuk menyederhanakan latihan kita mengabaikan ACL tambahan, hak istimewa khusus dan izin direktori induk. Pada sistem nyata, akses melalui sebuah jalur juga memerlukan izin yang sesuai pada direktori yang dilewati. Catat batas asumsi saat menulis laporan.",
+          "bodyEn": "Maya can update the report. Rafi can read but cannot save. First ask whether writing is part of his task.\n\nSeparate the file type from the nine permission characters. Read three triplets for owner, group and others. A non-owner in team uses the middle triplet here.\n\nThis exercise omits ACLs, special privileges and parent traversal. State those assumptions when reporting real access behavior.",
+          "source": "https://www.gnu.org/s/coreutils/manual/coreutils.pdf#page=255"
+        }
+      ]
+    },
+    {
+      "id": "MOD-SYS-101-M03",
+      "title": "Proses, `systemd` & Diagnostik Jaringan",
+      "lessons": [
+        {
+          "id": "LES-SYS-101-M03-L01",
+          "title": "Proses, `systemd` & Diagnostik Jaringan",
+          "body": "* `ps aux` / `top` / `htop`: memantau proses aktif & penggunaan RAM/CPU.\n\n* `systemctl status <layanan>`: mengecek layanan berjalan atau gagal.\n\n* `ip addr`, `ss -tulnp` (melihat port terbuka beserta prosesnya), `curl -I <url>` (melihat HTTP response header)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Nama unit untuk memilih baris 10:04 pada contoh?",
+          "en": "Which unit produced the 10:04 entry?",
+          "options": []
+        }
+      ],
+      "titleEn": "Processes and service diagnosis",
+      "note": "Proses adalah instans program berjalan; layanan dikelola oleh service manager. Mulai dengan status dan log yang sah di mesin sendiri sebelum menyimpulkan masalah.",
+      "noteEn": "A process is a running program instance. A service manager tracks services. Inspect authorized local status and logs before drawing conclusions.",
+      "check": {
+        "id": "check",
+        "prompt": "Perintah systemctl untuk status layanan (subcommand)?",
+        "en": "systemctl subcommand to inspect service status?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Monitor menunjukkan 3 proses aktif dan 1 berhenti. Jumlah yang aktif?",
+        "en": "Monitor shows 3 running processes and 1 stopped. Running count?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Jurnal layanan",
+          "titleEn": "Service journal",
+          "body": "Satu komputer menjalankan layanan cetak dan penyimpanan. Jam yang berdekatan membuat semua pesan tampak berkaitan. Mulailah dengan pertanyaan sempit, kapan layanan penyimpanan melaporkan perubahan status?\n\nTandai baris dengan nama unit yang sesuai. Susun berdasarkan waktu dan pertahankan baris sebelum serta sesudah perubahan. Selisih waktu dua entri menggambarkan jarak pengamatan. Tanpa informasi tambahan, selisih ini belum tentu durasi gangguan yang persis.\n\nPada mesin latihan systemd, journalctl -u store.service memilih unit jika memang ada dan pengguna memiliki akses. Nama unit pada contoh bersifat fiktif. Untuk tugas ini, cukup gunakan potongan log yang tersedia dan jelaskan apa yang masih perlu dikonfirmasi kepada pemilik layanan.",
+          "bodyEn": "A host runs print and storage services. Start with one question, when did storage report a state change?\n\nFilter the unit and keep surrounding messages. The interval between observations may differ from actual outage duration.\n\nOn a systemd training machine journalctl -u selects an accessible unit. The example unit is fictional. Use the supplied records and note what the service owner must confirm.",
+          "source": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html"
+        }
+      ]
+    },
+    {
+      "id": "MOD-SYS-101-M04",
+      "title": "Bash Scripting & Parsing Log (`grep`, `awk`, `sed`)",
+      "lessons": [
+        {
+          "id": "LES-SYS-101-M04-L01",
+          "title": "Bash Scripting & Parsing Log (`grep`, `awk`, `sed`)",
+          "body": "Pipa (`|`) mengalirkan *stdout* satu perintah ke *stdin* perintah berikutnya:\n\n```\n# Contoh membaca 5 baris terakhir yang memuat \"Failed password\" pada log auth (VM lokal)\ngrep \"Failed password\" /var/log/auth.log | tail -n 5\n\n```\n\nSkrip Bash minimal selalu diawali *shebang* `#!/usr/bin/env bash` dan sebaiknya menambahkan `set -euo pipefail` agar skrip langsung berhenti saat terjadi error tak terduga (bukan terus jalan dengan data rusak)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Fungsi tanda pipa **`|`** di Bash adalah...",
+          "options": [
+            "Menghapus file",
+            "Mengalirkan output perintah kiri menjadi input perintah kanan",
+            "Menjalankan sebagai root",
+            "Mengompres folder"
+          ]
+        }
+      ],
+      "titleEn": "Shell pipelines and logs",
+      "note": "Pipe menghubungkan stdout ke stdin. Gunakan data log sintetis; kutip variabel dan periksa exit status. set -euo pipefail membantu namun tidak menangani semua kesalahan.",
+      "noteEn": "A pipe connects stdout to stdin. Use synthetic log data, quote variables and check exit status. Strict shell flags help but do not cover all failures.",
+      "check": {
+        "id": "check",
+        "prompt": "Perintah filter baris dengan pola?",
+        "en": "Command filtering lines by a pattern?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Log: OK, ERROR, OK, ERROR, WARN. Berapa baris ERROR?",
+        "en": "Log: OK, ERROR, OK, ERROR, WARN. How many ERROR rows?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Direktori standar Linux tempat penyimpanan log sistem dan layanan adalah...",
+      "options": [
+        "`/var/log`",
+        "`/bin`",
+        "`/tmp`",
+        "`/dev`"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Mode izin file oktal **`750`** setara dengan...",
+      "options": [
+        "`rwxrwxrwx`",
+        "`rwxr-x---`",
+        "`rw-r--r--`",
+        "`r--------`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Perintah modern Linux untuk melihat port TCP/UDP yang sedang *listening* beserta prosesnya adalah...",
+      "options": [
+        "`mkdir`",
+        "`ss -tulnp`",
+        "`touch`",
+        "`echo`"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Fungsi tanda pipa **`|`** di Bash adalah...",
+      "options": [
+        "Menghapus file",
+        "Mengalirkan output perintah kiri menjadi input perintah kanan",
+        "Menjalankan sebagai root",
+        "Mengompres folder"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Mengapa penggunaan **`sudo`** lebih aman daripada bekerja permanen sebagai akun **`root`**?",
+      "options": [
+        "Menerapkan prinsip *least privilege* dan meminimalkan dampak kesalahan ketik atau kompromi akun",
+        "Agar perintah berjalan tanpa internet",
+        "Karena `root` tidak bisa membaca `/etc`",
+        "Agar RAM lebih besar"
+      ]
+    }
+  ],
+  "intro": "Linux adalah keluarga sistem operasi berbasis kernel Linux. Bash adalah shell untuk menjalankan perintah, menghubungkan program dan membuat skrip. Keduanya umum pada server, DevOps, perangkat embedded dan pusat operasi keamanan. Kursus berfokus pada penggunaan CLI yang aman dan diagnosis berbasis bukti.",
+  "introEn": "Linux is an operating system family based on the Linux kernel. Bash executes commands, connects programs and scripts tasks. They are common in servers, DevOps, embedded systems and security operations.",
+  "project": "Di VM sendiri, buat direktori log latihan, atur izin minimum, dan buat skrip yang menghitung status ERROR dari log fiktif. Simpan output serta jelaskan kegagalan file yang tidak ada."
+}

@@ -1,0 +1,172 @@
+{
+  "id": "CRS-WEB-101",
+  "number": 19,
+  "name": "Internet & Web Fundamentals",
+  "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core",
+  "prerequisites": [
+    "CRS-CS-101"
+  ],
+  "sourceHours": 12,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-WEB-101-M01",
+      "title": "Client-Server, DNS, HTTP/HTTPS & Status Code",
+      "lessons": [
+        {
+          "id": "LES-WEB-101-M01-L01",
+          "title": "Client-Server, DNS, HTTP/HTTPS & Status Code",
+          "body": "Ketika kamu mengetik `https://contoh.id` di browser:\n\n1. **DNS Lookup:** Browser bertanya ke server DNS untuk menerjemahkan nama domain ramah manusia menjadi **alamat IP** server.\n\n2. **TCP + TLS Handshake:** Untuk **HTTPS**, browser dan server membangun koneksi terenkripsi agar data tidak disadap atau diubah di tengah jalan.\n\n3. **HTTP Request:** Browser mengirim permintaan (`GET`, `POST`, `PUT`, `DELETE`) beserta *header* (dan *body* jika mengirim data).\n\n4. **HTTP Response:** Server membalas dengan **Status Code** + header + isi halaman (HTML/JSON/gambar).\n\n| Kelompok Status | Contoh | Arti | \n| ----- | ----- | ----- | \n| **2xx (Success)** | `200 OK`, `201 Created` | Permintaan berhasil diproses | \n| **3xx (Redirect)** | `301`, `302` | Sumber daya pindah ke URL lain | \n| **4xx (Client Error)** | `400`, `401`, `403`, `404` | Masalah di sisi permintaan/izin pengguna | \n| **5xx (Server Error)** | `500`, `502`, `503` | Kegagalan di sisi server/backend | \n\n*Penting membedakan `401` vs `403`:* **`401 Unauthorized`** berarti *belum terautentikasi* (belum login/token invalid), sedangkan **`403 Forbidden`** berarti *sudah dikenali, tapi tidak punya izin akses*."
+        }
+      ],
+      "lab": "Buka **DevTools → Network Tab** pada halaman latihan milik sendiri, muat ulang halaman, lalu identifikasi: (1) 1 request dokumen HTML berstatus `200`, (2) metode HTTP yang dipakai, (3) `Content-Type` header respons, dan (4) apakah halaman menggunakan HTTPS.",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "TTL 600 detik diterima 13:52. Pukul berapa berakhir dalam model ini? Gunakan HH:MM.",
+          "en": "A 600-second TTL starts at 13:52. Expiry time in HH:MM?",
+          "options": []
+        }
+      ],
+      "titleEn": "HTTP and DNS",
+      "note": "DNS memetakan nama ke record, HTTPS melindungi transport. HTTP/3 memakai QUIC; contoh TCP/TLS berlaku untuk HTTP/1.1 dan HTTP/2.",
+      "noteEn": "DNS resolves names to records; HTTPS protects transport. HTTP/3 uses QUIC. TCP with TLS is the usual HTTP/1.1 or HTTP/2 model.",
+      "check": {
+        "id": "check",
+        "prompt": "Status untuk resource tidak ditemukan?",
+        "en": "Status for a missing resource?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "API berhasil membuat buku baru. Status yang lazim?",
+        "en": "An API created a new book. Typical status?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "DNS dan nama layanan",
+          "titleEn": "DNS and service names",
+          "body": "Pukul sembilan pagi portal kampus pindah server. Dari ruang dosen halaman baru langsung terbuka, tetapi dari laboratorium halaman lama masih muncul. Keduanya mengetik nama yang sama. Sebelum menyalahkan cache HTML, periksa apakah kedua klien memperoleh alamat tujuan yang sama.\n\nBayangkan resolver laboratorium memperoleh record pada 09.00 dengan TTL 300 detik. Selama masa cache itu, resolver dapat menjawab menggunakan informasi sebelumnya. Perubahan record di sumber otoritatif pukul 09.01 tidak mengirim perintah penghapusan ke setiap resolver yang pernah bertanya.\n\nGambarkan garis waktu. Pada 09.03 umur jawaban adalah 180 detik. Dalam model cache sederhana masih tersisa 120 detik. Resolver lain yang baru bertanya setelah perubahan mungkin sudah menerima alamat baru. Perbedaan ini dapat terjadi walau kedua resolver berjalan sesuai aturan.\n\nCatat nama, jenis record, waktu, sumber jawaban, alamat dan TTL tersisa. Jika kedua alamat sudah sama tetapi halaman berbeda, pertimbangkan bukti tambahan dari cache konten atau layanan aplikasi. DNS memberi informasi lokasi layanan, bukan isi halaman.",
+          "bodyEn": "At 09:00 a campus portal moves servers. The staff room sees the new site while the lab still sees the old one. Compare destination addresses before assuming an HTML cache issue.\n\nA resolver caching a 300-second answer at 09:00 can keep serving it after the authority changes at 09:01. The update does not flush every resolver.\n\nAt 09:03 the answer is 180 seconds old, leaving 120 seconds in a simple cache. A second resolver asking after the change may have the newer address.\n\nRecord name, type, time, resolver, answer and remaining TTL. If addresses agree but pages differ, investigate application or content caching.",
+          "source": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Howto/Web_mechanics/What_is_a_domain_name"
+        },
+        {
+          "title": "Dari koneksi ke HTTP",
+          "titleEn": "From connection to HTTP",
+          "body": "Dua pengguna mengatakan “internet mati”. Pengguna pertama melihat pesan bahwa nama layanan tidak ditemukan. Pengguna kedua melihat halaman 404 dengan logo kampus. Memperlakukan keduanya sebagai gangguan yang sama dapat menghabiskan waktu tim jaringan dan tim aplikasi.\n\nIkuti alur contoh HTTPS melalui TCP. Klien mencari alamat, membangun koneksi, menyepakati saluran TLS lalu mengirim permintaan HTTP. Jika ada respons HTTP 404 dari layanan perantara, setidaknya ada pihak HTTP yang berhasil merespons. Hal itu belum memastikan permintaan mencapai server asal.\n\nBandingkan alamat yang diminta dengan kontrak aplikasi. Sebuah tautan lama bisa menuju sumber daya yang sudah dipindahkan. Pada kasus resolusi nama gagal, bahkan alamat tujuan mungkin belum tersedia. Meneliti daftar halaman aplikasi terlalu dini pada kasus itu.\n\nBuat tabel hasil setiap tahap dengan kategori berhasil, gagal, atau belum diketahui. Jangan mengisi kolom yang tidak memiliki bukti. Diagram ini mengasumsikan koneksi baru tanpa cache, proxy khusus atau HTTP/3.",
+          "bodyEn": "Two users report an outage. One sees a name lookup failure. The other receives a branded 404. They need different evidence.\n\nFor a new HTTPS connection over TCP, the client resolves a name, connects, negotiates TLS and exchanges HTTP messages. A 404 indicates an HTTP responder, possibly an intermediary rather than the origin.\n\nCompare the requested address with application routes. A stale link can reach a missing page. In a lookup failure the destination may still be unknown.\n\nMark each stage successful, failed or unobserved. This simplified path excludes cached responses and HTTP/3.",
+          "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        },
+        {
+          "title": "Membaca respons",
+          "titleEn": "Reading responses",
+          "body": "Pencarian buku menghasilkan halaman kosong. Kamu perlu membedakan kondisi tidak ada buku yang cocok, identitas buku tidak dikenal dan koneksi terputus. Ketiganya terlihat sama jika antarmuka hanya menampilkan daftar yang gagal terisi.\n\nLihat kontrak layanan contoh. Permintaan koleksi berhasil dengan 200 dan array kosong berarti pencarian berjalan tetapi tidak menemukan anggota. Permintaan untuk satu ID yang tidak tersedia menghasilkan 404. Jika tidak ada respons, aplikasi belum mendapat status HTTP dan perlu menampilkan pesan koneksi yang sesuai.\n\nRancang pesan berbeda untuk setiap hasil. Pada koleksi kosong, tawarkan penghapusan filter. Pada halaman buku yang hilang, berikan tautan kembali ke katalog. Saat koneksi terganggu, pertahankan istilah pencarian agar pengguna tidak mengetik ulang.",
+          "bodyEn": "A blank catalog could mean no matches, a missing item or a disconnected client.\n\nIn this contract a successful collection request can return 200 with an empty array. A missing item gives 404. Without a response, no HTTP status is available.\n\nOffer filter reset for an empty search, a catalog link for a missing book and a retry that preserves the query for a connection issue.",
+          "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        },
+        {
+          "title": "Membuat sumber daya",
+          "titleEn": "Creating resources",
+          "body": "Petugas perpustakaan memilih Simpan. Jaringan terputus sesudah server menerima formulir, tetapi sebelum layar menampilkan hasil. Apakah aman langsung mengirim ulang? Bisa jadi buku sudah tercatat, sehingga pengiriman kedua menciptakan duplikasi.\n\nPada alur normal, klien mengirim POST dengan data yang memenuhi kontrak. Server membuat sumber daya dan membalas 201. Klien membaca Location untuk membuka detail. Jika koneksi putus, catat status sebagai belum diketahui dan gunakan mekanisme pencocokan yang disediakan layanan.\n\nUntuk operasi yang rawan pengulangan, tim dapat menyepakati kunci idempotensi per permintaan logis. Server harus benar-benar mendukung mekanismenya. Menonaktifkan tombol sementara mengurangi klik ganda tetapi tidak menjamin hanya satu pencatatan.",
+          "bodyEn": "A librarian submits a form and loses connectivity after the server receives it. A blind retry could duplicate a book.\n\nNormally the server replies 201 and Location identifies the new resource. If the response is lost, treat completion as unknown and reconcile according to the contract.\n\nA service may support an idempotency key for each logical operation. Merely disabling the button cannot guarantee exactly one record.",
+          "source": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Status"
+        }
+      ]
+    },
+    {
+      "id": "MOD-WEB-101-M02",
+      "title": "Browser Rendering Pipeline, Cookies, Same-Origin & CORS",
+      "lessons": [
+        {
+          "id": "LES-WEB-101-M02-L01",
+          "title": "Browser Rendering Pipeline, Cookies, Same-Origin & CORS",
+          "body": "1. **Rendering Pipeline:** Browser mem-parsing HTML menjadi **DOM**, CSS menjadi **CSSOM**, menggabungkannya menjadi *Render Tree*, menghitung ukuran (*Layout*), lalu menggambar piksel (*Paint*).\n\n2. **Cookies & Keamanan Dasar:** Cookie sesi login wajib menyertakan atribut **`HttpOnly`** (tidak dapat dibaca langsung melalui document.cookie; XSS masih dapat memicu aksi dalam sesi), **`Secure`** (hanya lewat HTTPS), dan **`SameSite`** (membantu cegah CSRF).\n\n3. **Same-Origin Policy (SOP) & CORS:** Browser secara default melarang skrip dari situs A membaca data privat situs B; **CORS** adalah mekanisme header eksplisit dari server untuk mengizinkan origin tepercaya tertentu."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Status HTTP yang tepat ketika pengguna **sudah login**, tetapi **tidak punya hak akses** ke halaman admin adalah...",
+          "options": [
+            "`200`",
+            "`301`",
+            "`403 Forbidden`",
+            "`500`"
+          ]
+        }
+      ],
+      "titleEn": "Rendering and browser boundaries",
+      "note": "DOM merepresentasikan struktur dokumen. Same-origin policy membatasi pembacaan lintas origin; CORS memberikan izin browser, bukan otorisasi akses pengguna.",
+      "noteEn": "DOM represents document structure. Same-origin policy restricts cross-origin reads; CORS grants browser read permission, not user authorization.",
+      "check": {
+        "id": "check",
+        "prompt": "Atribut cookie mencegah pembacaan document.cookie?",
+        "en": "Cookie attribute blocking document.cookie reads?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "https://a.example:443 dan https://a.example:8443 satu origin? ya/tidak",
+        "en": "Are the two URLs the same origin? yes/no.",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Fungsi utama **DNS** adalah...",
+      "options": [
+        "Mengenkripsi password",
+        "Menerjemahkan nama domain menjadi alamat IP",
+        "Menyimpan CSS",
+        "Mempercepat SSD"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Status HTTP yang tepat ketika pengguna **sudah login**, tetapi **tidak punya hak akses** ke halaman admin adalah...",
+      "options": [
+        "`200`",
+        "`301`",
+        "`403 Forbidden`",
+        "`500`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Atribut cookie yang mencegah JavaScript membaca cookie sesi adalah...",
+      "options": [
+        "`HttpOnly`",
+        "`Color`",
+        "`Font`",
+        "`Align`"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Apa fungsi **TLS/HTTPS**?",
+      "options": [
+        "Mengenkripsi dan menjaga integritas komunikasi antara browser dan server",
+        "Mengganti DNS",
+        "Mengompres gambar",
+        "Menghapus kebutuhan backend"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Apa hasil parsing HTML oleh browser sebelum digabung dengan CSSOM?",
+      "options": [
+        "SQL",
+        "DOM (*Document Object Model*)",
+        "BIOS",
+        "Registry"
+      ]
+    }
+  ],
+  "intro": "Web adalah sistem aplikasi dan dokumen yang diakses melalui jaringan. Browser bertukar pesan dengan server menggunakan protokol HTTP; DNS membantu menemukan alamat layanan. Contoh: ketika membuka halaman katalog, browser dapat mengambil HTML, stylesheet dan JSON dari endpoint yang berbeda. Memahami alur permintaan memudahkan debugging dan keamanan.",
+  "introEn": "The web connects applications and documents over networks. Browsers exchange HTTP messages with servers and DNS helps locate services. A catalog may request HTML, stylesheets and JSON from different endpoints. Understanding the request flow helps debugging and security.",
+  "project": "Gunakan DevTools pada situs latihan sendiri. Catat URL, method, status, content type dan timing untuk HTML serta JSON. Jelaskan perbedaan satu respons sukses dan satu respons gagal."
+}

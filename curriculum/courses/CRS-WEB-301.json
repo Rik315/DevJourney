@@ -1,0 +1,229 @@
+{
+  "id": "CRS-WEB-301",
+  "number": 25,
+  "name": "Next.js Fullstack Architecture",
+  "source": "https://nextjs.org/docs/app",
+  "prerequisites": [
+    "CRS-WEB-203"
+  ],
+  "sourceHours": 40,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-WEB-301-M01",
+      "title": "App Router, Layouts & Turbopack",
+      "lessons": [
+        {
+          "id": "LES-WEB-301-M01-L01",
+          "title": "App Router, Layouts & Turbopack",
+          "body": "Next.js **App Router** (`app/`) memetakan struktur folder menjadi rute URL:\n- `app/page.tsx` → `/`\n- `app/courses/[id]/page.tsx` → rute dinamis `/courses/CRS-CS-101`\n- `app/layout.tsx` → kerangka bersama yang tidak di-*unmount* saat berpindah halaman.\n- **Setup Default:** Memerlukan minimal **Node.js 20.9+** (rekomendasi **26 LTS**) dan **TypeScript 5.1+** (acuan terbaru **TypeScript**), dengan **Turbopack** sebagai bundler cepat bawaan."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Tulis jalur berkas halaman /kelas/java dari app memakai TSX.",
+          "en": "Write the TSX page path from app for /kelas/java.",
+          "options": []
+        }
+      ],
+      "titleEn": "App Router and layouts",
+      "note": "App Router memakai file khusus page dan layout. Segmen [id] dinamis, layout menyediakan kerangka bersama. Gunakan dokumentasi versi terpasang untuk setup.",
+      "noteEn": "App Router uses special page and layout files. [id] represents a dynamic segment; layouts supply shared UI. Follow setup docs for the installed version.",
+      "check": {
+        "id": "check",
+        "prompt": "File untuk konten rute?",
+        "en": "File containing route UI?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "File TSX untuk /courses/[id] di App Router?",
+        "en": "TSX path for /courses/[id] in App Router?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Mengenal Next.js",
+          "titleEn": "Introducing Next.js",
+          "body": "Bayangkan dua halaman toko, /produk dan /produk/baru. Keduanya memiliki navigasi yang sama. Jika setiap halaman menyalin navigasi, perubahan menu harus dikerjakan dua kali. Next.js menyediakan aturan folder yang membantu memisahkan bagian bersama dari isi khusus halaman.\n\nBuat pohon folder di kertas. Di bawah app, tulis produk. Di dalamnya letakkan layout.tsx untuk kerangka dan page.tsx untuk daftar. Tambahkan folder baru yang berisi page.tsx untuk formulir. Ketika rute /produk/baru dibuka, kerangka produk membungkus formulir melalui children. Isi halaman daftar tidak otomatis ikut muncul.\n\nPerhatikan huruf besar pada nama fungsi komponen dan nilai JSX yang dikembalikannya. Contoh berikut perlu proyek Next.js. Playground HTML biasa tidak mengompilasi JSX. Coba petakan alamat lebih dulu, baru tulis komponen.",
+          "bodyEn": "Consider a store with /produk and /produk/baru. Both share a menu. Copying the menu creates two places to update.\n\nDraw app/produk containing layout.tsx and page.tsx, then add baru/page.tsx. For /produk/baru the product layout receives the form as children. The list page does not automatically appear inside the form.\n\nThe capitalized function returns JSX. Run this example in a Next.js project, since a plain HTML preview does not compile JSX.",
+          "source": "https://nextjs.org/docs/app/getting-started/layouts-and-pages"
+        }
+      ]
+    },
+    {
+      "id": "MOD-WEB-301-M02",
+      "title": "Server Components vs Client Components",
+      "lessons": [
+        {
+          "id": "LES-WEB-301-M02-L01",
+          "title": "Server Components vs Client Components",
+          "body": "- **Server Component (default):** Boleh `async`, boleh membaca database dan `process.env.DATABASE_URL` secara aman, **0 KB** bundel JS tambahan ke browser.\n- **Client Component (`\"use client\"`):** Wajib hanya bila membutuhkan `useState`, `useEffect`, event handler (`onClick`), atau API browser (`window`, `localStorage`).\n- **Prinsip Emas:** Dorong `\"use client\"` sekecil mungkin ke *leaf component* dan hanya kirim **props minimal yang serializable** (jangan pernah oper `passwordHash` atau token rahasia!)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Mengapa kredensial database (`DATABASE_URL`) tidak boleh diakses di Client Component?",
+          "options": [
+            "Karena kode Client Component dikirim ke browser sehingga rahasia bisa dilihat pengguna",
+            "Karena SQL tidak mendukung HTTPS",
+            "Karena TypeScript melarang string",
+            "Karena Tailwind v4 menghapus `.env`"
+          ]
+        }
+      ],
+      "titleEn": "Server and client components",
+      "note": "Server Component dapat mengambil data privat di server, tetapi output dan props yang dikirim harus dianggap publik. Client Component digunakan untuk interaksi state browser.",
+      "noteEn": "Server Components can fetch private data on the server, but serialized output and props may be visible to clients. Use Client Components for client-side state and event handlers.",
+      "check": {
+        "id": "check",
+        "prompt": "Directive Client Component?",
+        "en": "Client Component directive?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Tombol perlu useState. Server atau client component?",
+        "en": "A button needs useState. Server or client component?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-WEB-301-M03",
+      "title": "Data Fetching, Server Actions & TypeScript",
+      "lessons": [
+        {
+          "id": "LES-WEB-301-M03-L01",
+          "title": "Data Fetching, Server Actions & TypeScript",
+          "body": "Gunakan **Server Actions** (`\"use server\"`) untuk mutasi data (submit form, simpan progres kursus) yang wajib disertai **validasi input server-side** dan pengecekan autentikasi/otorisasi (jangan pernah percaya validasi browser saja!)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Keunggulan arsitektur konfigurasi **Tailwind CSS v4.x** dibanding v3 adalah...",
+          "options": [
+            "Wajib memakai `tailwind.config.js` lebih panjang",
+            "Pendekatan **CSS-first** lebih cepat & ringkas tanpa bergantung file JS config",
+            "Hanya bekerja pada Internet Explorer",
+            "Tidak mendukung warna"
+          ]
+        }
+      ],
+      "titleEn": "Server Actions and mutations",
+      "note": "Server Actions tetap membutuhkan autentikasi, otorisasi per operasi dan validasi. Tipe TypeScript tidak memvalidasi data runtime.",
+      "noteEn": "Server Actions still need authentication, authorization and runtime validation. TypeScript types do not validate incoming runtime values.",
+      "check": {
+        "id": "check",
+        "prompt": "Validasi data sebelum database dilakukan di server atau browser saja?",
+        "en": "Validate incoming mutations on server or browser only?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "User A meminta perubahan data B tanpa izin. Izinkan atau tolak?",
+        "en": "User A asks to edit B's record without permission. allow or deny?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-WEB-301-M04",
+      "title": "Styling CSS-First dengan Tailwind CSS v4 & Deployment",
+      "lessons": [
+        {
+          "id": "LES-WEB-301-M04-L01",
+          "title": "Styling CSS-First dengan Tailwind CSS v4 & Deployment",
+          "body": "Sejak **Tailwind CSS v4** (Mei 2026), konfigurasi beralih ke **CSS-first** (`@import \"tailwindcss\";` dan `@theme`), meninggalkan ketergantungan pada file `tailwind.config.js` lama, ditambah utilitas scrollbar bawaan, *logical properties*, `zoom`, `tab-size`, dan dukungan `@variant` lebih baik."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Syarat keamanan wajib di dalam **Server Action** (`\"use server\"`) sebelum menyimpan perubahan ke database adalah...",
+          "options": [
+            "Cukup validasi di frontend",
+            "Lakukan autentikasi, otorisasi, dan validasi input di server",
+            "Nonaktifkan TypeScript",
+            "Kirim password lewat query URL"
+          ]
+        }
+      ],
+      "titleEn": "Styling and deployment",
+      "note": "Tailwind v4 mendukung konfigurasi CSS-first. Build produksi dan tes environment server sebelum deployment; jangan menaruh rahasia pada variabel publik.",
+      "noteEn": "Tailwind v4 supports CSS-first configuration. Build and test the production environment before deploying; keep secrets out of public variables.",
+      "check": {
+        "id": "check",
+        "prompt": "Perintah npm untuk build (subcommand setelah npm run)?",
+        "en": "npm run script for production build?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Database key harus server atau NEXT_PUBLIC?",
+        "en": "Database key belongs on server or NEXT_PUBLIC?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Komponen di dalam folder `app/` Next.js App Router secara default adalah...",
+      "options": [
+        "Client Component",
+        "Server Component",
+        "Web Worker",
+        "File CSS"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Mengapa kredensial database (`DATABASE_URL`) tidak boleh diakses di Client Component?",
+      "options": [
+        "Karena kode Client Component dikirim ke browser sehingga rahasia bisa dilihat pengguna",
+        "Karena SQL tidak mendukung HTTPS",
+        "Karena TypeScript melarang string",
+        "Karena Tailwind v4 menghapus `.env`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Keunggulan arsitektur konfigurasi **Tailwind CSS v4.x** dibanding v3 adalah...",
+      "options": [
+        "Wajib memakai `tailwind.config.js` lebih panjang",
+        "Pendekatan **CSS-first** lebih cepat & ringkas tanpa bergantung file JS config",
+        "Hanya bekerja pada Internet Explorer",
+        "Tidak mendukung warna"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Syarat keamanan wajib di dalam **Server Action** (`\"use server\"`) sebelum menyimpan perubahan ke database adalah...",
+      "options": [
+        "Cukup validasi di frontend",
+        "Lakukan autentikasi, otorisasi, dan validasi input di server",
+        "Nonaktifkan TypeScript",
+        "Kirim password lewat query URL"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "File khusus App Router yang membungkus banyak halaman tanpa kehilangan state navigasi saat pindah rute adalah...",
+      "options": [
+        "`layout.tsx`",
+        "`secret.env`",
+        "`package.lock`",
+        "`readme.txt`"
+      ]
+    }
+  ],
+  "intro": "Next.js adalah framework berbasis React yang menyediakan routing, rendering server/client, dan fasilitas pembangunan aplikasi full stack. Dipakai untuk katalog, portal pembelajaran, situs konten dan aplikasi yang memerlukan halaman interaktif serta data server. Perbedaan pentingnya adalah lokasi eksekusi: komponen server boleh menggunakan akses privat, komponen client menangani interaksi browser.",
+  "introEn": "Next.js is a React framework with routing, server/client rendering and full-stack facilities. It suits catalogs, learning portals and content websites. Server code can access private resources; client components manage browser interactions.",
+  "project": "Buat katalog mini App Router dengan rute dinamis, data server dan filter client. Validasi input pada server dan tes build produksi. Pastikan rahasia tidak ikut dikirim ke browser."
+}

@@ -1,6 +1,7 @@
 import {createClient} from '@supabase/supabase-js'
 import {assess} from '../../../lib/grading.mjs'
 import courses from '../../../lib/rubric.json'
+import {courses as academyCourses,assessAcademy} from '../../../lib/academy-grade.mjs'
 
 export const dynamic='force-dynamic'
 const fields='key,course,title,who,date,modules,revoked'
@@ -61,9 +62,11 @@ export async function POST(req:Request){
   const uid=await owner(req,db)
   if(!uid)return reply(401)
   const v=await req.json().catch(()=>null)
-  if(!Number.isInteger(v?.course)||!courses[v.course]||v.consent!==true||typeof v.name!=='string'||!v.name.trim()||v.name.length>42)return reply(400)
-  const t=courses[v.course]
-  const report=assess(t,v.records)
+  if(!Number.isInteger(v?.course)||v.consent!==true||typeof v.name!=='string'||!v.name.trim()||v.name.length>42)return reply(400)
+  const modern=academyCourses.find(c=>c.number===v.course)
+  const t=modern||courses[v.course]
+  if(!t)return reply(400)
+  const report=modern?assessAcademy(modern.id,v.records):assess(t,v.records)
   if(!report)return reply(422)
   const {error}=await db.from('credentials').insert({owner_id:uid,course:v.course,who:v.name.trim(),title:t.name,...report})
   if(error&&error.code!=='23505')return reply(503)

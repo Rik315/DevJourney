@@ -1,0 +1,240 @@
+{
+  "id": "CRS-CYB-101",
+  "number": 21,
+  "name": "Introduction to Cybersecurity",
+  "source": "https://www.nist.gov/cyberframework",
+  "prerequisites": [],
+  "sourceHours": 20,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-CYB-101-M01",
+      "title": "CIA Triad, Defense-in-Depth & NIST CSF 2.0",
+      "lessons": [
+        {
+          "id": "LES-CYB-101-M01-L01",
+          "title": "CIA Triad, Defense-in-Depth & NIST CSF 2.0",
+          "body": "Keamanan siber dibangun di atas tiga pilar **CIA Triad**:\n\n* **Confidentiality:** Data hanya boleh diakses pihak berizin (enkripsi, kontrol akses, MFA).\n\n* **Integrity:** Data tidak boleh dimodifikasi secara tidak sah (hashing, tanda tangan digital, audit log).\n\n* **Availability:** Sistem tersedia saat dibutuhkan (redundansi, backup teruji, mitigasi DDoS).\n\n**Defense-in-Depth:** Jangan bertumpu pada satu lapisan pertahanan saja (misalnya hanya firewall). Padukan MFA, *least privilege*, enkripsi, pembaruan patch rutin, dan monitoring log.\n\n**NIST CSF 2.0 (6 Fungsi Inti):** `GOVERN (GV)` sebagai pusat tata kelola risiko, mengarahkan `IDENTIFY (ID)`, `PROTECT (PR)`, `DETECT (DE)`, `RESPOND (RS)`, dan `RECOVER (RC)`."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Portal kembali online, tetapi angka terbaru salah. Huruf CIA apa yang masih perlu diuji terkait ketepatan data?",
+          "en": "The portal is online but values are incorrect. Which CIA initial describes accuracy?",
+          "options": []
+        }
+      ],
+      "titleEn": "CIA and NIST CSF",
+      "note": "CIA memetakan kerahasiaan, integritas dan ketersediaan. NIST CSF 2.0 mengatur hasil keamanan melalui enam fungsi; gunakan bersama konteks organisasi.",
+      "noteEn": "CIA distinguishes confidentiality, integrity and availability. NIST CSF 2.0 groups cybersecurity outcomes into six functions led by governance.",
+      "check": {
+        "id": "check",
+        "prompt": "Huruf CIA untuk perubahan nilai tanpa izin?",
+        "en": "CIA letter for unauthorized changes?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Backup dipulihkan dan layanan kembali berjalan. Fungsi CSF mana?",
+        "en": "A backup is restored and service resumes. Which CSF function?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "CIA triad",
+          "titleEn": "CIA triad",
+          "body": "Pagi ini bagian akademik menerima tiga laporan. Seorang mahasiswa melihat nilai kelas lain. Nilai praktikum seorang teman berubah tanpa persetujuan. Setelah itu portal sama sekali tidak dapat dibuka. Jika kamu hanya menulis “portal bermasalah”, tim mana yang harus bekerja lebih dulu?\n\nPisahkan objek, tindakan, dan akibatnya. Pada kasus pertama, orang yang tidak berhak bisa membaca informasi. Ini menyangkut kerahasiaan. Pada kasus kedua, isi catatan tidak lagi dapat dipercaya sehingga keutuhan perlu diperiksa. Kasus ketiga menyangkut ketersediaan. Satu insiden bisa berdampak pada lebih dari satu aspek. Jangan memaksakan satu label bila bukti menunjukkan dua dampak.\n\nPertimbangkan tindakan memulihkan portal dari cadangan kemarin. Pengguna mungkin kembali bisa masuk, tetapi nilai yang diinput pagi ini bisa hilang. Sebelum menutup insiden, cocokkan beberapa catatan terbaru dengan sumber yang dipercaya dan minta pemilik proses memvalidasi hasil. Ukuran keberhasilan pemulihan harus mencakup fungsi yang dipakai pengguna.\n\nDi catatanmu, buat tabel tiga kolom. Tulis fakta, aspek yang terdampak, lalu bukti tambahan yang kamu perlukan. Pada kasus perubahan nilai, misalnya, riwayat perubahan membantu membedakan koreksi resmi dari perubahan tanpa persetujuan.",
+          "bodyEn": "Three students report seeing another class’s grades, an unapproved grade change and an unavailable portal. A single “portal problem” ticket hides important differences.\n\nSeparate asset, action and effect. Unauthorized reading concerns confidentiality, an unreliable record concerns integrity, and inability to use the service concerns availability. One incident can affect multiple properties.\n\nRestoring yesterday’s backup might restore access while losing this morning’s grades. Compare recent entries to a trusted source and ask the process owner to validate the result.\n\nWrite a three-column note of facts, affected property and missing evidence. A change history can distinguish approved corrections from unauthorized edits.",
+          "source": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "Hak akses minimum",
+          "titleEn": "Least privilege",
+          "body": "Staf magang diminta memeriksa total penjualan cabang Bekasi untuk satu bulan. Ia menerima peran editor seluruh cabang karena itulah akun yang paling mudah diberikan. Selain dapat membaca data yang tidak relevan, ia bisa mengubah transaksi tanpa sengaja.\n\nUraikan pekerjaan dengan empat pertanyaan. Siapa pelakunya? Data cabang dan periode mana yang diperlukan? Tindakan apa yang diizinkan? Kapan tugas berakhir? Pada kasus ini jawabannya seorang staf, ringkasan satu cabang, baca saja, sampai akhir penugasan. Unduh data mentah merupakan keputusan terpisah dari melihat ringkasan.\n\nBandingkan dua daftar izin sebelum dan sesudah perubahan. Uji bahwa laporan yang memang diperlukan tetap terbuka. Uji juga bahwa perubahan dan akses cabang lain ditolak menggunakan identitas latihan. Penolakan semua tindakan bisa tampak aman tetapi membuat tugas mustahil dilakukan.\n\nTuliskan siapa yang akan meninjau izin ketika staf pindah bagian. Akun lama yang tetap aktif setelah rotasi adalah contoh izin yang dahulu tepat lalu menjadi berlebihan.",
+          "bodyEn": "An intern needs one branch’s monthly sales total. Granting every branch’s editor role exposes unrelated data and permits accidental edits.\n\nSpecify who, which records, allowed actions and expiration. Viewing one summary is different from downloading raw sales.\n\nCompare permissions before and after the change. Confirm that the intended report opens while updates and unrelated branches are denied using training identities. Blocking everything prevents the work.\n\nRecord who reviews permissions at the end of the assignment. Appropriate access can become excessive as roles change.",
+          "source": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "Pemulihan layanan",
+          "titleEn": "Service recovery",
+          "body": "Koperasi mencadangkan transaksi setiap pukul 22.00. Server berhenti pukul 10.00 esok harinya. Teknisi mengatakan berkas cadangan masih ada. Pengurus menanyakan dua hal berbeda, kapan kasir dapat beroperasi lagi dan berapa transaksi yang mungkin harus dicatat ulang.\n\nRTO adalah sasaran durasi pemulihan layanan. RPO menyatakan seberapa jauh ke belakang organisasi dapat menerima kehilangan perubahan data dalam ukuran waktu. Jika satu-satunya salinan berasal dari pukul 22.00, jarak ke gangguan adalah 12 jam. Itu merupakan paparan aktual pada skenario ini, bukan otomatis target yang disepakati.\n\nDalam latihan pemulihan, salin data ke lingkungan terpisah. Catat waktu mulai, kapan layanan dapat dibuka dan kapan transaksi percobaan berhasil. Bandingkan jumlah baris dan transaksi terakhir dengan catatan tepercaya. Jam berhenti ketika fungsi yang disepakati siap, bukan ketika proses penyalinan selesai.\n\nJika pencarian transaksi masih gagal setelah halaman awal muncul, laporkan fungsi yang belum pulih. Informasi ini lebih berguna bagi pengurus daripada satu kata “selesai”.",
+          "bodyEn": "A cooperative backs up at 22:00 and its server stops at 10:00 next morning. Managers need two answers, when checkout can resume and how much work may need re-entry.\n\nRTO targets recovery duration. RPO expresses acceptable loss of recent changes in time. The latest backup is twelve hours old, which is observed exposure rather than a negotiated target.\n\nRestore separately, timestamp each step, reconcile row counts and perform a sample transaction. Stop the timer when the agreed service is usable.\n\nIf transaction search fails while the homepage works, report that missing function explicitly.",
+          "source": "https://www.nist.gov/cyberframework"
+        }
+      ]
+    },
+    {
+      "id": "MOD-CYB-101-M02",
+      "title": "Ancaman Modern, Kerentanan, Attack Surface & AI Security",
+      "lessons": [
+        {
+          "id": "LES-CYB-101-M02-L01",
+          "title": "Ancaman Modern, Kerentanan, Attack Surface & AI Security",
+          "body": "Bedakan tiga istilah penting:\n\n* **Vulnerability (Kerentanan):** Kelemahan pada sistem/kode/konfigurasi (mis. password lemah atau software belum di-patch).\n\n* **Threat (Ancaman):** Potensi aktor atau kejadian yang dapat mengeksploitasi kerentanan (mis. *phishing*, *ransomware*, bencana alam).\n\n* **Risk (Risiko):** Potensi dampak kerugian × kemungkinan terjadinya ancaman.\n\n**AI Security Awareness (selaras MITRE ATT&CK, Okt 2026):** Aplikasi modern yang memakai LLM/AI menghadapi risiko baru seperti *Direct/Indirect Prompt Injection* (teks tak tepercaya memanipulasi instruksi AI) dan *AI-Enabled Exfiltration*. Perlakukan seluruh output/input eksternal ke agen AI sebagai data tidak tepercaya (*untrusted*)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Lengkapi istilah risiko yang tersisa setelah kontrol, risiko …",
+          "en": "Complete the term for risk remaining after controls, … risk.",
+          "options": []
+        }
+      ],
+      "titleEn": "Threats, weaknesses and risk",
+      "note": "Ancaman adalah kemungkinan kejadian, kerentanan kelemahan, risiko mempertimbangkan dampak serta kemungkinan. Masukan AI eksternal harus dianggap data tak tepercaya.",
+      "noteEn": "A threat is a potential adverse event; a vulnerability is a weakness. Risk considers likelihood and impact. Treat external AI content as untrusted data.",
+      "check": {
+        "id": "check",
+        "prompt": "Kelemahan sistem disebut threat atau vulnerability?",
+        "en": "A system weakness is a threat or vulnerability?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Dampak 4 dan kemungkinan 3 pada matriks perkalian contoh. Skor risiko?",
+        "en": "Impact 4 and likelihood 3 on a multiplication matrix. Risk score?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Aset, ancaman dan risiko",
+          "titleEn": "Assets, threats and risk",
+          "body": "Pemilik toko menyebut “risiko kami adalah laptop”. Laptop adalah benda yang kita jaga. Untuk menentukan keputusan berikutnya, tanyakan pekerjaan apa yang berhenti jika laptop rusak. Ternyata daftar pesanan selama satu minggu hanya tersimpan di sana.\n\nSusun kalimat yang bisa diperiksa. Jika penyimpanan rusak saat daftar pesanan hanya memiliki satu salinan, tim dapat kehilangan rincian pengiriman dan harus menghubungi ulang pelanggan. Sekarang kita dapat membedakan peristiwa pemicu, kelemahan dan dampak usaha.\n\nBandingkan dua usulan. Membeli pelindung layar mungkin membantu terhadap benturan ringan. Menyimpan cadangan yang telah diuji di lokasi terpisah mengurangi dampak kegagalan penyimpanan. Pilihan yang masuk akal bergantung pada kejadian yang sedang ditangani. Jika kedua salinan berada di tas yang sama, kehilangan tas tetap berdampak pada keduanya.\n\nCatat siapa pemilik risiko, kapan pemulihan terakhir diuji dan apa yang masih dapat gagal. Risiko yang tersisa setelah kontrol diterapkan dikenal sebagai risiko residual.",
+          "bodyEn": "A store owner calls a laptop a risk. Ask which work stops if it breaks. A week of shipping orders exists only on that machine.\n\nDescribe the event, weakness and business impact. Storage failure could destroy the only dispatch list, forcing staff to contact customers again.\n\nA screen protector addresses some physical damage. A tested separate backup reduces the impact of storage failure. Two copies in the same bag still share a failure mode.\n\nIdentify who owns the risk and what can still go wrong. Risk remaining after controls is residual risk.",
+          "source": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "Identitas dan MFA",
+          "titleEn": "Identity and MFA",
+          "body": "Portal kampus meminta kata sandi lalu pertanyaan tentang nama sekolah dasar. Pengguna melewati dua layar. Apakah itu cukup untuk menyebutnya autentikasi multifaktor? Coba klasifikasikan bukti yang diminta pada kedua layar itu.\n\nKata sandi dan jawaban pertanyaan sama-sama berasal dari pengetahuan. Menambah jumlah rahasia tidak menambah kategori faktor. Sebaliknya, penggunaan kunci keamanan fisik dapat membuktikan penguasaan atas perangkat di samping kata sandi. Faktor lain dapat berkaitan dengan karakteristik pengguna, misalnya biometrik yang digunakan untuk membuka autentikator.\n\nSetelah identitas dipastikan, portal masih harus menentukan apakah akun ini boleh menyetujui perubahan nilai. Itulah peran otorisasi. Mahasiswa dan dosen dapat sama-sama masuk dengan MFA tetapi memiliki kewenangan berbeda.\n\nPertimbangkan juga prosedur kehilangan perangkat. Tuliskan mekanisme pemulihan resmi yang tersedia, siapa yang berhak menyetujui, dan bagaimana pemilik akun diberi tahu. Jangan mencatat kode pemulihan asli pada jurnal latihan.",
+          "bodyEn": "A campus portal asks for a password and the name of your primary school. Classify the evidence on both screens.\n\nBoth answers rely on knowledge. A physical security key can instead add possession to a password. Biometrics may unlock an authenticator.\n\nAfter sign-in the portal still decides who can approve a grade change. This is authorization. Students and teachers can use identical authentication while having different rights.\n\nDocument the approved lost-device process without putting real recovery codes in training notes.",
+          "source": "https://www.nist.gov/identity-access-management"
+        },
+        {
+          "title": "Perlindungan data",
+          "titleEn": "Protecting data",
+          "body": "Seorang mahasiswa membuka transkrip melalui HTTPS di komputer ruang baca. Ia mengunduh PDF, keluar dari portal lalu pergi. Pengguna berikutnya menemukan berkas di folder unduhan. Bagian mana dari perjalanan data yang perlu diperbaiki?\n\nGambarkan tiga keadaan. Data sedang ditransmisikan dari layanan ke browser, sedang diproses saat ditampilkan, lalu tersimpan pada perangkat setelah diunduh. Perlindungan koneksi berlaku pada bagian transmisi. Browser harus dapat membaca isinya di titik akhir agar pengguna dapat melihat dokumen.\n\nKeluar dari portal mengakhiri akses sesi sesuai rancangan layanan, tetapi salinan yang sudah diunduh bisa tetap ada. Pertimbangkan ruang kerja per pengguna yang dibersihkan ketika sesi komputer berakhir dan hindari mengunduh informasi sensitif di perangkat bersama jika memungkinkan.\n\nUntuk setiap salinan, catat lokasi, pembaca yang berhak dan berapa lama salinan dibutuhkan. Menghapus salinan yang tidak perlu sering kali menyederhanakan pengendalian akses lebih banyak daripada menambah pengaturan baru.",
+          "bodyEn": "A student downloads a transcript over HTTPS on a library PC. Another visitor finds the PDF after logout.\n\nDistinguish data in transit, in use and at rest. The browser must read the document at the endpoint. Transport protection ends there.\n\nPortal logout does not necessarily erase downloaded copies. Consider isolated user workspaces and cleanup at the end of the computer session.\n\nRecord location, intended readers and retention for each copy. Removing unneeded copies reduces the access-control burden.",
+          "source": "https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html"
+        },
+        {
+          "title": "Pemeliharaan perangkat",
+          "titleEn": "Device maintenance",
+          "body": "Laboratorium memiliki 30 komputer. Dua puluh menjalankan versi yang disetujui, enam masih tertinggal dan empat sedang tidak terhubung. Mengumumkan bahwa semua selain enam komputer sudah patuh akan menyembunyikan empat perangkat yang belum diperiksa.\n\nPisahkan ketiga kelompok pada laporan. Cakupan pemeriksaan adalah 26 dari 30. Kepatuhan yang bisa dibuktikan terhadap seluruh armada baru 20 dari 30. Angka 20 dari 26 menjawab pertanyaan berbeda, yaitu proporsi patuh di antara perangkat yang berhasil diukur.\n\nSebelum memperbarui seluruh laboratorium, coba pada satu komputer perwakilan. Pastikan aplikasi kelas masih dapat membuka berkas latihan, dokumentasikan cara memulihkan kondisi sebelumnya, lalu jadwalkan sisanya di luar sesi belajar. Sesudah pembaruan, baca kembali versi aktual dan ulangi uji fungsi.\n\nTetapkan tindak lanjut untuk empat komputer yang belum memberikan data. Laporan dengan kolom “belum diketahui” membantu tim mengalokasikan pemeriksaan berikutnya secara jujur.",
+          "bodyEn": "A lab has 30 PCs. Twenty run the approved version, six are outdated and four are offline. The last four cannot be counted as compliant.\n\nCoverage is 26 of 30. Confirmed fleet compliance is 20 of 30. The fraction 20 of 26 measures only inspected devices.\n\nPilot an update on a representative PC, confirm that class files still open and document recovery. Recheck the installed version afterwards.\n\nAssign follow-up for missing data rather than hiding uncertainty.",
+          "source": "https://www.nist.gov/cyberframework"
+        },
+        {
+          "title": "Respons insiden",
+          "titleEn": "Incident response",
+          "body": "Petugas menerima laporan salah kirim dokumen pada pukul 14.00. Lima menit kemudian pemilik folder menghentikan akses berbagi. Ketika ditanya apakah semua salinan telah kembali, petugas belum memiliki bukti untuk menjawab.\n\nTulis kronologi dalam dua kolom. Di kiri catat waktu, zona waktu dan sumber. Di kanan tulis apa yang benar-benar teramati. Penghentian akses membatasi akses berikutnya. Tindakan itu tidak menjelaskan siapa yang sebelumnya sempat membuka dokumen. Tetapkan pertanyaan tersebut sebagai tugas lanjutan bagi petugas yang berwenang.\n\nGunakan kanal privat organisasi untuk menyerahkan ringkasan. Hindari memasukkan isi dokumen ke laporan jika nomor kasus sudah cukup. Catat pemilik tindakan berikutnya, batas waktu pembaruan, serta kriteria untuk membuka kembali akses yang sah.\n\nSetelah layanan pulih, tinjau proses berbagi. Misalnya, minta konfirmasi penerima sebelum dokumen dikirim dan ukur apakah kesalahan serupa berkurang. Pelajaran pascainsiden harus menghasilkan perubahan yang dapat diperiksa.",
+          "bodyEn": "A document goes to the wrong recipient at 14:00. Sharing is paused five minutes later. There is no evidence yet about previous copies.\n\nRecord times, time zones and sources separately from observations. Pausing access limits future access and does not reveal who viewed the document earlier.\n\nUse a private channel, reference the case ID instead of copying sensitive content, and assign the next decision and deadline.\n\nAfter recovery, consider recipient confirmation and measure whether similar errors decline.",
+          "source": "https://csrc.nist.gov/pubs/sp/800/61/r3/final"
+        }
+      ]
+    },
+    {
+      "id": "MOD-CYB-101-M03",
+      "title": "Etika Cybersecurity, Otorisasi & Konteks Hukum",
+      "lessons": [
+        {
+          "id": "LES-CYB-101-M03-L01",
+          "title": "Etika Cybersecurity, Otorisasi & Konteks Hukum",
+          "body": "* **White Hat (Berizin):** Menguji hanya pada sistem milik sendiri, VM lokal terisolasi, atau target yang memberi **izin tertulis eksplisit**.\n\n* **Black Hat (Ilegal):** Mengakses, mengubah, atau merusak sistem tanpa izin.\n\n* **Konteks Regulasi Indonesia:** Setiap aktivitas keamanan siber dan pengolahan data pengguna di Indonesia tunduk pada regulasi perlindungan data pribadi (UU PDP) dan transaksi elektronik (UU ITE). *Catatan verifikasi: teks nomor pasal spesifik harus dirujuk langsung ke dokumen resmi JDIH pada versi produksi akhir.*"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Ada 12 lampiran, 9 tidak relevan. Berapa maksimal yang masih perlu ditinjau untuk disamarkan?",
+          "en": "Of 12 attachments, 9 are irrelevant. How many remain for redaction review?",
+          "options": []
+        }
+      ],
+      "titleEn": "Authorization and professional conduct",
+      "note": "Izin, ruang lingkup, kontak eskalasi dan pengelolaan bukti perlu disepakati sebelum assessment. Jika ruang lingkup tidak jelas, hentikan kegiatan.",
+      "noteEn": "Agree on authorization, scope, reporting and evidence handling. Stop if a task lies outside the approved scope. Consult current official legal sources for legal specifics.",
+      "check": {
+        "id": "check",
+        "prompt": "Pemeriksaan di luar scope: berhenti atau lanjut?",
+        "en": "Out-of-scope activity: stop or continue?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Izin berakhir jam 11:00, kini 10:35. Sisa menit?",
+        "en": "Approval ends at 11:00, now 10:35. Minutes remaining?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Pelaporan bertanggung jawab",
+          "titleEn": "Responsible reporting",
+          "body": "Bayangkan kamu menerima dokumen latihan berisi nama, email, nomor siswa dan status permintaan. Laporanmu hanya membahas ketidaksesuaian antara peran yang ditulis dan persetujuan yang diperlukan. Menyalin seluruh dokumen akan menambah jumlah orang yang dapat melihat data tanpa membantu pemilik memahami masalah.\n\nGunakan nama samaran konsisten untuk pemeran yang sama. Tunjukkan aturan yang diharapkan, bagian dokumen yang bertentangan, dampak yang masuk akal dan usulan perbaikan. Nyatakan jika dampak tersebut hanya kemungkinan yang belum diamati.\n\nSebelum menyerahkan laporan, buka lampiran hasil akhir dan periksa apakah informasi pribadi masih terbaca. Pilih kanal privat yang ditetapkan pemilik. Catat tanggal pengiriman dan siapa yang menerima laporan.\n\nTetapkan kriteria selesai. Contohnya, pemilik proses menyetujui matriks baru dan semua peran pada contoh telah memiliki keputusan yang jelas. Ini memberi dasar untuk meninjau hasil koreksi tanpa memperluas cakupan tugas.",
+          "bodyEn": "A training document contains names, email addresses, student numbers and request status. Your review concerns an approval rule. Copying the entire sheet adds exposure without explaining the discrepancy.\n\nUse consistent aliases. Record expected policy, conflicting wording, plausible impact and a proposed correction. Mark unobserved impacts as hypotheses.\n\nInspect final attachments and use the owner’s private channel. Record delivery and recipient.\n\nDefine completion criteria such as an approved matrix with explicit decisions for every example role.",
+          "source": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Seorang penyerang menyandera seluruh server rumah sakit dengan *ransomware* sehingga sistem pendaftaran lumpuh. Pilar CIA yang paling langsung diserang adalah...",
+      "options": [
+        "Confidentiality saja",
+        "Availability",
+        "Kompresi",
+        "Subtitling"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Fungsi inti baru yang menjadi pusat tata kelola pada **NIST CSF 2.0** adalah...",
+      "options": [
+        "`DELETE`",
+        "`GOVERN (GV)`",
+        "`SCAN`",
+        "`COMPILE`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Perbedaan **Vulnerability** dan **Threat** adalah...",
+      "options": [
+        "Sama saja",
+        "Vulnerability = kelemahan internal; Threat = potensi aktor/kejadian yang dapat memanfaatkannya",
+        "Threat selalu perangkat keras",
+        "Vulnerability selalu legal"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Mengapa konsep **Defense-in-Depth** penting?",
+      "options": [
+        "Karena satu kontrol keamanan selalu 100% sempurna",
+        "Agar jika satu lapisan gagal, lapisan keamanan lain masih menahan atau mendeteksi serangan",
+        "Agar tidak perlu backup",
+        "Agar firewall bisa dimatikan"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Apa syarat utama agar pengujian penetrasi (*penetration testing*) sah secara etis dan profesional?",
+      "options": [
+        "Dilakukan diam-diam di malam hari",
+        "Menggunakan Linux",
+        "Memiliki **izin tertulis eksplisit** dan ruang lingkup (*scope*) jelas dari pemilik sistem",
+        "Hasilnya dibagikan ke media sosial"
+      ]
+    }
+  ],
+  "intro": "Cybersecurity melindungi informasi dan layanan dengan mengelola risiko. Keamanan tidak identik dengan melakukan penetrasi; pengelolaan identitas, backup, deteksi aktivitas, kebijakan dan respons insiden sama pentingnya. Gunakan sistem fiktif atau milik sendiri sebagai ruang belajar dengan izin yang jelas.",
+  "introEn": "Cybersecurity protects information and services by managing risk. Identity management, backups, detection, policy and incident response matter alongside authorized testing. Practice only in your own or explicitly authorized environments.",
+  "project": "Buat daftar aset toko fiktif, tiga risiko, kontrol pencegahan dan rencana pemulihan. Petakan hasil ke fungsi NIST CSF dan catat batas izin pengujian."
+}

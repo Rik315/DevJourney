@@ -1,0 +1,230 @@
+{
+  "id": "CRS-MOB-202",
+  "number": 29,
+  "name": "Dart & Flutter Core",
+  "source": "https://docs.flutter.dev/learn/pathway",
+  "prerequisites": [
+    "CRS-CS-101",
+    "CRS-GIT-101"
+  ],
+  "sourceHours": 35,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-MOB-202-M01",
+      "title": "Dart Core & Sound Null Safety",
+      "lessons": [
+        {
+          "id": "LES-MOB-202-M01-L01",
+          "title": "Dart Core & Sound Null Safety",
+          "body": "Dart mewajibkan **null safety** sehingga variabel tidak bisa berisi `null` kecuali ditandai eksplisit dengan tanda tanya (`String?`). Ini memangkas drastis crash *null reference* saat aplikasi dijalankan pengguna."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Perubahan arsitektur paket penting yang resmi diperkenalkan pada **Flutter (Nov 2026)** adalah...",
+          "options": [
+            "Menghapus bahasa Dart",
+            "Pustaka bawaan Material & Cupertino mulai *deprecated* dan bermigrasi ke paket mandiri `material_ui` / `cupertino_ui`",
+            "Flutter hanya untuk Linux",
+            "Tidak mendukung Android"
+          ]
+        }
+      ],
+      "titleEn": "Dart and null safety",
+      "note": "Tipe nullable menggunakan tanda ?. Pemeriksaan null dan operator fallback membantu menghindari assertion tak perlu.",
+      "noteEn": "Nullable types use ?. Null checks and fallback operators avoid unnecessary null assertions.",
+      "check": {
+        "id": "check",
+        "prompt": "Tanda nullable Dart?",
+        "en": "Dart nullable marker?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "String? name=null; name ?? \"Guest\" menghasilkan?",
+        "en": "Evaluate String? name=null; name ?? \"Guest\".",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-MOB-202-M02",
+      "title": "Widget Tree & Pembaruan Penting Flutter",
+      "lessons": [
+        {
+          "id": "LES-MOB-202-M02-L01",
+          "title": "Widget Tree & Pembaruan Penting Flutter",
+          "body": "Di Flutter, hampir semua elemen antarmuka (teks, tombol, padding, layout) adalah **Widget** (`StatelessWidget` untuk UI statis, `StatefulWidget` untuk UI yang berubah terhadap interaksi).\n- **Perubahan Penting Flutter (Nov 2026):** Pustaka bawaan (*bundled*) `Material` dan `Cupertino` resmi berstatus **deprecated**. Untuk proyek baru dan migrasi, ikuti panduan resmi menuju paket mandiri **`material_ui`** dan **`cupertino_ui`** menggunakan `dart fix` dan `MaterialUiCompatibilityBridge`."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Anak Row mana yang membagi ruang tersisa untuk nama panjang sesuai contoh?",
+          "en": "Which Row child allocates remaining width for a long name?",
+          "options": []
+        }
+      ],
+      "titleEn": "Widget tree and state",
+      "note": "Widget adalah deskripsi immutable. State dapat disimpan pada State object; rebuild memperbarui deskripsi UI. Jangan melakukan efek samping dari build.",
+      "noteEn": "Widgets are immutable UI descriptions. State objects retain mutable state; rebuild updates descriptions. Avoid side effects in build.",
+      "check": {
+        "id": "check",
+        "prompt": "Widget tata letak vertikal?",
+        "en": "Vertical layout widget?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Row dengan tiga Text. Jumlah anak?",
+        "en": "Row containing three Text widgets. Child count?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Widget Flutter",
+          "titleEn": "Flutter widgets",
+          "body": "Satu baris kontak sering terdiri atas foto di kiri serta nama dan nomor telepon bertumpuk di kanan. Daripada menebak posisi piksel, gambarkan kotak untuk foto dan kotak untuk dua teks. Kedua kotak besar berdampingan, sehingga induknya Row. Dua teks memiliki induk Column.\n\nJika nama panjang membuat layar meluap, berikan Expanded pada Column sebagai anak Row. Setelah ukuran foto dan jarak dialokasikan, sisa lebar diberikan pada kotak teks. Tentukan apakah nama boleh membungkus atau dipotong dengan elipsis.\n\nDi Flutter, widget mendeskripsikan tampilan. Melihat susunan anak dari luar ke dalam sering lebih cepat daripada membaca semua properti warna. Uji layar kecil dan ukuran teks aksesibilitas yang lebih besar.",
+          "bodyEn": "A contact row has a photo beside two stacked texts. Draw two outer boxes in a Row and place both text children in a Column.\n\nWrap the Column in Expanded inside the Row to allocate remaining width after the photo. Decide whether long names wrap or use ellipsis.\n\nWidgets describe the layout. Read parent-child relationships before styling and test larger accessibility text.",
+          "source": "https://docs.flutter.dev/learn/pathway"
+        }
+      ]
+    },
+    {
+      "id": "MOD-MOB-202-M03",
+      "title": "Layout Responsif, Navigasi & DevTools",
+      "lessons": [
+        {
+          "id": "LES-MOB-202-M03-L01",
+          "title": "Layout Responsif, Navigasi & DevTools",
+          "body": "Gunakan `Row`, `Column`, `Expanded`, dan `ListView.builder` (untuk daftar panjang agar hemat memori). Manfaatkan **Widget Previews** (stabil sejak Flutter 3.47) dan **Flutter DevTools** untuk menginspeksi performa rendering serta *network profiler*."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Widget daftar yang efisien untuk menampilkan 10.000 item secara lazy adalah...",
+          "options": [
+            "`ListView.builder`",
+            "`Column` tunggal tanpa scroll",
+            "`Text` panjang",
+            "`Center`"
+          ]
+        }
+      ],
+      "titleEn": "Responsive layout and navigation",
+      "note": "LayoutBuilder membaca constraints yang tersedia. Navigator mengelola tumpukan rute; uji tombol kembali dan overflow pada berbagai lebar.",
+      "noteEn": "LayoutBuilder reads available constraints. Navigator manages a route stack. Test return navigation and overflow across widths.",
+      "check": {
+        "id": "check",
+        "prompt": "Widget yang menyediakan constraints layout?",
+        "en": "Widget exposing layout constraints?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Stack rute A,B,C, pop sekali. Rute teratas?",
+        "en": "Route stack A,B,C, pop once. Top route?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-MOB-202-M04",
+      "title": "Async (`Future`/`async-await`) & Integrasi REST API",
+      "lessons": [
+        {
+          "id": "LES-MOB-202-M04-L01",
+          "title": "Async (`Future`/`async-await`) & Integrasi REST API",
+          "body": "Sama seperti JavaScript modern, operasi jaringan di Flutter bersifat asinkron menggunakan `Future<T>`, `async`, dan `await` agar frame animasi 60/120fps di layar pengguna tidak pernah macet. Selalu tangani tiga kondisi UI: *loading*, *success*, dan *error*."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Tiga state antarmuka wajib saat memuat data dari REST API adalah...",
+          "options": [
+            "Merah, kuning, hijau",
+            "*Loading*, *success*, dan *error*",
+            "Compile, link, zip",
+            "Init, push, pop"
+          ]
+        }
+      ],
+      "titleEn": "Async API and error states",
+      "note": "Future merepresentasikan hasil yang tersedia nanti. UI perlu state loading, sukses, kosong dan gagal. Tampilkan kegagalan secara jelas dan coba lagi sesuai kebutuhan.",
+      "noteEn": "A Future represents a later result. UI needs loading, success, empty and error states. Present failures clearly with an appropriate retry.",
+      "check": {
+        "id": "check",
+        "prompt": "Keyword menunggu Future dalam fungsi async?",
+        "en": "Keyword awaiting a Future in an async function?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "API mengembalikan daftar [] sukses. State loading atau empty?",
+        "en": "API successfully returns []. Loading or empty state?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Perubahan arsitektur paket penting yang resmi diperkenalkan pada **Flutter (Nov 2026)** adalah...",
+      "options": [
+        "Menghapus bahasa Dart",
+        "Pustaka bawaan Material & Cupertino mulai *deprecated* dan bermigrasi ke paket mandiri `material_ui` / `cupertino_ui`",
+        "Flutter hanya untuk Linux",
+        "Tidak mendukung Android"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Arti tanda `?` pada tipe data `String? name` di Dart adalah...",
+      "options": [
+        "Variabel wajib bernilai angka",
+        "Variabel bersifat **nullable** (boleh bernilai `null`)",
+        "Variabel hanya bisa dibaca",
+        "Error sintaks"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Widget daftar yang efisien untuk menampilkan 10.000 item secara lazy adalah...",
+      "options": [
+        "`ListView.builder`",
+        "`Column` tunggal tanpa scroll",
+        "`Text` panjang",
+        "`Center`"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Tiga state antarmuka wajib saat memuat data dari REST API adalah...",
+      "options": [
+        "Merah, kuning, hijau",
+        "*Loading*, *success*, dan *error*",
+        "Compile, link, zip",
+        "Init, push, pop"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Mengapa operasi jaringan di Dart/Flutter wajib bersifat asinkron (`Future`/`async-await`)?",
+      "options": [
+        "Agar thread UI tidak membeku saat menunggu respons server",
+        "Agar baterai cepat habis",
+        "Agar tidak butuh internet",
+        "Agar null safety nonaktif"
+      ]
+    }
+  ],
+  "intro": "Flutter adalah toolkit UI lintas platform yang menggunakan bahasa Dart. Satu basis kode dapat menargetkan platform yang didukung, namun integrasi native dan proses distribusi tetap berbeda. Flutter berguna untuk prototipe aplikasi mobile, UI konsisten, dan aplikasi desktop sederhana.",
+  "introEn": "Flutter is a cross-platform UI toolkit using Dart. One codebase can target supported platforms, but native integration and distribution still differ. It suits mobile prototypes, consistent UI and simple desktop applications.",
+  "project": "Buat aplikasi daftar kursus dua layar dengan layout responsif. Gunakan data JSON fiktif, tampilkan loading, error, kosong, dan sukses. Uji perilaku tombol kembali."
+}

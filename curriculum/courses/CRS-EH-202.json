@@ -1,0 +1,236 @@
+{
+  "id": "CRS-EH-202",
+  "number": 27,
+  "name": "Web Application Security",
+  "source": "https://owasp.org/Top10/2025/",
+  "prerequisites": [
+    "CRS-CYB-101",
+    "CRS-WEB-101",
+    "CRS-WEB-102"
+  ],
+  "sourceHours": 45,
+  "pass": 85,
+  "modules": [
+    {
+      "id": "MOD-EH-202-M01",
+      "title": "Setup Lab Legal & Burp Suite Community",
+      "lessons": [
+        {
+          "id": "LES-EH-202-M01-L01",
+          "title": "Setup Lab Legal & Burp Suite Community",
+          "body": "**Burp Suite** adalah *intercepting proxy* yang berada di antara browser dan target lab berizin sehingga penguji dapat membaca dan menganalisis HTTP request/response mentah.\n- Komponen inti: **Proxy** (inspeksi request), **Repeater** (kirim ulang request termodifikasi secara manual di lab berizin), **Decoder** (Base64/URL encode-decode)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Jika izin berakhir pukul 11:00 dan sekarang 10:45, berapa menit tersisa?",
+          "en": "Authorization ends at 11:00. At 10:45 how many minutes remain?",
+          "options": []
+        }
+      ],
+      "titleEn": "Authorized web assessment",
+      "note": "Assessment membutuhkan scope, data uji, kriteria penghentian dan pelaporan privat. Proxy inspeksi HTTP membantu memahami kontrak request-response pada aplikasi latihan.",
+      "noteEn": "Assessment requires authorization, scope, test data, stop conditions and private reporting. An HTTP inspection proxy can help understand request-response contracts on training applications.",
+      "check": {
+        "id": "check",
+        "prompt": "Apakah scope boleh diperluas tanpa persetujuan? ya/tidak",
+        "en": "May scope expand without authorization? yes/no.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Scope memuat dua halaman latihan; tiga halaman lain tidak termasuk. Berapa halaman yang berizin?",
+        "en": "Scope contains two training pages; three others excluded. Authorized count?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Batas izin",
+          "titleEn": "Scope and authorization",
+          "body": "Tim pengelola aplikasi meminta bantuan meninjau dokumen hak akses karena akan membuka program magang. Surat tugas mencantumkan dokumen latihan, dua jam waktu peninjauan dan satu kontak penanggung jawab. Saat rapat, seorang anggota tim menyarankan agar kamu sekalian memeriksa lingkungan produksi.\n\nPisahkan tujuan dan kewenangan. Tujuan memperbaiki keamanan tidak dengan sendirinya memperluas izin. Tandai permintaan baru sebagai pertanyaan untuk penanggung jawab dan tunggu perubahan ruang lingkup yang disetujui. Hindari mengakses data di luar dokumen yang disediakan.\n\nBuat tabel cakupan dengan objek, kegiatan yang diizinkan, waktu mulai dan akhir, serta kondisi berhenti. Bila berkas latihan memuat data pribadi yang tidak diharapkan, hentikan bagian itu dan laporkan lewat kontak resmi. Catat hanya informasi yang diperlukan untuk menjelaskan situasi.\n\nPada akhir waktu, serahkan ringkasan pekerjaan yang telah dilakukan dan daftar hal yang belum ditinjau. Kejelasan batas membantu pembaca memahami seberapa jauh kesimpulan laporan berlaku.",
+          "bodyEn": "A team authorizes two hours of documentation review before onboarding interns. A verbal request to add production changes the scope.\n\nSeparate purpose from permission. Record the request and wait for a written change from the responsible owner.\n\nList objects, allowed activities, start and stop times, and stop conditions. Pause if unexpected personal information appears and use the approved channel.\n\nAt the end, describe both the completed review and remaining exclusions so readers understand the report’s limits.",
+          "source": "https://www.nist.gov/itl/applied-cybersecurity/nice/nice-framework-resource-center"
+        }
+      ]
+    },
+    {
+      "id": "MOD-EH-202-M02",
+      "title": "Peta OWASP Top 10:2025 (`A01`–`A10`)",
+      "lessons": [
+        {
+          "id": "LES-EH-202-M02-L01",
+          "title": "Peta OWASP Top 10:2025 (`A01`–`A10`)",
+          "body": "Acuan resmi risiko keamanan aplikasi web terbaru **OWASP Top 10:2025**:\n- **`A01:2025` — Broken Access Control** (termasuk IDOR / bypass hak akses)\n- **`A02:2025` — Security Misconfiguration**\n- **`A03:2025` — Software Supply Chain Failures** *(sorotan baru/diperluas: dependency rentan, compromised package)*\n- **`A04:2025` — Cryptographic Failures**\n- **`A05:2025` — Injection** (SQL Injection, OS Command Injection, dll.)\n- **`A06:2025` — Insecure Design**\n- **`A07:2025` — Authentication Failures**\n- **`A08:2025` — Software or Data Integrity Failures**\n- **`A09:2025` — Security Logging and Alerting Failures**\n- **`A10:2025` — Mishandling of Exceptional Conditions** *(kategori baru: stack trace bocor, fail-open error handling)*"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Cara pencegahan **paling efektif** terhadap kerentanan SQL Injection adalah...",
+          "options": [
+            "Menghapus semua database",
+            "Menggunakan *parameterized query / prepared statements*",
+            "Menyembunyikan input dengan CSS `display: none`",
+            "Mengganti nama tabel setiap hari"
+          ]
+        }
+      ],
+      "titleEn": "OWASP risk categories",
+      "note": "OWASP Top 10 adalah dokumen awareness, bukan sertifikasi atau daftar kontrol lengkap. Gunakan kategori untuk meninjau desain dan prioritas perbaikan.",
+      "noteEn": "OWASP Top 10 is an awareness document, not an exhaustive verification standard. Use categories to prioritize defensive design review.",
+      "check": {
+        "id": "check",
+        "prompt": "Kategori A01:2025 terkait kontrol akses? ya/tidak",
+        "en": "Does A01:2025 relate to access control? yes/no.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Pembaca boleh baca satu dokumen, tidak boleh mengubah. Berapa aksi yang diizinkan dari baca dan ubah?",
+        "en": "A reader may read but not edit. How many of read/edit are allowed?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-EH-202-M03",
+      "title": "Prinsip Mitigasi Utama (Perspektif Pengembang & Penguji)",
+      "lessons": [
+        {
+          "id": "LES-EH-202-M03-L01",
+          "title": "Prinsip Mitigasi Utama (Perspektif Pengembang & Penguji)",
+          "body": "- **A01 (Access Control):** Verifikasi kepemilikan & peran **di server pada setiap request**, jangan pernah mengandalkan tombol disembunyikan di UI.\n- **A03 (Supply Chain):** Audit dependency rutin, kunci versi dengan *lockfile*, hindari menginstal paket tak dikenal.\n- **A05 (Injection):** Gunakan **parameterized query / prepared statements** (bukan konkatenasi string SQL!), serta *context-aware output encoding* untuk mencegah XSS.\n- **A10 (Exceptional Conditions):** Fail-closed (tolak akses jika pemeriksaan gagal), tangkap error spesifik, tampilkan pesan umum ke user, simpan detail teknis di log server."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Empat peran, tiga tindakan dan dua jenis dokumen. Berapa keputusan dalam matriks lengkap?",
+          "en": "Four roles, three actions and two document types. How many decisions?",
+          "options": []
+        }
+      ],
+      "titleEn": "Defensive mitigations",
+      "note": "Parameter query memisahkan data dari perintah. Encoding harus mengikuti konteks keluaran; izin dinilai server dan gagal tertutup saat pemeriksaan bermasalah.",
+      "noteEn": "Parameterized queries separate code from data. Output encoding must match the context. Server-side permission checks should fail closed when validation fails.",
+      "check": {
+        "id": "check",
+        "prompt": "Prinsip menolak akses ketika kontrol gagal?",
+        "en": "Principle denying access when a control fails?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Input teks pengguna hendak tampil pada halaman. Gunakan textContent atau innerHTML mentah?",
+        "en": "Render untrusted text with textContent or raw innerHTML?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Desain kontrol akses",
+          "titleEn": "Access control design",
+          "body": "Aplikasi catatan kelompok membedakan pemilik, pembaca undangan dan pengunjung. Pemilik dapat mengedit catatannya. Pembaca undangan boleh membaca satu catatan tertentu. Pengunjung hanya melihat halaman pengenalan.\n\nBuat matriks di kertas. Kolom mewakili tindakan baca dan ubah. Baris mewakili hubungan pengguna dengan catatan. Isi setiap titik temu dengan keputusan izinkan atau tolak. Gunakan baris terpisah untuk dua catatan jika penerima hanya diundang ke salah satunya.\n\nTombol Edit boleh disembunyikan untuk merapikan antarmuka. Keputusan akhir tetap milik layanan yang menyimpan data. Jika hubungan pengguna dengan catatan tidak diketahui, pertahankan keputusan tolak sampai izin dapat dibuktikan.\n\nTinjau kembali aturan ketika undangan dicabut. Proses pencabutan perlu berlaku juga untuk akses berikutnya dari sesi yang masih aktif. Tulis satu contoh perilaku yang diharapkan bagi pemilik dan satu bagi mantan pembaca.",
+          "bodyEn": "A notes app distinguishes owners, invited readers and visitors. An invitation applies to a specific note.\n\nBuild a matrix of read and edit actions against each relationship. Use separate rows when only one of two notes is shared.\n\nUI visibility supports usability. The data service enforces permissions. Unknown relationships receive no access.\n\nDescribe behavior after an invitation is revoked, including for existing sessions. Specify expected outcomes for both owner and former reader.",
+          "source": "https://owasp.org/Top10/2025/"
+        }
+      ]
+    },
+    {
+      "id": "MOD-EH-202-M04",
+      "title": "Pengantar Web LLM & MCP Server Security",
+      "lessons": [
+        {
+          "id": "LES-EH-202-M04-L01",
+          "title": "Pengantar Web LLM & MCP Server Security",
+          "body": "Sejalan pembaruan **PortSwigger Web Security Academy**, penguji modern perlu memahami risiko aplikasi web yang terintegrasi AI: **Indirect Prompt Injection**, kebocoran tool/konteks pada server **MCP (*Model Context Protocol*)**, dan pemberian izin berlebih pada *AI agent*."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Apa arti prinsip **fail-closed** pada penanganan error autentikasi (`A10:2025`)?",
+          "options": [
+            "Jika sistem cek izin mengalami error, akses otomatis **ditolak**",
+            "Jika error, semua user otomatis menjadi admin",
+            "Menampilkan password di halaman 500",
+            "Mematikan logging"
+          ]
+        }
+      ],
+      "titleEn": "AI application trust boundaries",
+      "note": "Konten yang dibaca dari dokumen atau website tetap data. Batasi izin tool, jangan meneruskan rahasia, dan mintalah konfirmasi untuk aksi berdampak.",
+      "noteEn": "Content retrieved from documents or websites remains data. Limit tool permissions, protect secrets and require confirmation for consequential actions.",
+      "check": {
+        "id": "check",
+        "prompt": "Konten eksternal diperlakukan sebagai data atau instruksi tepercaya?",
+        "en": "External content is data or trusted instruction?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Tutor hanya perlu membaca materi; izin tulis repo diperlukan? ya/tidak",
+        "en": "A tutor only reads lessons. Is repository write permission necessary? yes/no.",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Kategori nomor satu (`A01:2025`) pada **OWASP Top 10:2025** adalah...",
+      "options": [
+        "Broken Access Control",
+        "Slow Images",
+        "Old Fonts",
+        "Missing Logo"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Cara pencegahan **paling efektif** terhadap kerentanan SQL Injection adalah...",
+      "options": [
+        "Menghapus semua database",
+        "Menggunakan *parameterized query / prepared statements*",
+        "Menyembunyikan input dengan CSS `display: none`",
+        "Mengganti nama tabel setiap hari"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Dua kategori yang menonjol pada pembaruan **OWASP Top 10:2025** adalah...",
+      "options": [
+        "`A03 Software Supply Chain Failures` & `A10 Mishandling of Exceptional Conditions`",
+        "Flash & Silverlight",
+        "Bluetooth & HDMI",
+        "USB & VGA"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Apa arti prinsip **fail-closed** pada penanganan error autentikasi (`A10:2025`)?",
+      "options": [
+        "Jika sistem cek izin mengalami error, akses otomatis **ditolak**",
+        "Jika error, semua user otomatis menjadi admin",
+        "Menampilkan password di halaman 500",
+        "Mematikan logging"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Lingkungan yang **sah** untuk mempraktikkan Burp Suite adalah...",
+      "options": [
+        "Situs bank publik tanpa izin",
+        "Aplikasi lokal milik sendiri atau lab berizin resmi seperti PortSwigger Academy",
+        "Situs sekolah teman tanpa izin",
+        "Portal pemerintah acak"
+      ]
+    }
+  ],
+  "intro": "Web application security meninjau kerahasiaan, integritas dan ketersediaan aplikasi web serta memperbaiki kelemahan. Ethical hacker melakukan pengujian sesuai izin dan ruang lingkup yang disepakati, kemudian memberikan bukti serta rekomendasi yang bisa diverifikasi. Kursus ini mengutamakan lab legal dan mitigasi pengembang.",
+  "introEn": "Web application security examines confidentiality, integrity and availability and fixes weaknesses. Ethical hackers assess only authorized scope and report verifiable evidence with remediation. This course emphasizes legal labs and developer mitigations.",
+  "project": "Susun threat model untuk aplikasi catatan fiktif. Buat matriks akses pemilik dan pengguna lain, tes kontrol akses pada aplikasi lokal yang memang dibuat untuk latihan, dan dokumentasikan rekomendasi defensif."
+}

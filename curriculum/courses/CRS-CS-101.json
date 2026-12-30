@@ -1,0 +1,690 @@
+{
+  "id": "CRS-CS-101",
+  "number": 15,
+  "name": "Computer Science & Computational Thinking",
+  "source": "https://cs50.harvard.edu/x/",
+  "prerequisites": [],
+  "sourceHours": 25,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-CS-101-M01",
+      "title": "Cara kerja komputer & representasi data",
+      "lessons": [
+        {
+          "id": "LES-CS-101-M01-L01",
+          "title": "Arsitektur Von Neumann, CPU, RAM, Storage & I/O",
+          "body": "## 1. Informasi Lesson\n\n* **Judul:** Arsitektur Von Neumann, CPU, RAM, Storage & I/O\n\n* **Deskripsi:** Memahami bagaimana perangkat keras komputer bekerja sama untuk menerima input, mengolah instruksi, menyimpan data sementara maupun permanen, dan menghasilkan output.\n\n* **Prasyarat:** Tidak ada.\n\n* **Estimasi Waktu:** 120 menit.\n\n## 2. Learning Objectives (Terukur)\n\nSetelah menyelesaikan lesson ini, kamu mampu:\n\n1. Menjelaskan empat fungsi utama sistem komputer (**Input, Processing, Storage, Output**) menggunakan contoh perangkat sehari-hari.\n\n2. Mengidentifikasi komponen inti **arsitektur Von Neumann** (CPU dengan CU & ALU, Register, Memori Utama/RAM, dan I/O) serta menjelaskan mengapa arsitektur ini mendasari komputer modern.\n\n3. Melacak langkah demi langkah siklus kerja CPU (**Fetch – Decode – Execute – Store**).\n\n4. Membedakan fungsi, kecepatan, kapasitas, dan sifat *volatile* vs *non-volatile* antara Register, Cache, RAM, SSD, dan HDD.\n\n5. Mendiagnosis penyebab dasar komputer terasa lambat berdasarkan batas CPU, RAM, dan penyimpanan.\n\n## 3. Pengantar Materi\n\nSebelum menulis satu baris kode pun, seorang calon *software engineer* atau analis keamanan siber perlu memahami **ke mana kode itu pergi** dan **bagaimana mesin benar-benar menjalankannya**. Ketika kamu mengetuk ikon aplikasi di ponsel, menekan tombol `Enter` di browser, atau membuka dokumen PDF, terjadi orkestrasi sangat cepat antara komponen listrik di dalam perangkatmu.\n\nBanyak pemula mengira komputer adalah kotak pintar yang \"mengerti\" bahasa manusia. Kenyataannya, komputer hanyalah mesin pemroses sinyal listrik yang sangat patuh dan sangat cepat. Ia bekerja karena mengikuti rancangan arsitektur yang sudah teruji hampir delapan dekade — rancangan yang disebut **arsitektur Von Neumann**.\n\n## 4. Pengertian & Latar Belakang Sejarah Singkat\n\nPada pertengahan 1940-an, komputer elektronik awal seperti ENIAC masih harus **disusun ulang kabel fisiknya** setiap kali ingin menjalankan tugas baru. Bayangkan jika setiap kali ingin berpindah dari membuka kalkulator ke menulis surat, kamu harus membongkar ponsel dan menyolder ulang kabel di dalamnya!\n\nPada tahun 1945, matematikawan dan ilmuwan **John von Neumann** mempopulerkan gagasan revolusioner yang dikenal sebagai **stored-program concept** (konsep program tersimpan): **instruksi program dan data yang diolah disimpan bersama di dalam memori yang sama**. Dengan gagasan inilah lahir komputer serbaguna (*general-purpose computer*) — cukup ganti isi memori (buka aplikasi berbeda), maka perangkat yang sama bisa berubah menjadi kalkulator, pemutar musik, editor video, atau server web.\n\n## 5. Mengapa Arsitektur Ini Penting & Apa Manfaat Memahaminya?\n\n* **Bagi Programmer:** Memahami kenapa variabel disimpan di RAM, kenapa program terlalu besar bisa memicu *Out of Memory*, dan kenapa membaca data dari disk jauh lebih lambat dibanding membaca dari memori.\n\n* **Bagi Teknisi & Pemula:** Memahami komponen apa yang perlu ditingkatkan (*upgrade*) saat komputer melambat — menambah RAM ketika banyak tab browser dibuka, bukan asal mengganti CPU.\n\n* **Bagi Profesional Cybersecurity:** Memahami bahwa data sensitif seperti *password* atau kunci enkripsi sementara berada di RAM (*volatile memory*), sehingga teknik seperti *cold boot* atau *memory dump* menjadi ancaman nyata dalam investigasi forensik dan keamanan sistem.\n\n## 6. Diagram Arsitektur Von Neumann\n\n```\nflowchart LR\n    IN[\"Input Devices\\n(Keyboard, Mouse, Mic, Sensor)\"] --> BUS[\"System Bus\\n(Data, Address, Control)\"]\n    OUT[\"Output Devices\\n(Monitor, Speaker, Printer)\"] <-- BUS\n    subgraph CPU[\"Central Processing Unit (CPU)\"]\n        CU[\"Control Unit (CU)\\nPengatur Alur\"]\n        ALU[\"ALU\\nHitung & Logika\"]\n        REG[\"Registers\\nMemori Tercepat\"]\n    end\n    CPU <--> BUS\n    RAM[\"Main Memory (RAM)\\nProgram + Data (Volatile)\"] <--> BUS\n    STR[\"Secondary Storage (SSD/HDD)\\nFile Permanen (Non-Volatile)\"] <--> BUS\n\n\n```\n\n### Analogi Kehidupan Sehari-hari: Dapur Restoran\n\nBayangkan komputer sebagai sebuah dapur restoran sibuk:\n\n* **CPU (Koki Utama):** Yang benar-benar memotong, memasak, dan mengeksekusi resep.\n\n  * **Control Unit (CU):** Membaca baris resep satu per satu dan memberi aba-aba alat mana yang harus dipakai.\n\n  * **ALU (*Arithmetic Logic Unit*):** Melakukan perhitungan (menakar garam, menjumlah pesanan) dan keputusan logika (apakah ayam sudah matang?).\n\n  * **Register:** Telapak tangan atau talenan kecil tepat di depan koki — kapasitas sangat kecil, tapi paling cepat diraih.\n\n* **RAM (Meja Kerja Dapur):** Tempat bahan dan resep yang **sedang dimasak** hari ini diletakkan. Semakin luas mejanya, semakin banyak masakan bisa dikerjakan bersamaan tanpa bolak-balik ke gudang. Begitu dapur tutup (listrik mati), meja dikosongkan (*volatile*).\n\n* **Storage / SSD / HDD (Gudang / Kulkas Penyimpanan):** Tempat seluruh bahan dan buku resep disimpan jangka panjang. Kapasitasnya sangat besar, tetap aman meski lampu mati (*non-volatile*), tetapi waktu mengambil barang ke gudang lebih lama daripada mengambil dari meja kerja.\n\n* **Input / Output:** Pelayan yang mengantar kertas pesanan pelanggan ke dapur (*Input*) dan menyajikan piring makanan ke meja tamu (*Output*).\n\n* **System Bus:** Lorong penghubung di dapur agar bahan, nomor meja, dan instruksi bisa berpindah antar area.\n\n## 7. Cara Kerja Secara Mendalam: Siklus Fetch – Decode – Execute – Store\n\nSetiap kali komputer menjalankan satu instruksi sederhana (misalnya menjumlahkan `5 + 3`), CPU mengulang siklus berikut miliaran kali per detik:\n\n1. **Fetch (Ambil):** Control Unit mengambil instruksi berikutnya dari RAM berdasarkan alamat yang dicatat di register khusus bernama **Program Counter (PC)**, lalu menyalinnya ke **Instruction Register (IR)**.\n\n2. **Decode (Terjemahkan):** Control Unit menerjemahkan pola bit instruksi tersebut — operasi apa yang diminta (mis. *tambah*, *bandingkan*, *pindahkan*) dan data mana yang dibutuhkan.\n\n3. **Execute (Jalankan):** ALU (atau unit terkait) melakukan aksi yang diminta. Contoh: menjumlahkan nilai `5` dan `3` menjadi `8`.\n\n4. **Store / Writeback (Simpan):** Hasil `8` disimpan kembali ke register atau ditulis ke alamat tertentu di RAM agar bisa dipakai instruksi berikutnya atau dikirim ke layar (*Output*).\n\nKecepatan siklus ini berkaitan dengan **clock speed** CPU yang diukur dalam **Hertz (Hz)**. CPU modern bekerja pada kisaran **GHz** (miliaran siklus jam per detik), walaupun kecepatan nyata juga dipengaruhi jumlah *core*, ukuran *cache*, dan efisiensi arsitektur — bukan sekadar angka GHz semata.\n\n### Apa Itu *Von Neumann Bottleneck*?\n\nKarena instruksi program dan data sama-sama melewati jalur *bus* utama menuju RAM, CPU yang sangat cepat sering kali harus **menunggu** data tiba dari RAM. Inilah yang disebut **Von Neumann bottleneck**. Untuk mengatasinya, komputer modern menambahkan **CPU Cache (L1, L2, L3)** — memori super cepat yang dipasang langsung di dekat/dalam chip CPU untuk menyimpan salinan data dan instruksi yang paling sering dipakai.\n\n## 8. Perbandingan Hierarki Memori & Penyimpanan\n\n| Komponen | Lokasi | Sifat Daya | Kecepatan Relatif | Kapasitas Umum | Contoh Penggunaan | \n| ----- | ----- | ----- | ----- | ----- | ----- | \n| **Register** | Di dalam inti CPU | Volatile | Tercepat | Beberapa byte – ratusan byte | Angka yang sedang dihitung saat ini | \n| **Cache (L1/L2/L3)** | Di dalam/sekitar CPU | Volatile | Sangat cepat | KB – puluhan MB | Instruksi & data yang sering diakses ulang | \n| **RAM (Main Memory)** | Slot motherboard / chip | Volatile | Cepat | 4 GB – 64+ GB | Aplikasi & tab browser yang sedang terbuka | \n| **SSD (NVMe/SATA)** | Motherboard / drive | Non-Volatile | Menengah (jauh lebih cepat dari HDD) | 256 GB – beberapa TB | Sistem operasi, aplikasi terpasang, dokumen | \n| **HDD (Hard Disk Drive)** | Drive magnetik | Non-Volatile | Paling lambat | 500 GB – puluhan TB | Arsip besar, backup murah, video jangka panjang | \n\n## 9. Contoh Penggunaan di Dunia Nyata\n\nMisalkan kamu membuka file `tugas.docx` dari Desktop:\n\n1. Klik dua kali (*Input* dari mouse) mengirim sinyal ke sistem operasi.\n\n2. OS mencari file `tugas.docx` dan program pengolah kata di **SSD** (*Storage*).\n\n3. Sebagian instruksi program dan isi dokumen disalin dari SSD ke **RAM**.\n\n4. **CPU** menjalankan siklus *fetch–decode–execute–store* untuk menyusun teks dan layout halaman.\n\n5. Hasil visual dikirim ke kartu grafis dan ditampilkan di **Monitor** (*Output*).\n\n6. **Penting:** Perubahan yang kamu ketik masih berada di **RAM** sampai kamu menekan **Save** (`Ctrl+S`), barulah ditulis ulang ke **SSD**.\n\n## 10. Terminologi Penting\n\n* **Bit:** Satuan informasi terkecil (`0` atau `1`).\n\n* **Byte:** Kumpulan **8 bit** (cukup untuk menyimpan 1 karakter ASCII standar atau nilai 0–255).\n\n* **Volatile:** Data hilang ketika aliran listrik terputus (contoh: Register, Cache, RAM).\n\n* **Non-Volatile:** Data tetap tersimpan meski daya dimatikan (contoh: SSD, HDD, Flashdisk).\n\n* **OS (Operating System):** Perangkat lunak pengelola sumber daya perangkat keras agar aplikasi tidak berebut CPU dan RAM secara kacau.\n\n* **Core:** Unit pemroses independen di dalam satu chip CPU fisik.\n\n## 11. Kesalahan Umum Pemula & Troubleshooting\n\n| Gejala / Kesalahan | Mengapa Terjadi | Cara Mendiagnosis / Solusi | \n| ----- | ----- | ----- | \n| *\"File hilang padahal sudah diketik 2 jam\"* | Ketikan masih di RAM (*volatile*) lalu listrik padam sebelum di-*save* ke storage. | Biasakan `Ctrl+S` berkala dan aktifkan *autosave*. | \n| *\"RAM saya 16 GB, tapi kenapa ruang simpan foto cuma tinggal 2 GB?\"* | Mencampuradukkan **RAM** (meja kerja sementara) dengan **Storage** (gudang permanen). | Hapus/pindahkan file besar di SSD/HDD; menambah RAM tidak memperbesar ruang simpan foto. | \n| *Laptop lambat saat buka 25 tab browser + aplikasi desain* | RAM penuh sehingga OS terpaksa memakai sebagian SSD sebagai memori cadangan (*swapping/paging*) yang jauh lebih lambat. | Buka **Task Manager** (Windows) / **Activity Monitor** (macOS) / `htop` (Linux), tutup proses pemakan RAM terbesar. | \n| *Mengira GHz tinggi selalu berarti CPU lebih cepat* | Efisiensi per siklus (IPC), jumlah *core*, dan ukuran *cache* ikut menentukan performa. | Bandingkan hasil benchmark tugas nyata dan jumlah core/generasi CPU, bukan GHz saja. | \n\n## 12. Best Practices & Pertimbangan Keamanan Dasar\n\n* **Best Practice Penggunaan:** Jangan mematikan paksa komputer (*hard shutdown*) saat proses menulis file berlangsung karena dapat merusak struktur file di storage.\n\n* **Pertimbangan Keamanan:**\n\n  * Ketika menjual atau meminjamkan laptop/HP, menghapus file biasa (*Shift+Delete*) sering hanya menghapus \"daftar isi\" di storage, bukan langsung menimpa seluruh data fisik — lakukan *factory reset* / penghapusan aman (*secure erase*) dan aktifkan **disk encryption** (seperti BitLocker/FileVault/LUKS).\n\n  * Pada komputer yang sedang menyala, data rahasia aktif berada di RAM; mengunci layar (`Win+L` / `Ctrl+Cmd+Q`) mencegah orang lain mengakses sesi kerja secara fisik.\n\n## 13. Latihan Terbimbing (Tracing Proses)\n\nUrutkan kejadian berikut dari awal hingga akhir ketika seseorang memutar lagu offline di laptop:\n\n* (a) Kartu suara mengirimkan sinyal analog ke speaker.\n\n* (b) Pengguna menekan tombol *Play* dengan mouse.\n\n* (c) Data audio yang sudah didekode oleh CPU disalin ke buffer RAM.\n\n* (d) File `.mp3` dibaca dari SSD ke RAM.\n\n* (e) CPU membaca instruksi pemutar musik untuk mendekode data terkompresi menjadi gelombang audio.\n\n*(Urutan yang logis: `b → d → e → c → a`. Coba jelaskan dengan bahasamu sendiri komponen mana yang berperan di setiap langkah!)*\n\n## 14. Knowledge Check — `KC-CS-101-M01-L01`\n\n\n\n1. Mengapa konsep *stored-program* milik arsitektur Von Neumann dianggap lebih fleksibel dibandingkan komputer generasi awal seperti ENIAC?\n\n2. Seorang pengguna membuka 30 tab browser sekaligus hingga perangkat mulai tersendat dan kipas berputar kencang. Komponen memori mana yang paling mungkin mendekati kapasitas penuh? Jelaskan perbedaannya dengan kapasitas SSD.\n\n3. Jelaskan secara singkat perbedaan tahap **Fetch** dan **Decode** pada siklus CPU!\n\n4. Mengapa menutup paksa laptop ketika listrik mati menyebabkan dokumen yang belum disimpan hilang? Sebutkan istilah teknis sifat memori yang menyebabkan hal tersebut.\n\n## 15. Latihan Mandiri\n\nBuka **Task Manager** (Windows) / **Activity Monitor** (macOS) / terminal `free -h` dan `df -h` (Linux) di perangkatmu sendiri. Catat:\n\n1. Berapa jumlah *core* dan kecepatan dasar CPU perangkatmu?\n\n2. Berapa total RAM dan berapa persen yang sedang terpakai saat membuka 1 browser?\n\n3. Berapa total kapasitas Storage (SSD/HDD) dan berapa sisa ruang kosongnya?\n\n## 16. Ringkasan Pembelajaran\n\nKomputer modern bekerja di atas **arsitektur Von Neumann**: program dan data disimpan bersama di memori utama (RAM), diproses oleh CPU (CU, ALU, Register) melalui siklus **Fetch–Decode–Execute–Store**, disimpan jangka panjang di *non-volatile storage* (SSD/HDD), serta berinteraksi dengan manusia melalui perangkat I/O. Memahami hierarki memori membantumu menulis program efisien, mendiagnosis performa perangkat, sekaligus mengenali risiko keamanan data.\n\n## 17. Referensi Resmi (`LES-CS-101-M01-L01`)\n\n* **ACM / IEEE-CS / AAAI Computer Science Curricula (CS2023)** — Knowledge Area *Architecture and Organization (AR)* & *Systems Fundamentals (SF)*: https://csed.acm.org/\n\n* **Harvard CS50x (Edisi 2026)** — *Introduction to Computer Science*: https://cs50.harvard.edu/x/"
+        },
+        {
+          "id": "LES-CS-101-M01-L02",
+          "title": "Sistem Biner, Desimal, Heksadesimal & Representasi Teks (ASCII/UTF-8)",
+          "body": "## 1. Informasi Lesson\n\n* **Judul:** Sistem Biner, Desimal, Heksadesimal & Representasi Teks (ASCII/UTF-8)\n\n* **Deskripsi:** Memahami bagaimana angka, huruf, simbol, dan emoji direpresentasikan menjadi rangkaian angka `0` dan `1` di dalam memori komputer, serta bagaimana mengonversi antar sistem bilangan basis 2, 10, dan 16.\n\n* **Prasyarat:** `LES-CS-101-M01-L01`.\n\n* **Estimasi Waktu:** 150 menit.\n\n## 2. Learning Objectives (Terukur)\n\nSetelah menyelesaikan lesson ini, kamu mampu:\n\n1. Menjelaskan alasan teknis mengapa komputer digital menggunakan sistem **biner (basis 2)** alih-alih desimal (basis 10).\n\n2. Mengonversi bilangan bulat non-negatif secara manual dari **desimal ke biner**, **biner ke desimal**, dan **biner/desimal ke heksadesimal (basis 16)**.\n\n3. Menjelaskan hubungan antara **1 byte (8 bit)**, **nilai maksimum 255**, dan **2 digit heksadesimal (`00`–`FF`)**.\n\n4. Membedakan **ASCII** (7-bit) dengan **Unicode** dan **UTF-8** (1–4 byte, standar **RFC 3629 / STD 63**).\n\n5. Memahami penyebab teks rusak (*mojibake*) dan menerapkan *best practice* UTF-8 untuk mencegah bug maupun celah keamanan pemrosesan teks.\n\n## 3. Pengantar: Mengapa Komputer Hanya Mengenal 0 dan 1?\n\nKita manusia terbiasa menggunakan sistem **desimal (basis 10)** — digit `0` sampai `9` — kemungkinan besar karena kita memiliki sepuluh jari. Namun, komputer tidak punya jari; komputer tersusun dari miliaran sakelar elektronik super kecil bernama **transistor**.\n\nMembedakan **10 tingkat tegangan listrik** yang berbeda di dalam sirkuit mikroskopis (misalnya 0.5V = angka 1, 1.0V = angka 2, dst.) sangat rentan salah akibat panas atau gangguan sinyal (*noise*). Jauh lebih aman dan tahan gangguan jika setiap sakelar hanya punya **2 keadaan tegas**:\n\n* **Arus lemah / mati (OFF)** → direpresentasikan sebagai **`0`**\n\n* **Arus tinggi / menyala (ON)** → direpresentasikan sebagai **`1`**\n\nDengan dua simbol saja (**biner**, basis 2), sebuah rangkaian komputer dapat bekerja sangat akurat pada kecepatan miliaran operasi per detik.\n\n## 4. Sistem Nilai Tempat (Positional Notation)\n\n### 4.1 Cara Kerja Desimal (Basis 10)\n\nDalam bilangan **`345`**, setiap posisi bernilai kelipatan pangkat **10**:\n\n* `3` × 10² (100) = 300\n\n* `4` × 10¹ (10) = 40\n\n* `5` × 10⁰ (1) = 5\n\n* Total = `300 + 40 + 5 = 345`.\n\n### 4.2 Cara Kerja Biner (Basis 2)\n\nPrinsipnya **persis sama**, hanya saja pengalinya adalah pangkat **2**:\n\n| Posisi Bit (kanan ke kiri) | 7 | 6 | 5 | 4 | 3 | 2 | 1 | 0 | \n| ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | ----- | \n| **Pangkat 2** | 2⁷ | 2⁶ | 2⁵ | 2⁴ | 2³ | 2² | 2¹ | 2⁰ | \n| **Nilai Tempat** | **128** | **64** | **32** | **16** | **8** | **4** | **2** | **1** | \n\nContoh membaca biner **`00101010`**:\n\n* `(0×128) + (0×64) + (1×32) + (0×16) + (1×8) + (0×4) + (1×2) + (0×1)`\n\n* `= 32 + 8 + 2 = 42`.\n\nPerhatikan pula jika **seluruh 8 bit bernilai `1`** (`11111111`):\n\n* `128 + 64 + 32 + 16 + 8 + 4 + 2 + 1 = 255`. Itulah alasan warna RGB di komputer memiliki rentang **`0` sampai `255`** per saluran warna — karena setiap saluran disimpan dalam **1 byte (8 bit)**!\n\n### 4.3 Cara Kerja Konversi Desimal → Biner (Metode Bagi 2)\n\nUbah bilangan desimal **`13`** menjadi biner:\n\n1. `13 ÷ 2 = 6`, sisa **`1`**\n\n2. `6 ÷ 2 = 3`, sisa **`0`**\n\n3. `3 ÷ 2 = 1`, sisa **`1`**\n\n4. `1 ÷ 2 = 0`, sisa **`1`**\n\nBaca sisa dari **bawah ke atas** → **`1101`**.\n\n*Cek balik:* `(1×8) + (1×4) + (0×2) + (1×1) = 8 + 4 + 0 + 1 = 13`. Benar!\n\n### 4.4 Mengapa Programmer Memakai Heksadesimal (Basis 16)?\n\nBiner sangat panjang untuk dibaca mata manusia. Bayangkan mengingat alamat memori `1100101011111110`! **Heksadesimal (basis 16)** dipakai sebagai **singkatan visual ramah-manusia untuk biner**.\n\nBasis 16 memiliki **16 simbol**: `0–9`, lalu **`A` (10), `B` (11), `C` (12), `D` (13), `E` (14), `F` (15)**. Keajaibannya: **1 digit heksadesimal selalu persis mewakili 4 bit biner (*1 nibble*)**, sehingga **2 digit heksadesimal = 1 byte (8 bit)**.\n\n### Tabel Konversi Acuan \n\n| Desimal (Basis 10) | Biner 8-bit (Basis 2) | Heksadesimal (Basis 16) | \n| ----- | ----- | ----- | \n| 0 | `00000000` | `0x00` | \n| 5 | `00000101` | `0x05` | \n| 10 | `00001010` | `0x0A` | \n| 13 | `00001101` | `0x0D` | \n| 15 | `00001111` | `0x0F` | \n| 42 | `00101010` | `0x2A` | \n| 65 | `01000001` | `0x41` | \n| 97 | `01100001` | `0x61` | \n| 255 | `11111111` | `0xFF` | \n\n*Catatan:* Awalan `0x` adalah konvensi pemrograman untuk menandakan angka heksadesimal (bukan desimal). Contoh nyata di dunia sehari-hari: kode warna CSS **`#FF5733`** sebenarnya adalah 3 byte: Merah `0xFF` (255), Hijau `0x57` (87), Biru `0x33` (51).\n\n## 5. Representasi Teks: Dari ASCII ke Unicode & UTF-8\n\nKomputer hanya menyimpan angka. Agar bisa menyimpan teks seperti `\"Halo\"`, dunia menyepakati **tabel pemetaan** (*character encoding*): setiap huruf dipasangkan dengan satu angka unik.\n\n### 5.1 ASCII (1960-an)\n\n**ASCII** (*American Standard Code for Information Interchange*) memakai **7 bit** sehingga hanya bisa menampung `2⁷ = 128` karakter (huruf Latin `A–Z`, `a–z`, angka `0–9`, tanda baca dasar, dan karakter kontrol seperti *Enter* dan *Tab*).\n\n* Huruf **`'A'`** = `65` (`0x41` = `01000001`)\n\n* Huruf **`'a'`** = `97` (`0x61` = `01100001`)\n\n* Karakter **`'0'`** = `48` (`0x30`) — **berbeda** dengan angka numerik `0`!\n\n**Kelemahan ASCII:** Tidak bisa menampung aksara Arab, Hanzi, Jepang, aksen Eropa (`é`), huruf Aksara Nusantara, maupun emoji (`😊`).\n\n### 5.2 Unicode & UTF-8 (Standar Internet Modern — RFC 3629 / STD 63)\n\n**Unicode** memberi setiap karakter di dunia satu nomor identitas unik bernama **code point** (ditulis `U+XXXX`), misalnya `'A'` = `U+0041`, `'é'` = `U+00E9`, dan `'😊'` = `U+1F60A`.\n\n**UTF-8** (*Unicode Transformation Format — 8-bit*) adalah cara paling populer untuk mengemas *code point* Unicode ke dalam byte di file, database, dan web. Keunggulannya:\n\n1. **Kompatibel mundur dengan ASCII:** Semua karakter ASCII (`0x00`–`0x7F`) tetap memakai **1 byte** yang identik.\n\n2. **Panjang variabel (1 hingga 4 byte):** Hemat memori untuk teks Latin/Indonesia, namun tetap mampu menyimpan seluruh karakter dunia dan emoji.\n\n### Bukti Aktual Byte UTF-8 \n\n| Teks | Jumlah Karakter | Jumlah Byte UTF-8 | Urutan Byte (Hex) | \n| ----- | ----- | ----- | ----- | \n| `'A'` | 1 | **1 byte** | `0x41` | \n| `'a'` | 1 | **1 byte** | `0x61` | \n| `'0'` | 1 | **1 byte** | `0x30` | \n| `'Halo'` | 4 | **4 byte** | `0x48 0x61 0x6C 0x6F` | \n| `'Rp'` | 2 | **2 byte** | `0x52 0x70` | \n| `'café'` | 4 | **5 byte** | `0x63 0x61 0x66 0xC3 0xA9` | \n| `'😊'` | 1 | **4 byte** | `0xF0 0x9F 0x98 0x8A` | \n\nLihat contoh **`'café'`**: jumlah karakternya **4**, tetapi ukurannya **5 byte** karena huruf `é` membutuhkan 2 byte (`C3 A9`). Inilah alasan `len(teks)` (jumlah karakter) sering **tidak sama** dengan ukuran file dalam byte!\n\n## 6. Pseudocode & Contoh Simulasi Kode (Opsional — Pembantu Visual)\n\n*Kamu belum wajib menulis kode Python di Modul 1. Contoh di bawah ini hanya untuk menunjukkan bagaimana aturan konversi yang baru kamu pelajari diterjemahkan menjadi langkah logis komputer.*\n\n**Pseudocode Konversi Desimal → Biner:**\n\n```\nFUNGSI desimal_ke_biner(n):\n    JIKA n == 0 MAKA KEMBALIKAN \"0\"\n    kumpulan_bit = daftar kosong\n    SELAMA n > 0:\n        sisa = n MOD 2\n        tambahkan sisa ke kumpulan_bit\n        n = pembagian bulat (n / 2)\n    balik urutan kumpulan_bit\n    KEMBALIKAN gabungan teks kumpulan_bit\n\n\n```\n\n**Penjelasan Bertahap:**\n\n1. **`JIKA n == 0`:** Kasus khusus (*edge case*), karena jika langsung masuk ke loop `SELAMA n > 0`, loop tidak akan berjalan sama sekali dan menghasilkan teks kosong.\n\n2. **`sisa = n MOD 2`:** Operator modulo (`MOD`) mengambil sisa pembagian oleh 2 (nilainya selalu `0` atau `1`).\n\n3. **`n = pembagian bulat (n / 2)`:** Membuang angka di belakang koma agar proses menuju `0` dan loop pasti berhenti.\n\n4. **`balik urutan`:** Karena digit paling awal yang kita peroleh sebenarnya adalah bit paling kanan (*Least Significant Bit*), urutan harus dibalik sebelum ditampilkan.\n\n## 7. Kesalahan Umum, Troubleshooting & Pertimbangan Keamanan\n\n* **Kesalahan 1 — Lupa membalik sisa pembagian:** Menulis sisa `13 ÷ 2` dari atas ke bawah menghasilkan `1011` (nilai 11), bukan `1101` (nilai 13). *Solusi:* Selalu cek balik dengan menjumlahkan bobot pangkat 2!\n\n* **Kesalahan 2 — Salah baca karakter `'0'` vs angka `0`:** Karakter `'0'` di keyboard disimpan sebagai byte `0x30` (desimal 48), bukan nilai nol. Ini sebabnya nanti saat belajar pemrograman, `\"10\" + \"5\"` bisa menjadi `\"105\"` alih-alih `15`.\n\n* **Troubleshooting *Mojibake* (teks berubah jadi `Ã©` atau `???`):** Terjadi ketika file disimpan sebagai **UTF-8**, tetapi dibuka oleh program lain yang mengasumsikan encoding lama seperti Latin-1/Windows-1252. *Solusi:* Selalu tetapkan **UTF-8** secara eksplisit di editor teks, database (`utf8mb4` pada MySQL / UTF-8 pada PostgreSQL), dan header web (`<meta charset=\"UTF-8\">`).\n\n* **Pertimbangan Keamanan (RFC 3629 Bagian 10):** Di dunia *cybersecurity*, parser lama yang menerima urutan UTF-8 tidak valid atau *overlong encoding* (contoh `C0 80` untuk menyamar sebagai byte nol `U+0000`) dapat menipu filter keamanan atau validasi jalur file. Oleh karena itu, standar modern **RFC 3629 mewajibkan** perangkat lunak menolak urutan UTF-8 yang tidak valid.\n\n## 8. Latihan Terbimbing\n\nKonversikan bilangan desimal **`26`** ke biner dan heksadesimal:\n\n1. Bagi 2 berulang: `26→13(sisa 0)`, `13→6(sisa 1)`, `6→3(sisa 0)`, `3→1(sisa 1)`, `1→0(sisa 1)`.\n\n2. Baca dari bawah ke atas: **`11010`** (tulis 8-bit menjadi `00011010`).\n\n3. Kelompokkan per 4 bit dari kanan: `0001` (`1`) dan `1010` (`A`) → **`0x1A`**.\n\n4. Cek balik: `(1×16) + (10×1) = 26`. Cocok!\n\n## 9. Knowledge Check — `KC-CS-101-M01-L02`\n\n\n\n1. Mengapa komputer digital lebih memilih basis 2 (biner) daripada basis 10 (desimal) di tingkat perangkat keras?\n\n2. Ubah biner **`01010101`** ke desimal dan heksadesimal!\n\n3. Mengapa teks `'café'` (4 karakter) memakan **5 byte** dalam UTF-8?\n\n4. Apa itu *mojibake* dan mengapa menyamakan encoding menjadi UTF-8 penting dalam pengembangan aplikasi web?\n\n## 10. Latihan Mandiri\n\nTentukan nilai RGB dalam bentuk **desimal** untuk kode warna heksadesimal **`#10A0FF`**, lalu tuliskan perkiraan dominasi warnanya (merah, hijau, atau biru).\n\n## 11. Ringkasan Pembelajaran\n\nSemua data digital pada akhirnya direpresentasikan sebagai bit (`0` dan `1`). Basis **heksadesimal** mempermudah manusia membaca pola bit karena `1 digit hex = 4 bit`. Untuk teks, **UTF-8** menjadi standar universal yang kompatibel dengan ASCII sambil mampu mewakili seluruh aksara dunia dan emoji secara aman dalam 1–4 byte.\n\n## 12. Referensi Resmi (`LES-CS-101-M01-L02`)\n\n* **IETF RFC 3629 / STD 63 — UTF-8, a transformation format of ISO 10646**: https://www.rfc-editor.org/info/rfc3629/\n\n* **Unicode Consortium — Standard for Character Encoding**: https://home.unicode.org/technical-committees/utc/\n\n* **Harvard CS50x (Edisi 2026)** — *Binary, ASCII, Unicode*: https://cs50.harvard.edu/x/"
+        }
+      ],
+      "lab": "* **Lingkungan Eksekusi:** `BRW`/`SIM` (Bagian A — manual/browser) · `PY` (Bagian B — *opsional* di Python Playground untuk peserta yang ingin mencoba kode)\n\n* **Tingkat Kesulitan:** Dasar | **Estimasi Waktu:** 60 menit\n\n* **Prasyarat:** `LES-CS-101-M01-L01`, `LES-CS-101-M01-L02`\n\n## Skenario Permasalahan\n\nTim backend DevJourney menerima log mentah dalam bentuk biner dan teks campuran (`Aé😊`). Sebelum data tersebut disimpan ke database, kamu diminta memverifikasi nilai desimal/heksadesimal serta menghitung kebutuhan byte UTF-8 setiap karakter agar tidak terjadi salah potong teks atau *encoding error*.\n\n## Bagian A — Tugas Wajib (Tanpa Coding)\n\n1. **Konversi Desimal → Biner:** Lengkapi tabel untuk nilai `0`, `13`, `42`, `255`.\n\n2. **Konversi Biner → Desimal & Hex:** Hitung nilai desimal dan heksadesimal untuk:\n\n   * `10110`\n\n   * `11001010`\n\n   * `0000`\n\n3. **Audit Byte UTF-8:** Jelaskan berapa jumlah *code point* (karakter) dan jumlah byte UTF-8 untuk string **`\"Aé😊\"`** (`'A' = U+0041`, `'é' = U+00E9`, `'😊' = U+1F60A`).\n\n## Bagian B — Opsional Python Playground (Starter Code)\n\n```\ndef dec_to_bin(n: int) -> str:\n    # TODO: Ubah bilangan bulat non-negatif n menjadi string biner tanpa prefix '0b'.\n    # Lempar ValueError jika n < 0.\n    raise NotImplementedError\n\ndef bin_to_dec(b: str) -> int:\n    # TODO: Ubah string biner (hanya '0' dan '1') menjadi integer desimal.\n    # Lempar ValueError jika input kosong atau mengandung karakter selain '0'/'1'.\n    raise NotImplementedError\n\ndef text_to_utf8_report(text: str) -> list[dict]:\n    # TODO: Kembalikan list berisi dict: char, code_point, byte_count, hex_bytes.\n    raise NotImplementedError\n\n\n```\n\n## Test Cases & Kriteria Keberhasilan\n\n| Input Uji | Expected Output | \n| ----- | ----- | \n| `dec_to_bin(0)` | `\"0\"` | \n| `dec_to_bin(13)` | `\"1101\"` | \n| `dec_to_bin(42)` | `\"101010\"` | \n| `dec_to_bin(255)` | `\"11111111\"` | \n| `bin_to_dec(\"10110\")` | `22` | \n| `bin_to_dec(\"11001010\")` | `202` | \n| `bin_to_dec(\"0000\")` | `0` | \n| `text_to_utf8_report(\"Aé😊\")` | Panjang byte tiap elemen: `1`, `2`, `4` (`hex`: `41`, `C3 A9`, `F0 9F 98 8A`) | \n\n## Hint Bertahap\n\n1. **Hint 1:** Untuk `bin_to_dec`, mulai dari `total = 0`. Untuk setiap digit `ch`, jalankan `total = total * 2 + int(ch)`.\n\n2. **Hint 2:** Untuk kasus khusus `dec_to_bin(0)`, tangani di awal sebelum masuk loop `while n > 0`.\n\n3. **Hint 3:** Pada Python, `ch.encode(\"utf-8\")` mengembalikan objek `bytes`, dan `ord(ch)` mengembalikan angka *code point* Unicode.\n\n## Rubrik Penilaian (Maks 100 Poin)\n\n* Ketepatan konversi Desimal → Biner (30 poin)\n\n* Ketepatan konversi Biner → Desimal & Heksadesimal (30 poin)\n\n* Akurasi analisis jumlah karakter vs byte UTF-8 (25 poin)\n\n* Kerapian penjelasan langkah / validasi *edge case* (`0`, input invalid) (15 poin)\n\n## Kesalahan Umum & Solusi\n\n* **Mengembalikan string kosong untuk input `0`** → selalu tambahkan pengecekan `if n == 0: return \"0\"`.\n\n* **Menghitung `'😊'` sebagai 1 byte** → karakter di atas `U+FFFF` selalu memakai **4 byte** di UTF-8.",
+      "quiz": [
+        {
+          "id": "1",
+          "prompt": "Pada arsitektur Von Neumann, tempat menyimpan **instruksi program yang sedang dijalankan** sekaligus **data kerja sementara** adalah...",
+          "options": [
+            "Hard Disk Drive (HDD)",
+            "Main Memory (RAM)",
+            "Keyboard",
+            "Printer"
+          ]
+        },
+        {
+          "id": "2",
+          "prompt": "Tahap pada siklus CPU yang bertugas menerjemahkan pola bit instruksi agar Control Unit mengetahui aksi apa yang harus dilakukan adalah...",
+          "options": [
+            "Fetch",
+            "Decode",
+            "Store",
+            "Defragment"
+          ]
+        },
+        {
+          "id": "3",
+          "prompt": "Bagian di dalam CPU yang bertanggung jawab melakukan operasi penjumlahan dan perbandingan logika adalah...",
+          "options": [
+            "SSD Controller",
+            "Power Supply",
+            "Arithmetic Logic Unit (ALU)",
+            "BIOS Chip"
+          ]
+        },
+        {
+          "id": "4",
+          "prompt": "Manakah urutan hierarki memori dari yang **paling cepat** hingga **paling lambat**?",
+          "options": [
+            "HDD → SSD → RAM → Cache → Register",
+            "Register → Cache → RAM → SSD → HDD",
+            "RAM → Register → Cache → HDD → SSD",
+            "Cache → SSD → Register → RAM → HDD"
+          ]
+        },
+        {
+          "id": "5",
+          "prompt": "Sifat memori yang menyebabkan isi RAM hilang ketika komputer tiba-tiba mati disebut...",
+          "options": [
+            "Non-volatile",
+            "Encrypted",
+            "Volatile",
+            "Compressed"
+          ]
+        },
+        {
+          "id": "6",
+          "prompt": "Berapakah nilai desimal dari bilangan biner **`00101010`**?",
+          "options": [
+            "24",
+            "42",
+            "52",
+            "84"
+          ]
+        },
+        {
+          "id": "7",
+          "prompt": "Berapakah representasi heksadesimal dari bilangan desimal **`255`**?",
+          "options": [
+            "`0x10`",
+            "`0x7F`",
+            "`0xFE`",
+            "`0xFF`"
+          ]
+        },
+        {
+          "id": "8",
+          "prompt": "Mengapa 1 digit heksadesimal sangat praktis digunakan untuk menyingkat penulisan biner?",
+          "options": [
+            "Karena 1 digit hex selalu mewakili tepat 4 bit biner.",
+            "Karena heksadesimal tidak membutuhkan listrik.",
+            "Karena 1 digit hex selalu mewakili 10 bit biner.",
+            "Karena heksadesimal hanya terdiri dari huruf."
+          ]
+        },
+        {
+          "id": "9",
+          "prompt": "Pernyataan manakah yang **benar** mengenai UTF-8 menurut standar RFC 3629?",
+          "options": [
+            "Setiap karakter di dunia wajib memakan tepat 1 byte.",
+            "Karakter ASCII (`A`, `0`, dll.) tidak dapat direpresentasikan dalam UTF-8.",
+            "UTF-8 menggunakan panjang variabel 1 hingga 4 byte dan kompatibel mundur dengan ASCII.",
+            "Emoji memakai 2 byte yang sama seperti huruf `'A'`."
+          ]
+        },
+        {
+          "id": "10",
+          "prompt": "Seorang pengguna melaporkan bahwa file CSV berisi nama pelanggan Eropa (`René`) berubah menjadi `RenÃ©` saat dibuka di aplikasi lain. Penyebab paling mungkin dan solusi utamanya adalah...",
+          "options": [
+            "CPU terlalu panas; ganti pasta termal prosesor.",
+            "Ketidakcocokan *character encoding*; pastikan file disimpan dan dibaca secara konsisten menggunakan **UTF-8**.",
+            "Kapasitas SSD penuh; tambah ukuran RAM.",
+            "Kode warna RGB salah; ubah menjadi biner 7-bit."
+          ]
+        }
+      ],
+      "titleEn": "Computer architecture and data",
+      "note": "CPU mengambil instruksi, cache mengurangi akses RAM, SSD mempertahankan data. Nilai biner menggunakan pangkat dua; UTF-8 mengodekan code point, bukan selalu satu karakter tampak per byte.",
+      "noteEn": "The stored-program model separates processing, working memory and persistent storage. A byte holds eight bits. UTF-8 encodes Unicode scalar values in one to four bytes; a visible grapheme may contain several code points.",
+      "check": {
+        "id": "check",
+        "prompt": "RAM atau SSD yang menyimpan data kerja volatil?",
+        "en": "Which holds volatile working data, RAM or SSD?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Biner 101101 dalam desimal?",
+        "en": "Convert binary 101101 to decimal.",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-CS-101-M02",
+      "title": "Computational Thinking",
+      "lessons": [
+        {
+          "id": "LES-CS-101-M02-L01",
+          "title": "Dekomposisi, Pengenalan Pola, Abstraksi & Perancangan Algoritma",
+          "body": "### 1. Informasi & Learning Objectives\n\n* **Estimasi Waktu:** 120 menit | **Prasyarat:** `MOD-CS-101-M01`\n\n* Setelah menyelesaikan lesson ini, kamu mampu:\n\n  1. Menjelaskan empat pilar **Computational Thinking** (*Decomposition, Pattern Recognition, Abstraction, Algorithmic Design*).\n\n  2. Memecah masalah dunia nyata yang besar dan kabur menjadi sub-masalah kecil yang dapat dikelola.\n\n  3. Membedakan **informasi penting** dan **detail pengganggu** menggunakan prinsip abstraksi.\n\n  4. Merumuskan langkah penyelesaian masalah yang **jelas, terbatas (*finite*), dan tidak ambigu**.\n\n### 2. Pengantar: Bukan \"Berpikir Seperti Robot\", Melainkan Berpikir Terstruktur\n\nKesalahan terbesar pemula saat belajar pemrograman adalah langsung membuka editor teks dan mencoba mengetik kode tanpa memahami masalahnya. Akibatnya, setelah 20 menit mereka bingung sendiri: *\"variabel apa yang perlu dibuat?\"*, *\"kalau inputnya kosong gimana?\"*.\n\n**Computational Thinking** adalah cara berpikir sistematis untuk merumuskan masalah dan solusinya sedemikian rupa sehingga dapat dijalankan secara efektif oleh manusia **maupun** komputer.\n\n### 3. Empat Pilar Computational Thinking (Analogi Merancang Aplikasi Peta / Rute)\n\n| Pilar | Pengertian | Contoh Sehari-hari (Memasak Nasi Goreng) | Contoh Teknologi (Aplikasi Peta) | \n| ----- | ----- | ----- | ----- | \n| **1. Decomposition** *(Dekomposisi)* | Memecah masalah besar menjadi bagian-bagian kecil yang mudah ditangani. | Pisahkan tugas: siapkan bumbu, panaskan wajan, tumis bumbu, masukkan nasi, bumbui, sajikan. | Pisahkan fitur: baca lokasi GPS, gambar peta, hitung rute terpendek, hitung estimasi waktu. | \n| **2. Pattern Recognition** *(Pengenalan Pola)* | Mencari kesamaan atau perulangan pada sub-masalah agar solusi bisa dipakai ulang. | Proses menumis bawang selalu sama baik untuk nasi goreng ayam maupun seafood. | Jalan tol dan jam sibuk punya pola kemacetan berulang setiap hari kerja. | \n| **3. Abstraction** *(Abstraksi)* | Menyaring detail yang tidak relevan dan hanya mempertahankan informasi penting. | Untuk resep dasar, merek wajan dan warna piring tidak memengaruhi langkah utama. | Peta rute tidak perlu menggambar warna cat setiap rumah atau jumlah daun di pohon; cukup garis jalan, arah, dan kemacetan. | \n| **4. Algorithmic Design** *(Perancangan Algoritma)* | Menyusun urutan langkah pasti, terurut, dan tanpa tafsir ganda untuk menyelesaikan masalah. | \"Masukkan 2 sdm minyak → panaskan 1 menit → tumis bumbu 2 menit → ...\" | Urutan langkah algoritma jalur terpendek untuk memilih persimpangan dengan total waktu terkecil. | \n\n### 4. Ciri Algoritma yang Baik\n\nSebuah daftar langkah baru layak disebut **algoritma** apabila memenuhi:\n\n1. **Input jelas:** Tahu data apa yang diterima di awal.\n\n2. **Output jelas:** Tahu hasil apa yang harus dihasilkan.\n\n3. **Definite (Tidak ambigu):** Tidak ada instruksi kabur seperti *\"tambahkan garam secukupnya\"* atau *\"proses datanya sampai bagus\"*.\n\n4. **Finite (Terbatas):** Pasti berhenti setelah sejumlah langkah tertentu — tidak berputar selamanya (*infinite loop*).\n\n5. **Effective (Dapat dieksekusi):** Setiap langkah cukup sederhana untuk benar-benar dikerjakan.\n\n### 5. Studi Kasus: Merancang Sistem Hitung Diskon Toko Buku\n\n**Masalah mentah:** *\"Buatkan sistem kasir yang menghitung total belanjaan pelanggan beserta diskonnya.\"*\n\n* **Dekomposisi:** (1) Hitung subtotal tiap barang (`harga × jumlah`), (2) Jumlahkan seluruh subtotal, (3) Cek aturan diskon, (4) Kurangi subtotal dengan diskon.\n\n* **Pola:** Semua barang dihitung dengan pola sama: `harga_satuan × qty`.\n\n* **Abstraksi:** Untuk perhitungan harga, warna sampul buku atau nama kasir **tidak relevan**; yang relevan hanya `harga`, `jumlah`, dan `status_member`.\n\n* **Aturan Bisnis Tegas (mengganti kata kabur \"diskonnya\"):**\n\n  * Jika **Member** dan subtotal ≥ **Rp100.000** → diskon **10%**.\n\n  * Jika bukan kondisi di atas, namun subtotal ≥ **Rp200.000** → diskon **5%**.\n\n  * Selain itu → diskon **Rp0**.\n\n### 6. Kesalahan Umum Pemula & Best Practices\n\n* **Kesalahan 1:** Langsung menulis kode sebelum aturan bisnis jelas (misalnya bingung apakah member dengan belanja Rp250.000 dapat diskon 10% atau 15% atau 5%). *Best practice:* Selalu tulis aturan prioritas secara tertulis sebelum coding.\n\n* **Kesalahan 2:** Mengabaikan *edge case* (keranjang kosong, jumlah barang `0` atau negatif, harga `0`).\n\n* **Best Practice:** Sebelum menulis program, uji algoritmamu di atas kertas dengan minimal **3 skenario**: normal, batas (*boundary*, mis. tepat Rp100.000), dan tidak valid.\n\n### 7. Knowledge Check — `KC-CS-101-M02-L01`\n\n1. Jika kamu membuat aplikasi jadwal kuliah dan memutuskan **tidak** menyimpan warna cat dinding ruang kelas, pilar Computational Thinking manakah yang sedang kamu gunakan?\n\n2. Mengapa kalimat *\"cari data mahasiswa yang aktif dan tampilkan yang terbaik\"* belum layak disebut algoritma?\n\n3. Pada studi kasus toko buku di atas, berapakah diskon untuk pelanggan **Member** dengan subtotal tepat **Rp250.000** jika aturan memakai `JIKA ... SELAIN JIKA ...` berurutan?\n\n### 8. Referensi Resmi (`LES-CS-101-M02-L01`)\n\n* **ACM / IEEE-CS / AAAI CS2023** — *Algorithmic Foundations (AL)* & *Software Development Fundamentals (SDF)*: https://csed.acm.org/\n\n* **Harvard CS50x (2026)** — *Computational Thinking & Algorithms*: https://cs50.harvard.edu/x/"
+        },
+        {
+          "id": "LES-CS-101-M02-L02",
+          "title": "Pseudocode dan Flowchart Standar ISO",
+          "body": "### 1. Informasi & Learning Objectives\n\n* **Estimasi Waktu:** 120 menit | **Prasyarat:** `LES-CS-101-M02-L01`\n\n* Setelah menyelesaikan lesson ini, kamu mampu:\n\n  1. Membedakan fungsi **flowchart** (visual) dan **pseudocode** (teks terstruktur) dalam komunikasi teknis.\n\n  2. Menggunakan simbol dasar **flowchart** yang benar (*Terminator, Process, Input/Output, Decision, Flow Arrow*).\n\n  3. Menulis **pseudocode** yang konsisten, mudah dibaca manusia, dan mudah diterjemahkan ke bahasa pemrograman mana pun (Python, JavaScript, Kotlin, PHP).\n\n### 2. Pengertian & Mengapa Tidak Langsung Coding?\n\n* **Pseudocode** (*pseudo* = tiruan) adalah cara menuliskan logika algoritma memakai kalimat terstruktur menyerupai kode, namun **tidak terikat aturan titik koma atau sintaks ketat bahasa tertentu**.\n\n* **Flowchart** (diagram alir) adalah representasi visual langkah-langkah algoritma menggunakan bentuk geometris standar dan panah arah aliran.\n\nMengapa penting? Di tim profesional, desainer sistem, QA, dan developer sering berasal dari latar bahasa berbeda. Flowchart dan pseudocode menyepakati **logika** dulu sebelum satu baris kode diproduksi.\n\n### 3. Simbol Standar Flowchart (Mengacu pada Konvensi Umum ISO 5807)\n\n| Simbol (Bentuk) | Nama | Fungsi | Contoh Isi | \n| ----- | ----- | ----- | ----- | \n| Oval / Kapsul (`([...])`) | **Terminator** | Titik mulai (`START`) dan selesai (`END`). | `START`, `END` | \n| Jajar Genjang (`[/.../]`) | **Input / Output** | Menerima data dari pengguna atau menampilkan hasil. | `INPUT subtotal`, `OUTPUT total` | \n| Persegi Panjang (`[...]`) | **Process** | Operasi hitung atau penugasan nilai. | `subtotal = harga * qty` | \n| Belah Ketupat (`{...}`) | **Decision** | Percabangan kondisi **Ya / Tidak** (`True / False`). | `subtotal >= 100000 ?` | \n| Panah (`-->`) | **Flowline** | Menunjukkan urutan arah eksekusi. | Wajib satu arah jelas | \n\n### 4. Contoh Flowchart Sistem Kasir Toko Buku\n\n```\nflowchart TD\n    S([\"START\"]) --> IN[/\"INPUT daftar_item, is_member\"/]\n    IN --> P1[\"subtotal = jumlah (harga * qty)\"]\n    P1 --> D1{\"is_member AND subtotal >= 100000 ?\"}\n    D1 -- Ya --> P2[\"diskon = 0.10 * subtotal\"]\n    D1 -- Tidak --> D2{\"subtotal >= 200000 ?\"}\n    D2 -- Ya --> P3[\"diskon = 0.05 * subtotal\"]\n    D2 -- Tidak --> P4[\"diskon = 0\"]\n    P2 --> P5[\"total = subtotal - diskon\"]\n    P3 --> P5\n    P4 --> P5\n    P5 --> OUT[/\"OUTPUT subtotal, diskon, total\"/]\n    OUT --> E([\"END\"])\n\n\n```\n\n### 5. Pseudocode Padanan dari Flowchart di Atas\n\n```\nMULAI\n  INPUT daftar_item (nama, harga, qty), is_member\n  subtotal = 0\n\n  UNTUK SETIAP item DI daftar_item:\n      JIKA harga < 0 ATAU qty <= 0 MAKA\n          TAMPILKAN \"Error: item tidak valid\"\n          BERHENTI\n      subtotal = subtotal + (harga * qty)\n\n  JIKA is_member == BENAR DAN subtotal >= 100000 MAKA\n      diskon = subtotal * 0.10\n  SELAIN JIKA subtotal >= 200000 MAKA\n      diskon = subtotal * 0.05\n  SELAIN ITU\n      diskon = 0\n\n  total = subtotal - diskon\n  OUTPUT subtotal, diskon, total\nSELESAI\n\n\n```\n\n### 6. Kesalahan Umum Pemula & Troubleshooting\n\n* **Flowchart tanpa cabang \"Tidak\" pada simbol Decision:** Setiap belah ketupat wajib punya **minimal 2 jalur keluar** yang diberi label jelas (`Ya`/`Tidak`).\n\n* **Panah buntu (tidak menuju `END`):** Pastikan seluruh cabang akhirnya bertemu kembali ke alur menuju `END`.\n\n* **Pseudocode terlalu kabur:** Hindari menulis *\"hitung diskon sesuai kebijakan\"*; tulis rumus persisnya (`diskon = subtotal * 0.10`).\n\n### 7. Knowledge Check — `KC-CS-101-M02-L02`\n\n1. Simbol apa yang digunakan untuk menulis `INPUT nilai_ujian` pada flowchart?\n\n2. Mengapa blok `Decision` (belah ketupat) tidak boleh hanya memiliki satu panah keluar?\n\n3. Apa keuntungan utama menulis pseudocode dibanding langsung menulis kode Python atau JavaScript saat berdiskusi dalam tim?\n\n### 8. Referensi Resmi (`LES-CS-101-M02-L02`)\n\n* **ACM / IEEE-CS / AAAI CS2023** — *Software Development Fundamentals*: https://csed.acm.org/\n\n* **Harvard CS50x (2026)** — *Pseudocode & Problem Solving*: https://cs50.harvard.edu/x/"
+        }
+      ],
+      "lab": "* **Lingkungan:** `BRW`/`SIM` (gambar kertas/draw.io/Mermaid) · Opsional verifikasi Python\n\n* **Estimasi Waktu:** 90 menit | **Tingkat:** Dasar\n\n* **Skenario:** Buat rancangan **Flowchart + Pseudocode** untuk **Sistem Kasir Toko Buku** dengan aturan diskon:\n\n  * Member + subtotal ≥ `Rp100.000` → diskon **10%**\n\n  * Selain itu, jika subtotal ≥ `Rp200.000` → diskon **5%**\n\n  * Selain itu → diskon **0**\n\n  * Tolak item dengan `harga < 0` atau `qty <= 0`!\n\n* **Test Cases Wajib:**\n\n  1. `[(\"Buku\", 40000, 2), (\"Pena\", 10000, 3)]`, `is_member=True` → subtotal `110000`, diskon `11000`, total `99000`\n\n  2. `[(\"Buku\", 40000, 2), (\"Pena\", 10000, 1)]`, `is_member=True` → subtotal `90000`, diskon `0`, total `90000`\n\n  3. `[(\"Tas\", 220000, 1)]`, `is_member=False` → subtotal `220000`, diskon `11000`, total `209000`\n\n  4. `[(\"Topi\", 50000, 1)]`, `is_member=False` → subtotal `50000`, diskon `0`, total `50000`\n\n* **Hint Bertahap:** (1) Pisahkan validasi item di dalam loop sebelum menjumlah subtotal; (2) Letakkan kondisi Member ≥ 100.000 di cabang pertama karena bersifat lebih spesifik/menguntungkan.\n\n* **Rubrik (100 poin):** Kelengkapan simbol & alur flowchart (30), Kejelasan pseudocode & validasi input (30), Ketepatan 4 test case (30), Kerapian & penamaan variabel (10).",
+      "quiz": [
+        {
+          "id": "1",
+          "prompt": "Memecah proyek website besar menjadi modul login, katalog, pembayaran, dan sertifikat disebut...",
+          "options": [
+            "Abstraksi",
+            "Dekomposisi",
+            "Kompilasi",
+            "Enkripsi"
+          ]
+        },
+        {
+          "id": "2",
+          "prompt": "Mengabaikan detail warna baju pelanggan saat menghitung total belanja adalah contoh dari...",
+          "options": [
+            "Abstraksi",
+            "Pengulangan",
+            "Dekomposisi",
+            "Debugging"
+          ]
+        },
+        {
+          "id": "3",
+          "prompt": "Agar layak disebut algoritma, suatu langkah harus bersifat *finite*, artinya...",
+          "options": [
+            "Sangat panjang",
+            "Wajib memakai Python",
+            "Pasti berhenti setelah sejumlah langkah terbatas",
+            "Hanya bisa dijalankan di RAM"
+          ]
+        },
+        {
+          "id": "4",
+          "prompt": "Simbol flowchart berbentuk **belah ketupat** digunakan untuk...",
+          "options": [
+            "Mulai/Selesai",
+            "Proses hitung",
+            "Pengambilan keputusan (kondisi)",
+            "Input/Output"
+          ]
+        },
+        {
+          "id": "5",
+          "prompt": "Simbol flowchart berbentuk **persegi panjang** digunakan untuk...",
+          "options": [
+            "Proses/operasi perhitungan",
+            "Titik mulai",
+            "Percabangan Ya/Tidak",
+            "Penyimpanan cloud"
+          ]
+        },
+        {
+          "id": "6",
+          "prompt": "Pada test case `[(\"Buku\", 40000, 2), (\"Pena\", 10000, 3)]` dengan `is_member = True`, berapakah total bayar akhirnya?",
+          "options": [
+            "Rp110.000",
+            "Rp99.000",
+            "Rp104.500",
+            "Rp90.000"
+          ]
+        },
+        {
+          "id": "7",
+          "prompt": "Mengapa pengecekan `harga < 0` atau `qty <= 0` penting dimasukkan ke dalam algoritma kasir?",
+          "options": [
+            "Agar tampilannya berwarna",
+            "Untuk mencegah data tidak masuk akal merusak hasil total bayar",
+            "Agar loop tidak berhenti",
+            "Agar CPU menjadi 64-bit"
+          ]
+        },
+        {
+          "id": "8",
+          "prompt": "Jika pelanggan **bukan member** belanja Rp150.000, berapa diskon yang diterima menurut aturan kasus kasir?",
+          "options": [
+            "Rp0",
+            "Rp7.500",
+            "Rp15.000",
+            "Rp22.500"
+          ]
+        },
+        {
+          "id": "9",
+          "prompt": "Mana penulisan langkah algoritma yang **paling tidak ambigu**?",
+          "options": [
+            "\"Hitung bonus sewajarnya.\"",
+            "\"Proses nilai lalu cetak.\"",
+            "\"`total = subtotal - (subtotal * 0.10)`\"",
+            "\"Lakukan hal yang benar.\""
+          ]
+        },
+        {
+          "id": "10",
+          "prompt": "Keunggulan utama **pseudocode** dibanding kode bahasa tertentu adalah...",
+          "options": [
+            "Bisa langsung dijalankan CPU tanpa interpreter",
+            "Fokus pada logika tanpa terikat sintaks ketat satu bahasa pemrograman",
+            "Otomatis bebas bug selamanya",
+            "Tidak memerlukan input/output"
+          ]
+        }
+      ],
+      "titleEn": "Computational thinking",
+      "note": "Sebelum menulis kode, tentukan masukan, aturan bisnis dan keluaran. Pseudocode harus menunjukkan prioritas kondisi dan jalur gagal.",
+      "noteEn": "Decompose a problem into inputs, decisions and outputs. Write pseudocode with precise conditions and test boundary cases before selecting a language.",
+      "check": {
+        "id": "check",
+        "prompt": "Simbol keputusan berupa belah ketupat atau oval?",
+        "en": "Decision symbol: diamond or oval?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Member belanja Rp150000 mendapat 10%. Total bayar (angka saja)?",
+        "en": "A member spends 150000 with 10% discount. Amount due?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-CS-101-M03",
+      "title": "Logika pemrograman",
+      "lessons": [
+        {
+          "id": "LES-CS-101-M03-L01",
+          "title": "Variabel, Tipe Data, Operator Aritmatika & Logika Boolean",
+          "body": "### 1. Informasi & Learning Objectives\n\n* **Estimasi Waktu:** 150 menit | **Prasyarat:** `MOD-CS-101-M02`\n\n* Setelah menyelesaikan lesson ini, kamu mampu:\n\n  1. Menjelaskan konsep **variabel** sebagai label bernama di memori (RAM).\n\n  2. Membedakan tipe data dasar: `Integer`, `Float`, `String`, dan `Boolean`.\n\n  3. Menghitung ekspresi aritmatika termasuk pembagian bulat (`//`) dan sisa bagi (`%` / modulo).\n\n  4. Mengevaluasi ekspresi logika majemuk menggunakan **tabel kebenaran** (`AND`, `OR`, `NOT`).\n\n### 2. Variabel & Tipe Data (Analogi Kotak Berlabel)\n\nBayangkan **variabel** sebagai kotak penyimpanan berlabel di atas meja kerja (RAM). Labelnya adalah **nama variabel** (mis. `umur`), dan isi di dalam kotaknya adalah **nilai** (mis. `20`). Mengapa kita butuh tipe data? Karena cara komputer memperlakukan angka `10` berbeda dengan teks `\"10\"`:\n\n| Tipe Data | Jenis Nilai | Contoh | Operasi Khas | \n| ----- | ----- | ----- | ----- | \n| **Integer (`int`)** | Bilangan bulat | `0`, `25`, `-10` | Tambah, kurang, kali, modulo | \n| **Float (`float`)** | Bilangan desimal | `3.14`, `0.10` | Hitungan pecahan/persentase | \n| **String (`str`)** | Rangkaian teks | `\"Halo\"`, `\"TX-001\"` | Penggabungan, pencarian huruf | \n| **Boolean (`bool`)** | Nilai kebenaran | `True`, `False` | Keputusan `if`, gerbang logika | \n\n### 3. Operator Aritmatika & Perbandingan\n\n* Aritmatika dasar: `+`, `-`, `*`, `/` (pembagian desimal), **`//`** (pembagian bulat — mis. `7 // 2 = 3`), **`%`** (sisa bagi / modulo — mis. `7 % 2 = 1`, sangat berguna untuk cek **genap/ganjil**!).\n\n* Perbandingan (selalu menghasilkan `Boolean`): `==` (sama dengan — **bukan** `=` tunggal!), `!=` (tidak sama), `<`, `<=`, `>`, `>=`.\n\n### 4. Logika Boolean & Tabel Kebenaran \n\nDalam kehidupan sehari-hari: *\"Kamu boleh masuk bioskop jika **punya tiket** `AND` **umur ≥ 17**.\"*\n\n| `A` | `B` | `A AND B` | `A OR B` | `NOT A` | \n| ----- | ----- | ----- | ----- | ----- | \n| `0` (False) | `0` (False) | **`0`** | **`0`** | `1` (True) | \n| `0` (False) | `1` (True) | **`0`** | **`1`** | `1` (True) | \n| `1` (True) | `0` (False) | **`0`** | **`1`** | `0` (False) | \n| `1` (True) | `1` (True) | **`1`** | **`1`** | `0` (False) | \n\n* **`AND`:** Bernilai `True` hanya jika **keduanya** `True`.\n\n* **`OR`:** Bernilai `True` jika **minimal salah satu** `True`.\n\n* **`NOT`:** Membalik nilai kebenaran (`True` menjadi `False`, dan sebaliknya).\n\n### 5. Kesalahan Umum Pemula\n\n* **Menulis `=` padahal maksudnya `==`:** `x = 5` berarti *menyimpan* nilai 5 ke `x`, sedangkan `x == 5` berarti *bertanya* apakah `x` sama dengan 5.\n\n* **Menjumlahkan String dengan Integer:** `\"10\" + \"5\"` menghasilkan `\"105\"` (penggabungan teks), bukan `15`. Selalu konversi tipe data secara eksplisit!\n\n### 6. Knowledge Check — `KC-CS-101-M03-L01`\n\n1. Berapakah hasil dari `17 % 5` dan `17 // 5`?\n\n2. Jika `is_login = True` dan `is_admin = False`, apakah nilai dari `is_login AND is_admin` serta `is_login OR is_admin`?\n\n3. Mengapa `nomor_hp = \"08123456789\"` sebaiknya disimpan sebagai **String**, bukan **Integer**?\n\n### 7. Referensi Resmi (`LES-CS-101-M03-L01`)\n\n* **Python 3 Official Documentation — Built-in Types**: https://docs.python.org/3/library/stdtypes.html\n\n* **MDN Web Docs — Expressions & Operators**: https://developer.mozilla.org/en-US/curriculum/"
+        },
+        {
+          "id": "LES-CS-101-M03-L02",
+          "title": "Percabangan (`if/else`), Perulangan (`for/while`) & Trace Table",
+          "body": "### 1. Informasi & Learning Objectives\n\n* **Estimasi Waktu:** 150 menit | **Prasyarat:** `LES-CS-101-M03-L01`\n\n* Setelah menyelesaikan lesson ini, kamu mampu:\n\n  1. Memilih penggunaan **`if / elif / else`** yang benar untuk percabangan saling eksklusif.\n\n  2. Membedakan kapan memakai **`for` loop** (jumlah pengulangan diketahui) vs **`while` loop** (berulang selama kondisi masih benar).\n\n  3. Membuat dan mengisi **trace table** langkah demi langkah untuk menemukan bug logika (seperti *off-by-one error*).\n\n### 2. Percabangan (`if / elif / else`)\n\nKomputer membaca kondisi dari atas ke bawah dan **hanya mengeksekusi cabang pertama yang bernilai `True`**.\n\n```\nJIKA nilai >= 85 MAKA predikat = \"A\"\nSELAIN JIKA nilai >= 70 MAKA predikat = \"B\"\nSELAIN ITU predikat = \"C\"\n\n\n```\n\n**Jebakan klasik:** Jika urutan dibalik (`nilai >= 70` ditaruh di paling atas), maka nilai `90` akan salah mendapat predikat `\"B\"` karena `90 >= 70` sudah terpenuhi duluan!\n\n### 3. Perulangan (`for` vs `while`)\n\n* **`for` loop:** Gunakan saat kita tahu berapa kali atau daftar apa yang ingin ditelusuri (mis. seluruh barang di keranjang belanja).\n\n* **`while` loop:** Gunakan saat kita tidak tahu persis berapa kali pengulangan terjadi sampai sebuah kondisi berhenti terpenuhi (mis. meminta password ulang sampai benar).\n\n* **Wajib hati-hati dengan `infinite loop`:** Di dalam `while`, pastikan ada baris yang **mengubah variabel kondisi** agar suatu saat loop berhenti!\n\n### 4. Teknik Super Penting: Trace Table \n\n**Trace table** adalah tabel pelacakan manual untuk melihat perubahan nilai setiap variabel di setiap iterasi — senjata utama untuk *debugging* tanpa menebak-nebak.\n\nContoh kode:\n\n```\ntotal = 0\ni = 1\nwhile i <= 7:\n    total = total + i\n    i = i + 2\n\n\n```\n\n| Langkah (Iterasi) | `i <= 7`? | `i` (saat dijumlah) | `total` (sesudah ditambah) | `i` baru | \n| ----- | ----- | ----- | ----- | ----- | \n| Awal | — | `1` | `0` | — | \n| 1 | `True` | `1` | **`1`** | `3` | \n| 2 | `True` | `3` | **`4`** | `5` | \n| 3 | `True` | `5` | **`9`** | `7` | \n| 4 | `True` | `7` | **`16`** | `9` | \n| Cek akhir | **`False`** (`9 <= 7`) | — | berhenti (`16`) | — | \n\nHasil akhir: **`total = 16`**.\n\n### 5. Knowledge Check — `KC-CS-101-M03-L02`\n\n1. Apa yang terjadi jika baris `i = i + 2` di dalam loop `while` di atas lupa ditulis?\n\n2. Kapan sebaiknya menggunakan `for` dibanding `while`?\n\n3. Mengapa **urutan kondisi** penting pada rantai `if / elif / else`?\n\n### 6. Referensi Resmi (`LES-CS-101-M03-L02`)\n\n* **ACM / IEEE-CS / AAAI CS2023** — *Software Development Fundamentals*: https://csed.acm.org/\n\n* **Harvard CS50x (2026)** — *Conditionals & Loops*: https://cs50.harvard.edu/x/"
+        }
+      ],
+      "lab": "* **Lingkungan:** `BRW`/`SIM` (Trace Table manual) + opsional `PY`\n\n* **Estimasi Waktu:** 90 menit | **Tingkat:** Dasar–Menengah\n\n* **Skenario:** Programmer pemula menulis fungsi untuk **menjumlahkan seluruh bilangan GENAP dari `1` sampai `n` (inklusif)**, namun hasilnya selalu salah!\n\n```\ndef buggy_sum_even(n: int) -> int:\n    total = 0\n    for i in range(1, n):\n        if i % 2 == 1:\n            total += i\n    return total\n\n\n```\n\n* **Tugas:**\n\n  1. Buat **trace table** untuk `buggy_sum_even(6)` dan temukan output aktualnya.\n\n  2. Identifikasi **2 bug logika** berbeda di dalam fungsi tersebut.\n\n  3. Tuliskan versi perbaikannya (`fixed_sum_even(n)`) dan buktikan output untuk `n = 6` menjadi **`12`** (`2 + 4 + 6`).\n\n* **Rubrik (100 poin):** Trace table benar (35), Identifikasi 2 bug tepat (35), Kode perbaikan & bukti uji `n=6 → 12` (30).",
+      "quiz": [
+        {
+          "id": "1",
+          "prompt": "Tipe data paling tepat untuk menyimpan pengukuran dengan angka desimal seperti `19.75` adalah...",
+          "options": [
+            "`Boolean`",
+            "`Float`",
+            "`String`",
+            "`Integer`"
+          ]
+        },
+        {
+          "id": "2",
+          "prompt": "Hasil operasi `15 % 4` adalah...",
+          "options": [
+            "`3`",
+            "`3.75`",
+            "`1`",
+            "`4`"
+          ]
+        },
+        {
+          "id": "3",
+          "prompt": "Hasil dari `(True AND False) OR True` adalah...",
+          "options": [
+            "`True`",
+            "`False`",
+            "`0`",
+            "Error"
+          ]
+        },
+        {
+          "id": "4",
+          "prompt": "Operator yang digunakan untuk membandingkan apakah dua nilai **sama** adalah...",
+          "options": [
+            "`=`",
+            "`==`",
+            "`:=`",
+            "`->`"
+          ]
+        },
+        {
+          "id": "5",
+          "prompt": "Pada `while` loop, kesalahan lupa memperbarui variabel kondisi menyebabkan...",
+          "options": [
+            "Compiler otomatis menghapus loop",
+            "Program berhenti lebih cepat",
+            "*Infinite loop* (berputar tanpa akhir)",
+            "RAM berubah menjadi SSD"
+          ]
+        },
+        {
+          "id": "6",
+          "prompt": "Tujuan utama membuat **trace table** adalah...",
+          "options": [
+            "Memperindah warna UI",
+            "Melacak perubahan nilai variabel langkah demi langkah untuk menemukan bug",
+            "Mempercepat internet",
+            "Mengenkripsi database"
+          ]
+        },
+        {
+          "id": "7",
+          "prompt": "Jika `nilai = 92` diuji oleh: `if nilai >= 70: \"B\" elif nilai >= 85: \"A\"`, maka hasilnya adalah...",
+          "options": [
+            "`\"A\"`",
+            "`\"B\"`",
+            "`\"AB\"`",
+            "Error"
+          ]
+        },
+        {
+          "id": "8",
+          "prompt": "Output dari `fixed_sum_even(6)` (jumlah bilangan genap dari 1 s.d. 6 inklusif) adalah...",
+          "options": [
+            "`6`",
+            "`9`",
+            "`12`",
+            "`14`"
+          ]
+        },
+        {
+          "id": "9",
+          "prompt": "Mengapa `range(1, n)` di Python memicu *off-by-one error* ketika kita ingin menyertakan `n`?",
+          "options": [
+            "Karena Python mulai dari 10",
+            "Karena batas atas `range(start, stop)` bersifat eksklusif (`stop` tidak ikut)",
+            "Karena `range` hanya untuk teks",
+            "Karena `n` harus negatif"
+          ]
+        },
+        {
+          "id": "10",
+          "prompt": "Tipe data paling tepat untuk menyimpan status `\"apakah user sudah lulus?\"` adalah...",
+          "options": [
+            "`Boolean`",
+            "`Float`",
+            "`String`",
+            "`Hex`"
+          ]
+        }
+      ],
+      "titleEn": "Programming logic",
+      "note": "Variabel Python mengacu ke objek, dan tipe menentukan operasi. Pada range, batas akhir eksklusif. Trace table menunjukkan setiap perubahan state.",
+      "noteEn": "Python names refer to objects. Operators depend on types. The stop value of range is excluded. Trace the state after every iteration to locate the first wrong result.",
+      "check": {
+        "id": "check",
+        "prompt": "Hasil 18 % 7?",
+        "en": "What is 18 % 7?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Jumlah bilangan genap dari 1 sampai 8 inklusif?",
+        "en": "Sum the even numbers from 1 through 8.",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Percabangan",
+          "titleEn": "Conditionals",
+          "body": "Beasiswa terbuka untuk peserta dengan nilai minimal 75. Seseorang menulis nilai > 75 dan menguji 60 serta 90. Keduanya memberi hasil yang ia harapkan. Masalahnya baru terlihat saat seorang siswa dengan nilai 75 ditolak.\n\nBuat tabel kecil dengan kolom nilai, keputusan menurut aturan, dan hasil program. Untuk 74, 75, 76 keputusan seharusnya false, true, true. Operator > menghasilkan false, false, true. Selisih muncul tepat di batas. Dengan >= ketiga hasil cocok.\n\nFungsi dapat langsung mengembalikan hasil perbandingan. Jika perlu menampilkan pesan, pakai hasil itu dalam if. Hindari mengembalikan teks \"false\" karena string tidak kosong dianggap benar dalam kondisi JavaScript. Uji lewat console.log(typeof hasil) saat tampilan terlihat benar tetapi percabangan salah.",
+          "bodyEn": "A scholarship accepts scores of at least 75. Testing score > 75 with 60 and 90 misses the applicant scoring exactly 75.\n\nWrite a table of input, required decision and actual decision for 74, 75 and 76. The strict comparison rejects two applicants, while >= rejects only one.\n\nReturn the comparison directly and use it in an if statement. The text \"false\" is a nonempty string and therefore truthy. Log typeof result if the display and branching disagree.",
+          "source": "https://cs50.harvard.edu/x/"
+        }
+      ]
+    },
+    {
+      "id": "MOD-CS-101-M04",
+      "title": "Efisiensi algoritma & etika",
+      "lessons": [
+        {
+          "id": "LES-CS-101-M04-L01",
+          "title": "Pengantar Efisiensi Algoritma & Big-O secara Intuitif",
+          "body": "### 1. Informasi & Learning Objectives\n\n* **Estimasi Waktu:** 90 menit | **Prasyarat:** `MOD-CS-101-M03`\n\n* Setelah menyelesaikan lesson ini, kamu mampu:\n\n  1. Menjelaskan mengapa kecepatan algoritma tidak cukup diukur dengan stopwatch saja, melainkan dengan **laju pertumbuhan langkah saat input (`n`) membesar**.\n\n  2. Membedakan secara intuitif `O(1)`, `O(log n)`, `O(n)`, `O(n log n)`, dan `O(n²)`.\n\n  3. Melacak langkah **Linear Search** vs **Binary Search** pada daftar terurut.\n\n### 2. Mengapa Big-O Penting?\n\nSebuah program mungkin terasa instan saat mengolah **10 data** pengguna, lalu tiba-tiba membeku ketika penggunanya tumbuh menjadi **1.000.000 orang**. **Notasi Big-O** menggambarkan bagaimana jumlah langkah kerja sebuah algoritma **tumbuh** ketika ukuran input (`n`) bertambah besar (sebagai batas atas asimtotik; worst-case adalah salah satu model yang bisa dianalisis).\n\n### 3. Tabel Perbandingan Pertumbuhan Big-O \n\n| Jumlah Data (`n`) | `O(1)` Konstan | `O(log₂ n)` Logaritmik | `O(n)` Linear | `O(n log n)` Linearitmik | `O(n²)` Kuadratik | \n| ----- | ----- | ----- | ----- | ----- | ----- | \n| **10** | 1 | \\~4 | 10 | \\~40 | 100 | \n| **100** | 1 | \\~7 | 100 | \\~700 | 10.000 | \n| **1.000** | 1 | \\~10 | 1.000 | \\~10.000 | 1.000.000 | \n| **1.000.000** | **1** | **\\~20** | **1.000.000** | **\\~20.000.000** | **1.000.000.000.000** | \n\nLihat perbedaannya pada **1 juta data**: *Binary Search* (`O(log n)`) hanya butuh sekitar **20 langkah**, sedangkan pencarian linear (`O(n)`) bisa butuh **1.000.000 langkah**, dan algoritma dua loop bersarang (`O(n²)`) meledak hingga **1 triliun langkah**!\n\n### 4. Analogi & Contoh: Linear Search vs Binary Search\n\n* **Linear Search (`O(n)`):** Mencari nama di buku absen acak dengan mengecek dari halaman 1 satu per satu sampai ketemu. *Kelebihan:* Tidak perlu data terurut.\n\n* **Binary Search (`O(log n)`):** Mencari kata di kamus yang sudah **urut abjad**: buka tengah → jika kata yang dicari lebih besar, buang separuh kiri → ulangi! **Setiap langkah langsung membuang setengah sisa data.**\n\n* **Bukti Terverifikasi (`data = [4, 9, 15, 22, 31, 45, 58, 72]`, target = `58`):**\n\n  * Langkah 1: `low=0, high=7 → mid=3` (`data[3]=22 < 58`) → cari di kanan (`low=4`).\n\n  * Langkah 2: `low=4, high=7 → mid=5` (`data[5]=45 < 58`) → cari di kanan (`low=6`).\n\n  * Langkah 3: `low=6, high=7 → mid=6` (`data[6]=58 == 58`) → **ketemu di indeks `6` dalam `3` langkah!**\n\n### 5. Knowledge Check — `KC-CS-101-M04-L01`\n\n1. Apa syarat mutlak agar **Binary Search** boleh digunakan pada sebuah daftar data?\n\n2. Mengapa algoritma `O(n²)` (misalnya dua loop bersarang membandingkan setiap pasangan user) berbahaya saat jumlah user naik 100× lipat?\n\n3. Mengambil elemen pertama dari sebuah array (`arr[0]`) memiliki kompleksitas waktu apa?\n\n### 6. Referensi Resmi (`LES-CS-101-M04-L01`)\n\n* **ACM / IEEE-CS / AAAI CS2023** — *Algorithmic Foundations (AL)*: https://csed.acm.org/\n\n* **Harvard CS50x (2026)** — *Algorithms & Big-O*: https://cs50.harvard.edu/x/"
+        },
+        {
+          "id": "LES-CS-101-M04-L02",
+          "title": "Etika Komputasi, Hak Cipta & Tanggung Jawab Profesional *(CS2023 SEP)*",
+          "body": "### 1. Informasi & Learning Objectives\n\n* **Estimasi Waktu:** 90 menit | **Prasyarat:** `MOD-CS-101-M01` s.d. `M03`\n\n* Setelah menyelesaikan lesson ini, kamu mampu:\n\n  1. Memahami mengapa **Society, Ethics, and Professionalism (SEP)** wajib menjadi bagian dari pendidikan ilmu komputer sejak awal (selaras **CS2023**).\n\n  2. Membedakan penggunaan kode open-source berlisensi sah vs penyalinan ilegal (plagiarisme / pelanggaran hak cipta).\n\n  3. Menjelaskan tanggung jawab pengembang terhadap **privasi pengguna**, **bias/dampak sosial sistem**, dan **batas legal pengujian keamanan**.\n\n### 2. Mengapa Programmer Wajib Belajar Etika?\n\nSatu baris kode yang ditulis developer bisa dijalankan jutaan kali dan memengaruhi uang, privasi, kesehatan, bahkan keselamatan orang lain. Karena itu **ACM/IEEE-CS/AAAI CS2023** mewajibkan unit **SEP (Society, Ethics, and Professionalism)** di setiap bidang ilmu komputer:\n\n1. **Privasi & Perlindungan Data:** Kumpulkan hanya data pribadi yang benar-benar dibutuhkan (*data minimization*). Jangan menyimpan password dalam teks polos (*plaintext*) dan jangan pernah mengunggah data pengguna asli atau API key ke repositori publik GitHub.\n\n2. **Hak Cipta & Lisensi Perangkat Lunak:** \"Tersedia gratis di internet\" **bukan berarti bebas disalin tanpa izin**. Selalu periksa lisensi sebuah pustaka/kode (mis. MIT, Apache-2.0, GPL) dan patuhi syarat atribusinya. Di dunia akademik/belajar, salin-tempel tanpa memahami dan tanpa sumber merugikan dirimu sendiri (*plagiarisme*).\n\n3. **Otorisasi & Keamanan Siber:** Jangan pernah memindai, mengeksploitasi, atau menguji sistem milik orang lain/publik tanpa **izin tertulis eksplisit**.\n\n4. **Aksesibilitas & Dampak Sosial:** Rancang produk digital agar dapat diakses penyandang disabilitas dan transparan jika memakai sistem otomatis/AI.\n\n### 3. Knowledge Check — `KC-CS-101-M04-L02`\n\n1. Mengapa kode yang bisa dilihat di GitHub publik tetap tidak selalu boleh kamu pakai ulang secara komersial tanpa membaca file `LICENSE`?\n\n2. Mengapa menyimpan *file* `.env` berisi kredensial database di repositori GitHub publik termasuk pelanggaran keamanan serius?\n\n3. Apa prinsip *data minimization* dalam merancang formulir registrasi pengguna?\n\n### 4. Referensi Resmi (`LES-CS-101-M04-L02`)\n\n* **ACM / IEEE-CS / AAAI CS2023** — *Society, Ethics, and Professionalism (SEP)*: https://csed.acm.org/\n\n* **NIST CSF 2.0 (CSWP 29)** — *GOVERN Function*: https://csrc.nist.gov/pubs/cswp/29/the-nist-cybersecurity-framework-csf-20/final"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "q1",
+          "prompt": "Jika n naik dari 10 menjadi 20, berapa kali jumlah operasi model n²?",
+          "options": [
+            "2",
+            "4",
+            "8",
+            "20"
+          ],
+          "en": "If n increases from 10 to 20, how many times larger is n²?"
+        },
+        {
+          "id": "q2",
+          "prompt": "Untuk data acak yang belum terurut, strategi apa yang valid?",
+          "options": [
+            "Langsung binary search",
+            "Mengurutkan dahulu atau gunakan linear search",
+            "Membaca elemen pertama saja",
+            "Menganggap target ada"
+          ],
+          "en": "Which approach is valid for unsorted data?"
+        },
+        {
+          "id": "q3",
+          "prompt": "Rekan membagikan dataset berisi identitas pelanggan. Apa tindakan tepat sebelum menggunakannya?",
+          "options": [
+            "Publikasikan",
+            "Periksa izin, tujuan, dan minimisasi data",
+            "Salin ke repo umum",
+            "Abaikan lisensi"
+          ],
+          "en": "Before using shared customer data, what should you do?"
+        }
+      ],
+      "titleEn": "Algorithms and ethics",
+      "note": "Big-O adalah batas atas pertumbuhan, bukan waktu persis. Binary search memerlukan urutan sesuai komparator. Lisensi dan privasi harus diperiksa sebelum menggunakan data nyata.",
+      "noteEn": "Big-O is an asymptotic upper bound, not an elapsed time. Binary search requires sorted data with a compatible comparator. Respect licenses and minimize personal data.",
+      "check": {
+        "id": "check",
+        "prompt": "Binary search memakai data terurut atau acak?",
+        "en": "Binary search requires sorted or random data?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Pada 64 data terurut, target bisa ditemukan paling banyak berapa pemeriksaan tengah pada binary search klasik?",
+        "en": "At most how many midpoint comparisons for classic binary search over 64 items?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Uji batas",
+          "titleEn": "Boundary testing",
+          "body": "Petugas perpustakaan menerapkan denda jika buku dikembalikan lebih dari tujuh hari setelah dipinjam. Menguji hari pertama dan hari ke-30 terasa cukup karena dua hasil berbeda sudah terlihat. Namun keduanya tetap lolos jika pengembang keliru menulis aturan mulai hari ketujuh.\n\nTerjemahkan aturan ke contoh konkret sebelum menulis fungsi. Hari keenam bebas, hari ketujuh masih bebas, hari kedelapan mulai didenda. Data uji berasal dari kesepakatan bisnis, sehingga tidak mewarisi salah ketik implementasi.\n\nPisahkan penyiapan masukan, pemanggilan fungsi dan pemeriksaan hasil. Beri nama tes yang menjelaskan perilaku, misalnya hari_ketujuh_bebas_denda. Jika aturan berubah, nama itu menunjukkan bagian kesepakatan yang perlu ditinjau.",
+          "bodyEn": "A library charges after seven days. Day one and day thirty both pass even if the implementation mistakenly charges on day seven.\n\nBefore writing code, specify days six and seven as free and day eight as chargeable. Derive expectations from the business rule.\n\nSeparate setup, execution and assertion. Name the test after the behavior so a rule change is easy to locate.",
+          "source": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+        },
+        {
+          "title": "Regresi",
+          "titleEn": "Regression tests",
+          "body": "Gudang menerima laporan bahwa pembatalan pesanan menampilkan stok -3. Menutup kasus setelah mengganti angka di tampilan membuat penyebab yang sama mudah muncul lagi ketika halaman didesain ulang.\n\nTulis dahulu sebuah tes yang memanggil fungsi dengan -3 dan mengharapkan 0 sesuai kontrak latihan. Pastikan tes gagal pada versi lama karena hasilnya salah. Setelah perbaikan, tambahkan masukan nol dan positif. Fungsi yang selalu mengembalikan nol dapat lolos tes pertama tetapi merusak stok normal.\n\nDalam sistem riil, selisih inventaris juga harus dicatat dan diselidiki. Latihan ini membatasi nilai tampilan. Ia tidak menyelesaikan transaksi bersamaan atau mengoreksi catatan gudang secara otomatis.",
+          "bodyEn": "A canceled order shows stock of -3. Fixing only the displayed value leaves future screens vulnerable to the same mistake.\n\nWrite a failing test for -3 first. Add zero and a positive input because a constant-zero implementation could pass the first case.\n\nIn production, record and reconcile inventory discrepancies. This exercise only bounds a displayed count. It cannot correct concurrent transactions.",
+          "source": "https://learn.microsoft.com/en-us/dotnet/core/testing/unit-testing-best-practices"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Konsep *stored-program* pada arsitektur Von Neumann berarti...",
+      "options": [
+        "Program disimpan di kabel luar CPU",
+        "Instruksi program dan data disimpan bersama di memori utama (RAM)",
+        "RAM bersifat non-volatile",
+        "SSD lebih cepat dari Register"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Urutan siklus kerja CPU yang benar adalah...",
+      "options": [
+        "Execute → Fetch → Store → Decode",
+        "Decode → Store → Fetch → Execute",
+        "Fetch → Decode → Execute → Store",
+        "Store → Fetch → Decode → Execute"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Jika sebuah data membutuhkan **1 byte**, berapa banyak bit yang digunakan dan nilai bulat non-negatif maksimumnya?",
+      "options": [
+        "4 bit, maks 15",
+        "8 bit, maks 255",
+        "8 bit, maks 256",
+        "16 bit, maks 65535"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Nilai desimal dari biner `1101` adalah...",
+      "options": [
+        "11",
+        "12",
+        "13",
+        "14"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Representasi heksadesimal untuk biner `1010` adalah...",
+      "options": [
+        "`0x09`",
+        "`0x0A`",
+        "`0x0B`",
+        "`0x0C`"
+      ]
+    },
+    {
+      "id": "6",
+      "prompt": "Keunggulan utama UTF-8 (RFC 3629) dibanding ASCII 7-bit adalah...",
+      "options": [
+        "Hanya mendukung huruf besar",
+        "Mampu mengodekan karakter internasional & emoji (1–4 byte) sambil tetap kompatibel mundur dengan ASCII",
+        "Selalu memakai 1 byte untuk semua emoji",
+        "Menghapus kebutuhan bit biner"
+      ]
+    },
+    {
+      "id": "7",
+      "prompt": "Memecah masalah besar menjadi sub-masalah kecil disebut...",
+      "options": [
+        "Dekomposisi",
+        "Abstraksi",
+        "Loop",
+        "Overflow"
+      ]
+    },
+    {
+      "id": "8",
+      "prompt": "Pada flowchart, titik mulai dan selesai menggunakan simbol...",
+      "options": [
+        "Belah ketupat",
+        "Persegi panjang",
+        "Jajar genjang",
+        "Oval / Terminator"
+      ]
+    },
+    {
+      "id": "9",
+      "prompt": "Hasil ekspresi `10 // 3` dan `10 % 3` berturut-turut adalah...",
+      "options": [
+        "`3` dan `1`",
+        "`3.33` dan `0`",
+        "`1` dan `3`",
+        "`4` dan `2`"
+      ]
+    },
+    {
+      "id": "10",
+      "prompt": "Tabel kebenaran `A OR B` bernilai **False** hanya ketika...",
+      "options": [
+        "A benar, B salah",
+        "A salah, B benar",
+        "Keduanya benar",
+        "Keduanya salah"
+      ]
+    },
+    {
+      "id": "11",
+      "prompt": "Mengapa `while` loop tanpa pembaruan variabel kondisi bermasalah?",
+      "options": [
+        "Menghemat RAM",
+        "Memicu *infinite loop*",
+        "Mengubah tipe data ke String",
+        "Mengurutkan array otomatis"
+      ]
+    },
+    {
+      "id": "12",
+      "prompt": "Kompleksitas waktu **Binary Search** pada daftar terurut berisi `n` elemen adalah...",
+      "options": [
+        "`O(1)`",
+        "`O(log n)`",
+        "`O(n)`",
+        "`O(n²)`"
+      ]
+    },
+    {
+      "id": "13",
+      "prompt": "Pada `1.000.000` elemen terurut, kira-kira maksimal berapa langkah yang dibutuhkan *Binary Search*?",
+      "options": [
+        "\\~20 langkah",
+        "\\~1.000 langkah",
+        "\\~500.000 langkah",
+        "\\~1.000.000 langkah"
+      ]
+    },
+    {
+      "id": "14",
+      "prompt": "Mengapa algoritma `O(n²)` perlu dihindari untuk data berskala sangat besar?",
+      "options": [
+        "Karena tidak bisa memakai variabel",
+        "Karena pertumbuhan langkahnya kuadratik (naik drastis saat `n` membesar)",
+        "Karena hanya bekerja di Linux",
+        "Karena memakan 1 byte per elemen"
+      ]
+    },
+    {
+      "id": "15",
+      "prompt": "Tindakan yang **paling sesuai etika profesional** ketika tidak memiliki izin tertulis menguji sistem milik perusahaan lain adalah...",
+      "options": [
+        "Tetap melakukan scanning pelan-pelan",
+        "Meminta izin tertulis atau berlatih di lab simulasi/VM milik sendiri",
+        "Membagikan celah ke forum publik",
+        "Menggunakan script otomatis tanpa pemberitahuan"
+      ]
+    },
+    {
+      "id": "16",
+      "prompt": "Desimal 42 dalam biner 8 bit dan hex (pisahkan dengan spasi)",
+      "options": []
+    },
+    {
+      "id": "17",
+      "prompt": "Jumlah code point dan byte UTF-8 pada Aé😊 (pisahkan dengan spasi)",
+      "options": []
+    },
+    {
+      "id": "18",
+      "prompt": "Nilai total akhir pada trace table: i=1, total=0, selama i<=7 tambahkan i lalu i+=2",
+      "options": []
+    },
+    {
+      "id": "19",
+      "prompt": "Indeks (0-based) dan jumlah langkah binary search untuk 58 pada [4,9,15,22,31,45,58,72] (pisahkan dengan spasi)",
+      "options": []
+    },
+    {
+      "id": "20",
+      "prompt": "Kunci API terpublikasi ke repositori umum. Apa tindakan prioritas?",
+      "options": [
+        "Menghapus file lokal saja",
+        "Mencabut atau merotasi kunci dan memeriksa penggunaan",
+        "Menunggu laporan",
+        "Mengganti nama repositori"
+      ]
+    }
+  ],
+  "intro": "Ilmu komputer mempelajari representasi informasi, cara mesin memproses instruksi, serta bagaimana masalah diubah menjadi algoritma. Computational thinking membantu kita menguraikan persoalan sebelum memilih bahasa pemrograman. Misalnya, aplikasi kasir perlu menyimpan nominal secara tepat, memutuskan diskon berdasarkan kondisi, dan menemukan barang secara efisien.",
+  "introEn": "Computer science studies information representation, instruction execution and algorithms. Computational thinking breaks problems down before choosing a language. A checkout application must store prices accurately, apply discount rules and find products efficiently.",
+  "project": "Buat spesifikasi kasir sederhana dengan flowchart, pseudocode, trace table untuk tiga kasus, dan alasan pemilihan algoritma. Jelaskan data sensitif yang tidak perlu dikumpulkan."
+}

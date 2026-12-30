@@ -1,0 +1,263 @@
+{
+  "id": "CRS-PRG-101",
+  "number": 17,
+  "name": "Python Programming Fundamentals",
+  "source": "https://docs.python.org/3/tutorial/",
+  "prerequisites": [
+    "CRS-CS-101"
+  ],
+  "sourceHours": 35,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-PRG-101-M01",
+      "title": "Lingkungan Python, Sintaks & Tipe Data Dasar",
+      "lessons": [
+        {
+          "id": "LES-PRG-101-M01-L01",
+          "title": "Lingkungan Python, Sintaks & Tipe Data Dasar",
+          "body": "Python dipilih sebagai bahasa pemula utama karena sintaksnya mudah dibaca, ekosistemnya luas (web, otomasi, cybersecurity, data, AI), dan menekankan kerapian blok kode melalui **indentasi** (4 spasi, bukan kurung kurawal `{}`).\n\n```\nname: str = \"Budi\"\nage: int = 21\ngpa: float = 3.75\nis_active: bool = True\nprint(f\"{name} ({age} thn) - Aktif: {is_active}\")\n\n```\n\n**Kesalahan Umum:** Mencampur spasi dan Tab dalam indentasi (`IndentationError`) atau lupa mengonversi hasil `input()` (yang selalu bertipe `str`) ke `int`/`float` sebelum dihitung."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Tipe struktur data Python yang paling cocok untuk menyimpan pasangan *key-value* dan pencarian cepat adalah...",
+          "options": [
+            "`list`",
+            "`tuple`",
+            "`dict`",
+            "`set`"
+          ]
+        }
+      ],
+      "titleEn": "Python types and syntax",
+      "note": "input menghasilkan string. Konversi sebelum operasi aritmatika, tangani input tidak valid. Dapat menjalankan contoh di Python Playground.",
+      "noteEn": "input returns a string. Convert explicitly for arithmetic and handle invalid input. Use the Python playground for examples.",
+      "check": {
+        "id": "check",
+        "prompt": "Tipe hasil input() di Python?",
+        "en": "Type returned by Python input()?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "int(\"12\")+3 menghasilkan?",
+        "en": "Evaluate int(\"12\")+3.",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-PRG-101-M02",
+      "title": "Control Flow, Fungsi & Scope",
+      "lessons": [
+        {
+          "id": "LES-PRG-101-M02-L01",
+          "title": "Control Flow, Fungsi & Scope",
+          "body": "**Fungsi** membungkus logika yang sering dipakai agar dapat digunakan ulang (*reusable*) dan mudah diuji.\n\n```\ndef calculate_grade(score: int) -> str:\n    if score >= 85:\n        return \"A\"\n    elif score >= 70:\n        return \"B\"\n    return \"C\"\n\n```\n\n* **Scope Lokal vs Global:** Variabel yang dibuat di dalam fungsi bersifat *lokal* — tidak dapat diakses dari luar fungsi dan mencegah bentrok nama antar bagian program."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Mengapa `with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:` lebih direkomendasikan daripada `open()` tanpa `with`?",
+          "options": [
+            "Lebih aman menutup file otomatis meski terjadi error",
+            "Mengenkripsi isi file",
+            "Menghapus duplikat kata",
+            "Tidak membutuhkan izin OS"
+          ]
+        }
+      ],
+      "titleEn": "Control flow and functions",
+      "note": "Fungsi menerima parameter dan mengembalikan nilai; return mengakhiri fungsi. Urutan if/elif penting ketika beberapa kondisi benar.",
+      "noteEn": "Functions accept parameters and return results. return ends the function. Order mutually exclusive predicates from specific to general.",
+      "check": {
+        "id": "check",
+        "prompt": "Keyword untuk mengirim hasil ke pemanggil?",
+        "en": "Keyword returning a result to the caller?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "calculate_grade(85) pada contoh menghasilkan?",
+        "en": "What does calculate_grade(85) return?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-PRG-101-M03",
+      "title": "Struktur Data Bawaan & Comprehensions",
+      "lessons": [
+        {
+          "id": "LES-PRG-101-M03-L01",
+          "title": "Struktur Data Bawaan & Comprehensions",
+          "body": "| Struktur | Sifat | Contoh | Kapan Dipakai | \n| ----- | ----- | ----- | ----- | \n| **`list`** | Terurut, *mutable* | `[\"a\", \"b\"]` | Daftar dinamis item | \n| **`tuple`** | Terurut, *immutable* | `(10, 20)` | Data tetap (koordinat, config) | \n| **`dict`** | Pasangan *key–value* | `{\"id\": 1}` | Pencarian cepat berdasarkan kunci (`O(1)` rata-rata) | \n| **`set`** | Unik, tak berurut | `{1, 2, 3}` | Hapus duplikat / cek keanggotaan cepat | \n\n### Contoh Terverifikasi: Menghitung Frekuensi Kata\n\n```\ndef word_frequency(text: str) -> dict[str, int]:\n    counts: dict[str, int] = {}\n    for raw in text.lower().split():\n        word = raw.strip(\".,!?;:\")\n        if not word:\n            continue\n        counts[word] = counts.get(word, 0) + 1\n    return counts\n\n```\n\n**Expected Output** untuk `\"Belajar Python itu seru! Belajar logika, Python, dan kode.\"`:\n\n`{'belajar': 2, 'python': 2, 'itu': 1, 'seru': 1, 'logika': 1, 'dan': 1, 'kode': 1}`."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Fungsi `counts.get(word, 0)` pada `dict` berguna untuk...",
+          "options": [
+            "Menghapus key",
+            "Mengambil nilai atau mengembalikan `0` jika key belum ada tanpa `KeyError`",
+            "Mengurutkan dict",
+            "Mengubah ke tuple"
+          ]
+        }
+      ],
+      "titleEn": "Collections and comprehensions",
+      "note": "List menyimpan urutan, dict menghubungkan kunci ke nilai, set menyimpan nilai unik. Pilih sesuai operasi yang dominan.",
+      "noteEn": "Lists preserve order, dictionaries map keys to values, sets store distinct elements. Choose a structure according to lookup, ordering and mutability needs.",
+      "check": {
+        "id": "check",
+        "prompt": "Struktur data pasangan key-value?",
+        "en": "Which type maps keys to values?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Berapa hasil len(set([1,1,2,3,3]))?",
+        "en": "Evaluate len(set([1,1,2,3,3])).",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-PRG-101-M04",
+      "title": "File I/O, Exception Handling & Resilient Code *(OWASP A10:2025)*",
+      "lessons": [
+        {
+          "id": "LES-PRG-101-M04-L01",
+          "title": "File I/O, Exception Handling & Resilient Code *(OWASP A10:2025)*",
+          "body": "Selalu gunakan *context manager* `with open(..., encoding=\"utf-8\")` agar file otomatis ditutup dan tidak terjadi *mojibake*. Tangkap exception **spesifik** (`ValueError`, `FileNotFoundError`), bukan *bare `except:`*.\n\n* **Hands-on Lab Wajib:** `LAB-PRG-101-M04-01` — Parser Log Transaksi yang Tahan Error (kode lengkap, test case, dan output terverifikasi tersedia di `HANDS_ON_LABS.md`)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Apa fungsi utama `venv` (*virtual environment*)?",
+          "options": [
+            "Mempercepat CPU",
+            "Mengisolasi dependensi paket antar proyek Python",
+            "Mengganti sistem operasi",
+            "Menghapus kebutuhan RAM"
+          ]
+        }
+      ],
+      "titleEn": "File I/O and exceptions",
+      "note": "Gunakan with untuk menutup berkas dan encoding eksplisit untuk teks. Tangkap exception spesifik dan laporkan baris yang ditolak; jangan hilangkan kegagalan diam-diam.",
+      "noteEn": "A context manager closes files even if processing raises an exception. Decode textual input consistently. Catch expected failures at the record boundary and report rejection reasons.",
+      "check": {
+        "id": "check",
+        "prompt": "Exception int(\"abc\")?",
+        "en": "Which exception does int(\"abc\") raise?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Log fiktif PAID 120, FAILED 90, PAID 80, satu baris rusak. Total PAID valid?",
+        "en": "Fictional records PAID 120, FAILED 90, PAID 80, plus a malformed row. Valid PAID total?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-PRG-101-M05",
+      "title": "Virtual Environment (`venv`) & Packaging Modern",
+      "lessons": [
+        {
+          "id": "LES-PRG-101-M05-L01",
+          "title": "Virtual Environment (`venv`) & Packaging Modern",
+          "body": "Setiap proyek Python wajib memakai *virtual environment* terisolasi agar versi paket proyek A tidak merusak proyek B:\n\n```\npython3 -m venv .venv\nsource .venv/bin/activate   # Linux/macOS (Windows: .venv\\Scripts\\activate)\npip install pytest\n\n```"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Menangkap exception spesifik (`except ValueError`) lebih baik daripada `except:` polos karena...",
+          "options": [
+            "Lebih panjang",
+            "Tidak menyembunyikan error sistem tak terduga seperti `KeyboardInterrupt`",
+            "Membuat program jadi compiled",
+            "Menghapus tipe data `str`"
+          ]
+        }
+      ],
+      "titleEn": "Isolated Python environments",
+      "note": "venv memisahkan pustaka proyek. Simpan versi dependensi yang diuji dan jangan memasukkan .venv ke Git. Di Windows aktivasi PowerShell berbeda dengan Bash.",
+      "noteEn": "A venv isolates installed project packages. Record tested dependencies and exclude .venv from version control. Activation differs across shells.",
+      "check": {
+        "id": "check",
+        "prompt": "Modul stdlib untuk environment virtual?",
+        "en": "Standard library module for virtual environments?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Dua proyek membutuhkan versi paket berbeda. Gunakan berapa environment terpisah?",
+        "en": "Two apps need conflicting package versions. How many separate environments?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Tipe struktur data Python yang paling cocok untuk menyimpan pasangan *key-value* dan pencarian cepat adalah...",
+      "options": [
+        "`list`",
+        "`tuple`",
+        "`dict`",
+        "`set`"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Mengapa `with open(\"data.txt\", \"r\", encoding=\"utf-8\") as f:` lebih direkomendasikan daripada `open()` tanpa `with`?",
+      "options": [
+        "Lebih aman menutup file otomatis meski terjadi error",
+        "Mengenkripsi isi file",
+        "Menghapus duplikat kata",
+        "Tidak membutuhkan izin OS"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Fungsi `counts.get(word, 0)` pada `dict` berguna untuk...",
+      "options": [
+        "Menghapus key",
+        "Mengambil nilai atau mengembalikan `0` jika key belum ada tanpa `KeyError`",
+        "Mengurutkan dict",
+        "Mengubah ke tuple"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Apa fungsi utama `venv` (*virtual environment*)?",
+      "options": [
+        "Mempercepat CPU",
+        "Mengisolasi dependensi paket antar proyek Python",
+        "Mengganti sistem operasi",
+        "Menghapus kebutuhan RAM"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Menangkap exception spesifik (`except ValueError`) lebih baik daripada `except:` polos karena...",
+      "options": [
+        "Lebih panjang",
+        "Tidak menyembunyikan error sistem tak terduga seperti `KeyboardInterrupt`",
+        "Membuat program jadi compiled",
+        "Menghapus tipe data `str`"
+      ]
+    }
+  ],
+  "intro": "Python adalah bahasa pemrograman serbaguna yang populer karena sintaksnya mudah dibaca. Python digunakan dalam automasi, analisis data, layanan web, pengujian dan tooling keamanan defensif. Dalam kursus ini fokusnya adalah logika, struktur data, fungsi, serta penanganan kesalahan, bukan menghafal sintaks.",
+  "introEn": "Python is a general-purpose language used for automation, data analysis, web services, testing and defensive security tooling. The focus is reasoning, data structures, functions and error handling rather than memorizing syntax.",
+  "project": "Buat program rekap pengeluaran dari file teks atau CSV sintetis. Pisahkan parsing dan perhitungan, tampilkan data yang tidak valid, lalu uji file kosong, nilai tidak valid dan transaksi normal."
+}

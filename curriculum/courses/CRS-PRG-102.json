@@ -1,0 +1,273 @@
+{
+  "id": "CRS-PRG-102",
+  "number": 18,
+  "name": "JavaScript Programming Fundamentals",
+  "source": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide",
+  "prerequisites": [
+    "CRS-CS-101"
+  ],
+  "sourceHours": 35,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-PRG-102-M01",
+      "title": "Variabel (`let`/`const`), Tipe Data & Strict Equality",
+      "lessons": [
+        {
+          "id": "LES-PRG-102-M01-L01",
+          "title": "Variabel (`let`/`const`), Tipe Data & Strict Equality",
+          "body": "* Gunakan **`const`** sebagai default untuk nilai yang tidak di-*reassign*, dan **`let`** hanya jika nilainya memang berubah. **Hindari `var`** karena sifat *function-scoped* dan *hoisting* yang rawan bug.\n\n* Selalu gunakan **`===`** (*strict equality*, membandingkan nilai **dan** tipe) daripada `==` yang melakukan *type coercion* diam-diam (mis. `\"5\" == 5` bernilai `true`!)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Perbedaan utama `===` dibanding `==` di JavaScript adalah...",
+          "options": [
+            "`===` hanya untuk string",
+            "`===` membandingkan nilai sekaligus tipe data tanpa *coercion*",
+            "`===` lebih lambat 100×",
+            "Tidak ada perbedaan"
+          ]
+        }
+      ],
+      "titleEn": "JavaScript bindings and types",
+      "note": "const melarang penugasan ulang binding, tetapi isi objek masih dapat berubah. === membandingkan tanpa konversi tipe implisit.",
+      "noteEn": "const prevents rebinding but does not freeze objects. Strict equality compares operands without implicit type conversion.",
+      "check": {
+        "id": "check",
+        "prompt": "Hasil \"5\" === 5?",
+        "en": "Evaluate \"5\" === 5.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "const a=[1]; a.push(2); a.length?",
+        "en": "Evaluate const a=[1]; a.push(2); a.length.",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-PRG-102-M02",
+      "title": "Fungsi, Arrow Functions & Closure",
+      "lessons": [
+        {
+          "id": "LES-PRG-102-M02-L01",
+          "title": "Fungsi, Arrow Functions & Closure",
+          "body": "```\nconst applyDiscount = (price, rate = 0.1) => price - price * rate;\n\n```\n\n**Closure** terjadi ketika sebuah fungsi \"mengingat\" variabel dari lingkup (*scope*) tempat ia diciptakan meski fungsi luarnya sudah selesai berjalan — fondasi pola *private state* dan event handler modern."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Jika harga berubah menjadi 4500, berapa biaya(4)?",
+          "en": "At 4500 per item, what is biaya(4)?",
+          "options": []
+        }
+      ],
+      "titleEn": "Functions and closures",
+      "note": "Closure mempertahankan akses ke lingkungan leksikal. Setiap pemanggilan fungsi pembuat counter dapat menghasilkan state yang independen.",
+      "noteEn": "Closures retain access to their lexical environment. Separate calls to a counter factory can create independent state.",
+      "check": {
+        "id": "check",
+        "prompt": "Keyword untuk mengembalikan nilai fungsi?",
+        "en": "Keyword to return a value?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Harga 200 dengan rate 0.25 dalam applyDiscount. Hasil?",
+        "en": "Price 200 with rate 0.25 in applyDiscount. Result?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Fungsi & nilai balik",
+          "titleEn": "Functions & return values",
+          "body": "Kamu sedang membuat kasir koperasi. Dua pembeli mengambil barang yang sama, masing-masing tiga dan lima buah. Jika harga satuannya Rp4.000, kamu tentu bisa menulis 12000 dan 20000 langsung di layar. Besok harga berubah. Bagian mana saja yang harus kamu perbaiki?\n\nPindahkan aturan perkalian ke satu fungsi. Pada function biaya(jumlah) { return jumlah * 4000; }, kata jumlah adalah nama sementara yang berlaku di dalam fungsi. Saat biaya(3) dipanggil, nilai 3 menempati posisi jumlah. Mesin menghitung 3 × 4000 lalu mengirim 12000 ke tempat fungsi dipanggil.\n\nCoba tulis const bayar = biaya(3) + biaya(5) di Playground. Sebelum menekan Jalankan, ganti setiap pemanggilan di kertas dengan hasilnya. Yang tersisa adalah 12000 + 20000. Tambahkan console.log(bayar) untuk melihat hasil. Sekarang ganti return dengan console.log di dalam fungsi. Dua angka terlihat, tetapi penjumlahan menghasilkan NaN. Tanpa return, pemanggil menerima undefined. Inilah alasan sebuah fungsi yang menampilkan angka belum tentu bisa dipakai dalam perhitungan lain.",
+          "bodyEn": "Your school shop sells three and five items to two customers at 4,000 each. Hard-coded totals work until prices change. Put the calculation in one place instead.\n\nIn function biaya(jumlah) { return jumlah * 4000; }, jumlah names the input inside the function. Calling biaya(3) binds it to 3, evaluates the product and sends 12000 back to the caller.\n\nTry const bayar = biaya(3) + biaya(5) in the Playground. Substitute each call on paper and log bayar. Then replace return with console.log inside biaya. You see two numbers, but adding their return values gives NaN because each call now returns undefined.",
+          "source": "https://developer.mozilla.org/en-US/curriculum/core/"
+        }
+      ]
+    },
+    {
+      "id": "MOD-PRG-102-M03",
+      "title": "Objects, Arrays, Higher-Order Functions & Destructuring",
+      "lessons": [
+        {
+          "id": "LES-PRG-102-M03-L01",
+          "title": "Objects, Arrays, Higher-Order Functions & Destructuring",
+          "body": "```\nconst scores = [65, 80, 92, 50];\nconst passed = scores.filter((s) => s >= 75);     // [80, 92]\nconst avg = passed.reduce((a, b) => a + b, 0) / passed.length; // 86\n\n```\n\n* `map`: mengubah setiap elemen menjadi bentuk baru.\n\n* `filter`: menyaring elemen yang memenuhi syarat.\n\n* `reduce`: menggabungkan seluruh elemen menjadi satu nilai ringkasan."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Hitung perubahan bersih [9, -4, -1, 6].",
+          "en": "Find the net change for [9, -4, -1, 6].",
+          "options": []
+        }
+      ],
+      "titleEn": "Arrays and higher-order functions",
+      "note": "map mentransformasikan item, filter mempertahankan yang cocok, reduce mengakumulasi. Tangani array kosong sebelum membagi panjangnya.",
+      "noteEn": "map transforms elements, filter selects matching ones and reduce accumulates values. Guard against division by zero for empty collections.",
+      "check": {
+        "id": "check",
+        "prompt": "Method untuk memilih item?",
+        "en": "Method to select matching elements?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "[50,70,90,100].filter(n=>n>=75).length?",
+        "en": "Evaluate [50,70,90,100].filter(n=>n>=75).length.",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Mengolah array",
+          "titleEn": "Working with arrays",
+          "body": "Sebuah toko menyimpan perubahan stok harian sebagai [8, -3, 2]. Angka negatif menandai barang keluar. Menampilkan panjang daftar hanya memberi tahu bahwa ada tiga transaksi. Untuk mengetahui perubahan stok, kita harus menggabungkan nilainya.\n\nBuat dua kolom di kertas, item dan total. Sebelum membaca apa pun, tulis 0. Setelah 8, total menjadi 8. Setelah -3, tersisa 5. Setelah 2, total akhir 7. Setiap kali perulangan selesai satu putaran, total harus sama dengan jumlah semua angka yang sudah lewat. Gunakan pernyataan ini untuk menemukan putaran pertama yang salah.\n\nJika let total = 0 diletakkan di dalam loop, nilai sebelumnya hilang pada setiap putaran. Jika return berada di dalam loop, fungsi berhenti setelah barang pertama. Uji kedua kesalahan dengan dua angka berbeda dan dengan daftar kosong. Letakkan inisialisasi sebelum loop dan kembalikan hasil sesudah loop.",
+          "bodyEn": "A shop records stock movements as [8, -3, 2]. Length counts transactions. To find the net change, combine the values.\n\nTrace item and total on paper. Starting at zero gives 8, then 5, then 7. After each iteration the running total should equal the sum of everything visited so far.\n\nResetting total inside the loop loses earlier items. Returning inside the loop stops at the first movement. Try two different numbers and an empty list. Initialize before the loop and return afterwards.",
+          "source": "https://developer.mozilla.org/en-US/curriculum/core/"
+        }
+      ]
+    },
+    {
+      "id": "MOD-PRG-102-M04",
+      "title": "Asynchronous JS: Event Loop, Promises & `async/await`",
+      "lessons": [
+        {
+          "id": "LES-PRG-102-M04-L01",
+          "title": "Asynchronous JS: Event Loop, Promises & `async/await`",
+          "body": "JavaScript bersifat *single-threaded*, tetapi tetap tidak membeku saat menunggu HTTP request atau baca file berkat **Event Loop** dan **Promises**.\n\n```\nasync function fetchCourse(id) {\n  try {\n    const res = await fetch(`https://api.contoh.invalid/courses/${id}`);\n    if (!res.ok) throw new Error(`HTTP ${res.status}`);\n    return await res.json();\n  } catch (err) {\n    console.error(\"Gagal memuat kursus:\", err.message);\n    return null;\n  }\n}\n\n```\n\n*Catatan:* Pemeriksaan **`if (!res.ok)`** wajib karena `fetch()` tidak otomatis melempar error untuk status HTTP `404` atau `500`!"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Keyword deklarasi variabel yang **sebaiknya dijadikan default** di JavaScript modern adalah...",
+          "options": [
+            "`var`",
+            "`const`",
+            "`global`",
+            "`def`"
+          ]
+        }
+      ],
+      "titleEn": "Promises and async functions",
+      "note": "Promise bisa fulfilled atau rejected. fetch tidak menolak hanya karena respons 404. Tangani error jaringan dan status HTTP secara terpisah.",
+      "noteEn": "A promise settles fulfilled or rejected. fetch normally resolves on HTTP error statuses; check response.ok. Handle network failures separately.",
+      "check": {
+        "id": "check",
+        "prompt": "HTTP 404 membuat response.ok true atau false?",
+        "en": "Is response.ok true or false for HTTP 404?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Promise.resolve(10).then(n=>n+2) menghasilkan nilai apa?",
+        "en": "What value does the promise fulfill with?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-PRG-102-M05",
+      "title": "ES Modules (`import`/`export`) & Tooling Node.js versi LTS yang didukung",
+      "lessons": [
+        {
+          "id": "LES-PRG-102-M05-L01",
+          "title": "ES Modules (`import`/`export`) & Tooling Node.js versi LTS yang didukung",
+          "body": "Gunakan standar **ES Modules (ESM)**: `export function ...` dan `import { ... } from \"./file.js\"`, serta kelola dependensi menggunakan `npm`/`pnpm` di atas **Node.js versi LTS yang didukung** (hindari Node.js 20 yang sudah *end-of-life*)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Konsep ketika fungsi dalam tetap dapat mengakses variabel dari fungsi luarnya disebut...",
+          "options": [
+            "Closure",
+            "Hoisting",
+            "Casting",
+            "Paging"
+          ]
+        }
+      ],
+      "titleEn": "ES modules and dependencies",
+      "note": "Export mendefinisikan antarmuka modul, import mengaksesnya. Lockfile menjaga resolusi dependensi; npm ci memakai lockfile yang konsisten.",
+      "noteEn": "Exports define a module interface; imports consume it. A lockfile records dependency resolution. npm ci installs the locked tree.",
+      "check": {
+        "id": "check",
+        "prompt": "Keyword untuk mengambil export?",
+        "en": "Keyword to consume an export?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "File berisi export const x=3. Setelah import {x}, x*4?",
+        "en": "A module exports x=3. After import {x}, what is x*4?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Perbedaan utama `===` dibanding `==` di JavaScript adalah...",
+      "options": [
+        "`===` hanya untuk string",
+        "`===` membandingkan nilai sekaligus tipe data tanpa *coercion*",
+        "`===` lebih lambat 100×",
+        "Tidak ada perbedaan"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Method array yang paling tepat untuk memilih semua item berharga `< 50000` adalah...",
+      "options": [
+        "`filter`",
+        "`pop`",
+        "`push`",
+        "`join`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Mengapa pemeriksaan `if (!res.ok)` wajib dilakukan saat memakai `fetch()`?",
+      "options": [
+        "Karena `fetch()` tidak otomatis reject pada status HTTP 404/500",
+        "Karena `fetch()` hanya bekerja offline",
+        "Karena `res.ok` berisi CSS",
+        "Agar menjadi synchronous"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Keyword deklarasi variabel yang **sebaiknya dijadikan default** di JavaScript modern adalah...",
+      "options": [
+        "`var`",
+        "`const`",
+        "`global`",
+        "`def`"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Konsep ketika fungsi dalam tetap dapat mengakses variabel dari fungsi luarnya disebut...",
+      "options": [
+        "Closure",
+        "Hoisting",
+        "Casting",
+        "Paging"
+      ]
+    }
+  ],
+  "intro": "JavaScript digunakan untuk interaksi web, pengolahan data dan layanan server melalui runtime seperti Node.js. Browser menyediakan DOM dan Web API, sedangkan Node menyediakan API berbeda. Keduanya menjalankan bahasa yang sama tetapi tidak setiap program dapat dipindahkan begitu saja. Pemahaman fungsi, objek dan asinkron penting sebelum belajar React.",
+  "introEn": "JavaScript powers web interactions, data processing and server applications through runtimes such as Node.js. Browser and Node environments provide different APIs. Functions, objects and asynchronous reasoning are foundations for React.",
+  "project": "Buat pencari daftar kursus dari array lalu ubah sumbernya menjadi JSON lokal melalui fetch. Tangani loading, data kosong, kegagalan HTTP dan percobaan lagi."
+}

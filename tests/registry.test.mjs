@@ -15,7 +15,7 @@ test('Postgres policies separate owners, public profiles and credentials',async(
  create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
  grant usage on schema auth to authenticated,anon;
  `)
- for(const name of ['schema','v2'])await db.exec(await fs.readFile(new URL('../supabase/'+name+'.sql',import.meta.url),'utf8'))
+ for(const name of ['schema','v2','v21'])await db.exec(await fs.readFile(new URL('../supabase/'+name+'.sql',import.meta.url),'utf8'))
  const command="insert into credentials(owner_id,course,title,who,modules,score) values ($1,5,'Cybersecurity Fundamentals','Guest',8,100)"
  await db.exec('set role authenticated')
  await db.query("insert into journeys(id,state) values ($1,'{}')",[id])
@@ -32,6 +32,8 @@ test('Postgres policies separate owners, public profiles and credentials',async(
  await db.exec('set role service_role')
  await db.query(command,[id])
  await assert.rejects(db.query(command,[id]))
+ await db.query(command.replace('5,','29,'),[id])
+ await assert.rejects(db.query(command.replace('5,','30,'),[id]))
  assert.match((await db.query('select key from credentials')).rows[0].key,/^DJ-[A-F0-9-]{36}$/)
  }finally{await db.close()}
 })

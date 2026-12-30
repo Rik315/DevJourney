@@ -1,0 +1,226 @@
+{
+  "id": "CRS-WEB-203",
+  "number": 24,
+  "name": "React.js Modern Architecture",
+  "source": "https://react.dev/learn",
+  "prerequisites": [
+    "CRS-WEB-102",
+    "CRS-PRG-102",
+    "CRS-GIT-101"
+  ],
+  "sourceHours": 45,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-WEB-203-M01",
+      "title": "Komponen, Props & Declarative Rendering",
+      "lessons": [
+        {
+          "id": "LES-WEB-203-M01-L01",
+          "title": "Komponen, Props & Declarative Rendering",
+          "body": "React membangun antarmuka dari potongan independen bernama **komponen** (fungsi JS yang mengembalikan JSX). Alih-alih memanipulasi DOM secara manual (`document.getElementById(...).innerHTML = ...`), kamu cukup mendeskripsikan **tampilan yang diinginkan berdasarkan `state` saat ini**, dan React yang menghitung pembaruan DOM minimal secara efisien.\n- **Aturan `key` pada list:** Saat merender daftar dengan `.map()`, selalu berikan `key` unik dan stabil (seperti `course.id`), **jangan** gunakan indeks array jika urutan daftar bisa berubah atau dihapus."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Mengapa indeks array tidak disarankan sebagai `key` saat merender daftar yang bisa diurutkan ulang/dihapus?",
+          "options": [
+            "Menyebabkan error kompilasi",
+            "Dapat memicu salah asosiasi state/DOM antar item",
+            "Membuat CSS Grid rusak",
+            "Tidak didukung JSX"
+          ]
+        }
+      ],
+      "titleEn": "Components, props and identity",
+      "note": "Komponen menerima props untuk membentuk UI. Identitas list ditentukan key stabil; indeks mudah berubah bila item disisipkan.",
+      "noteEn": "Components receive props and return UI descriptions. Stable keys track identity as items move, are removed or inserted.",
+      "check": {
+        "id": "check",
+        "prompt": "Atribut identitas item list React?",
+        "en": "Attribute tracking React list item identity?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "List A,B,C berubah menjadi C,A,B. Key ID B harus berubah? ya/tidak",
+        "en": "List A,B,C reorders to C,A,B. Should B's identity key change? yes/no.",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-WEB-203-M02",
+      "title": "Hooks & State Management (`useState`, `useEffect`, `Context`)",
+      "lessons": [
+        {
+          "id": "LES-WEB-203-M02-L01",
+          "title": "Hooks & State Management (`useState`, `useEffect`, `Context`)",
+          "body": "- **`useState`:** Menyimpan state lokal komponen. Jangan memutasi objek/array secara langsung (`items.push(x)` salah); selalu buat salinan baru (`setItems([...items, x])`).\n- **`useEffect`:** Hanya untuk **sinkronisasi dengan sistem eksternal** (timer, subscription, event listener). **Bukan** tempat utama untuk menghitung nilai turunan dari props/state — hitung langsung di dalam render!\n- **`<Context value={...}>` (React 19):** Di React 19, `<Context>` dapat dirender langsung sebagai provider tanpa perlu `<Context.Provider>`."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Cara memperbarui state array `items` secara **immutable** yang benar adalah...",
+          "options": [
+            "`items.push(baru); setItems(items);`",
+            "`setItems([...items, baru]);`",
+            "`items = baru;`",
+            "`delete items[0];`"
+          ]
+        }
+      ],
+      "titleEn": "Hooks and derived state",
+      "note": "State adalah snapshot render. Gunakan updater ketika bergantung nilai sebelumnya; effect untuk sinkronisasi eksternal. Nilai filter dapat dihitung dari props.",
+      "noteEn": "State is a render snapshot. Use functional updates for previous-state-dependent updates; effects synchronize external systems. Derive filtered data during render.",
+      "check": {
+        "id": "check",
+        "prompt": "Hook state lokal?",
+        "en": "Hook for local state?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "n=2, setN(x=>x+1) dua kali. Nilai akhir?",
+        "en": "n=2; invoke setN(x=>x+1) twice. Final value?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-WEB-203-M03",
+      "title": "Fitur Modern React 19: Actions, `use()` & `useOptimistic`",
+      "lessons": [
+        {
+          "id": "LES-WEB-203-M03-L01",
+          "title": "Fitur Modern React 19: Actions, `use()` & `useOptimistic`",
+          "body": "- **Form Actions & `useFormStatus`:** Mengelola status *pending*, *error*, dan reset form secara deklaratif saat fungsi `async` berjalan di `<form action={...}>`.\n- **`useOptimistic`:** Menampilkan pembaruan antarmuka secara instan sebelum respons server tiba, lalu otomatis kembali ke nilai aktual jika gagal.\n- **`use()` API:** Membaca *resource* (seperti Promise atau Context) langsung di dalam render dan memicu `<Suspense>` sampai data siap."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Apa manfaat utama **React Compiler v1.0**?",
+          "options": [
+            "Mengganti HTML dengan SQL",
+            "Mengotomatiskan memoization saat build time sehingga mengurangi `useMemo`/`useCallback` manual",
+            "Menghapus kebutuhan CSS",
+            "Menonaktifkan TypeScript"
+          ]
+        }
+      ],
+      "titleEn": "Actions and optimistic UI",
+      "note": "Optimistic UI menampilkan prediksi sebelum server memberi hasil. Jika gagal, tampilkan error dan kembalikan state aktual; jangan jadikan prediksi bukti transaksi.",
+      "noteEn": "Optimistic UI shows a predicted result before confirmation. On failure, reconcile with actual server state and show a useful error. Predicted results are not transaction proof.",
+      "check": {
+        "id": "check",
+        "prompt": "Hook React untuk optimistic UI?",
+        "en": "React hook for optimistic UI?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Stok server 5, optimistik turun 4, permintaan ditolak tanpa perubahan server. Stok aktual?",
+        "en": "Server stock 5, optimistic 4, request rejected without changing server. Actual stock?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-WEB-203-M04",
+      "title": "React Compiler v1.0 & Performa Modern",
+      "lessons": [
+        {
+          "id": "LES-WEB-203-M04-L01",
+          "title": "React Compiler v1.0 & Performa Modern",
+          "body": "Pada React lama, developer sering menaburkan `useMemo` dan `useCallback` secara manual untuk mencegah *re-render* yang tidak perlu. **React Compiler v1.0** mengotomatiskan memoization tersebut pada *build time* sehingga kode lebih bersih dan tetap cepat.\n\n### Contoh Pola Modern (React 19)\n```tsx\nimport { useState } from \"react\";\n\ntype Course = { id: string; title: string };\n\nexport function CourseFilter({ courses }: { courses: Course[] }) {\n  const [query, setQuery] = useState(\"\");\n  const filtered = courses.filter((c) =>\n    c.title.toLowerCase().includes(query.trim().toLowerCase())\n  );\n\n  return (\n    <section>\n      <label htmlFor=\"search-course\">Cari kursus</label>\n      <input\n        id=\"search-course\"\n        value={query}\n        onChange={(e) => setQuery(e.target.value)}\n      />\n      <ul>\n        {filtered.map((c) => (\n          <li key={c.id}>{c.title}</li>\n        ))}\n      </ul>\n    </section>\n  );\n}\n```\n*Perhatikan:* `filtered` dihitung langsung dari `courses` dan `query` — **tanpa `useEffect` yang berlebihan**."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Hook React 19 yang dipakai untuk menampilkan hasil mutasi UI secara instan sambil menunggu respons server adalah...",
+          "options": [
+            "`useOptimistic`",
+            "`useAlert`",
+            "`useSql`",
+            "`useLoop`"
+          ]
+        }
+      ],
+      "titleEn": "Compiler and performance",
+      "note": "React Compiler dapat mengoptimalkan memoization jika dikonfigurasi. Ukur render sebelum optimasi dan pertahankan render murni.",
+      "noteEn": "React Compiler can automate memoization when configured. Profile before optimizing and preserve pure rendering.",
+      "check": {
+        "id": "check",
+        "prompt": "Alat pengukuran React untuk render?",
+        "en": "React measurement tool for renders?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Filter 4 kursus menjadi 2 hasil. Berapa item yang dirender?",
+        "en": "Four courses filter to two matches. Rendered item count?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Mengapa indeks array tidak disarankan sebagai `key` saat merender daftar yang bisa diurutkan ulang/dihapus?",
+      "options": [
+        "Menyebabkan error kompilasi",
+        "Dapat memicu salah asosiasi state/DOM antar item",
+        "Membuat CSS Grid rusak",
+        "Tidak didukung JSX"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Cara memperbarui state array `items` secara **immutable** yang benar adalah...",
+      "options": [
+        "`items.push(baru); setItems(items);`",
+        "`setItems([...items, baru]);`",
+        "`items = baru;`",
+        "`delete items[0];`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Apa manfaat utama **React Compiler v1.0**?",
+      "options": [
+        "Mengganti HTML dengan SQL",
+        "Mengotomatiskan memoization saat build time sehingga mengurangi `useMemo`/`useCallback` manual",
+        "Menghapus kebutuhan CSS",
+        "Menonaktifkan TypeScript"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Hook React 19 yang dipakai untuk menampilkan hasil mutasi UI secara instan sambil menunggu respons server adalah...",
+      "options": [
+        "`useOptimistic`",
+        "`useAlert`",
+        "`useSql`",
+        "`useLoop`"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Pada contoh `CourseFilter`, mengapa `filtered` tidak disimpan dengan `useEffect`?",
+      "options": [
+        "Karena itu **state turunan** yang lebih bersih dan bebas bug jika dihitung langsung saat render",
+        "Karena `useEffect` dilarang di React 19",
+        "Karena `filter()` tidak bekerja di browser",
+        "Karena `query` bertipe angka"
+      ]
+    }
+  ],
+  "intro": "React adalah pustaka untuk membangun antarmuka berbasis komponen. Pengembang mendeskripsikan UI berdasarkan data dan React memperbarui tampilan saat data berubah. Cocok untuk dashboard, editor, katalog dan aplikasi interaktif. Tidak semua situs butuh React; HTML biasa dapat cukup untuk dokumen sederhana.",
+  "introEn": "React is a component-based UI library. Developers describe UI from data and React updates the view as data changes. It suits dashboards, editors and interactive catalogs, while static documents may not need it.",
+  "project": "Buat katalog kursus dengan komponen filter, state, list dengan key stabil dan form. Tambahkan interaksi optimistik pada favorit dengan simulasi error dan rollback."
+}

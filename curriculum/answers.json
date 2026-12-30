@@ -1,0 +1,1350 @@
+{
+  "CRS-CS-101": {
+    "M01": {
+      "1": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "2": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "3": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "5": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "6": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "7": {
+        "answer": "D",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "8": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "9": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "10": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "check": {
+        "answer": "RAM",
+        "why": "CPU mengambil instruksi, cache mengurangi akses RAM, SSD mempertahankan data. Nilai biner menggunakan pangkat dua; UTF-8 mengodekan code point, bukan selalu satu karakter tampak per byte."
+      },
+      "lab": {
+        "answer": "45",
+        "why": "32 + 8 + 4 + 1 = 45."
+      }
+    },
+    "M02": {
+      "1": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "2": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "3": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "4": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "5": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "6": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "7": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "8": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "9": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "10": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "check": {
+        "answer": "belah ketupat~diamond",
+        "why": "Sebelum menulis kode, tentukan masukan, aturan bisnis dan keluaran. Pseudocode harus menunjukkan prioritas kondisi dan jalur gagal."
+      },
+      "lab": {
+        "answer": "135000",
+        "why": "Diskon 15000; bayar 135000."
+      }
+    },
+    "M03": {
+      "1": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "2": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "3": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "5": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "6": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "7": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "8": {
+        "answer": "C",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "9": {
+        "answer": "B",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "10": {
+        "answer": "A",
+        "why": "Tinjau pembahasan pada lesson modul ini."
+      },
+      "check": {
+        "answer": "4",
+        "why": "Variabel Python mengacu ke objek, dan tipe menentukan operasi. Pada range, batas akhir eksklusif. Trace table menunjukkan setiap perubahan state."
+      },
+      "lab": {
+        "answer": "20",
+        "why": "2 + 4 + 6 + 8 = 20."
+      }
+    },
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "2": {
+        "answer": "C",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "3": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "4": {
+        "answer": "C",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "5": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "6": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "7": {
+        "answer": "A",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "8": {
+        "answer": "D",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "9": {
+        "answer": "A",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "10": {
+        "answer": "D",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "11": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "12": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "13": {
+        "answer": "A",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "14": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "15": {
+        "answer": "B",
+        "why": "Tinjau kembali materi terkait."
+      },
+      "16": {
+        "answer": "00101010 0x2a",
+        "why": "Bandingkan dengan contoh dan langkah di materi."
+      },
+      "17": {
+        "answer": "3 7",
+        "why": "Bandingkan dengan contoh dan langkah di materi."
+      },
+      "18": {
+        "answer": "16",
+        "why": "Bandingkan dengan contoh dan langkah di materi."
+      },
+      "19": {
+        "answer": "6 3",
+        "why": "Bandingkan dengan contoh dan langkah di materi."
+      },
+      "20": {
+        "answer": "B",
+        "why": "Kunci yang terpapar harus dianggap kompromi; cabut/rotasi, telusuri penggunaan, dan bersihkan penyimpanan."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "terurut~sorted",
+        "why": "Big-O adalah batas atas pertumbuhan, bukan waktu persis. Binary search memerlukan urutan sesuai komparator. Lisensi dan privasi harus diperiksa sebelum menggunakan data nyata."
+      },
+      "lab": {
+        "answer": "7",
+        "why": "Untuk n=64, floor(log2(64))+1 = 7."
+      },
+      "q1": {
+        "answer": "B",
+        "why": "20² / 10² = 4."
+      },
+      "q2": {
+        "answer": "B",
+        "why": "Binary search berasumsi data terurut."
+      },
+      "q3": {
+        "answer": "B",
+        "why": "Data pribadi perlu tujuan, dasar izin, dan pembatasan akses."
+      }
+    }
+  },
+  "CRS-GIT-101": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "File hasil `git add` berada di **Staging Area (Index)** sebelum di-*commit*."
+      },
+      "2": {
+        "answer": "A",
+        "why": "`git switch -c <nama>` membuat dan langsung berpindah ke branch baru."
+      },
+      "3": {
+        "answer": "B",
+        "why": "Git meminta keputusan manusia saat dua branch memodifikasi baris yang sama."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Bot pemindai dapat menyalin secret dalam hitungan detik; *revoke & rotate* memutus akses segera."
+      },
+      "5": {
+        "answer": "B",
+        "why": "PR memungkinkan *code review*, diskusi teknis, dan pengecekan CI otomatis sebelum *merge*."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "index",
+        "why": "Git menyimpan snapshot isi yang dipilih saat commit. Perubahan setelah staging belum ikut sampai dipilih ulang. Gunakan repo latihan, konfigurasi identitas lokal."
+      },
+      "lab": {
+        "answer": "A",
+        "why": "Index masih berisi A."
+      },
+      "transfer": {
+        "answer": "add",
+        "why": "git add memilih versi saat ini. Mengedit berkas tidak otomatis memperbarui staging."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "status",
+        "why": "Branch menunjuk commit. Merge fast-forward hanya memajukan penunjuk jika sejarah memungkinkan. Konflik harus diselesaikan dengan membaca kedua perubahan dan menjalankan tes."
+      },
+      "lab": {
+        "answer": "B",
+        "why": "Main maju ke B."
+      },
+      "transfer": {
+        "answer": "B",
+        "why": "Commit menggerakkan branch aktif. Branch lain tetap sampai ada operasi yang memindahkannya."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "push",
+        "why": "Pull request memungkinkan peninjauan perubahan sebelum digabung. Remote tracking branch adalah catatan lokal tentang branch remote. .gitignore tidak menghapus berkas yang sudah dilacak."
+      },
+      "lab": {
+        "answer": "rotasi~rotate",
+        "why": "Revoke dan rotasi kredensial; penghapusan file saja tidak cukup."
+      },
+      "transfer": {
+        "answer": "push",
+        "why": "Commit mencatat perubahan lokal. Push memperbarui cabang remote sesuai izin."
+      }
+    }
+  },
+  "CRS-PRG-101": {
+    "final": {
+      "1": {
+        "answer": "C",
+        "why": "`dict` menyimpan pasangan *key–value* dengan pencarian berbasis hash table."
+      },
+      "2": {
+        "answer": "A",
+        "why": "Context manager `with` menjamin penutupan resource file secara bersih."
+      },
+      "3": {
+        "answer": "B",
+        "why": "`.get(key, default)` mencegah `KeyError` saat key belum terdaftar."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Isolasi mencegah konflik versi library antar proyek berbeda."
+      },
+      "5": {
+        "answer": "B",
+        "why": "Menghindari *silent failure* & tidak menelan sinyal sistem penting."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "str",
+        "why": "input menghasilkan string. Konversi sebelum operasi aritmatika, tangani input tidak valid. Dapat menjalankan contoh di Python Playground."
+      },
+      "lab": {
+        "answer": "15",
+        "why": "Konversi string 12 menjadi integer lalu tambah 3."
+      },
+      "review": {
+        "answer": "C",
+        "why": "`dict` menyimpan pasangan *key–value* dengan pencarian berbasis hash table."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "return",
+        "why": "Fungsi menerima parameter dan mengembalikan nilai; return mengakhiri fungsi. Urutan if/elif penting ketika beberapa kondisi benar."
+      },
+      "lab": {
+        "answer": "A",
+        "why": "85 memenuhi batas A."
+      },
+      "review": {
+        "answer": "A",
+        "why": "Context manager `with` menjamin penutupan resource file secara bersih."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "dict",
+        "why": "List menyimpan urutan, dict menghubungkan kunci ke nilai, set menyimpan nilai unik. Pilih sesuai operasi yang dominan."
+      },
+      "lab": {
+        "answer": "3",
+        "why": "Tiga nilai berbeda."
+      },
+      "review": {
+        "answer": "B",
+        "why": "`.get(key, default)` mencegah `KeyError` saat key belum terdaftar."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "ValueError",
+        "why": "Gunakan with untuk menutup berkas dan encoding eksplisit untuk teks. Tangkap exception spesifik dan laporkan baris yang ditolak; jangan hilangkan kegagalan diam-diam."
+      },
+      "lab": {
+        "answer": "200",
+        "why": "Hanya 120 dan 80 dihitung."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Isolasi mencegah konflik versi library antar proyek berbeda."
+      }
+    },
+    "M05": {
+      "check": {
+        "answer": "venv",
+        "why": "venv memisahkan pustaka proyek. Simpan versi dependensi yang diuji dan jangan memasukkan .venv ke Git. Di Windows aktivasi PowerShell berbeda dengan Bash."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Satu lingkungan per proyek."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Menghindari *silent failure* & tidak menelan sinyal sistem penting."
+      }
+    }
+  },
+  "CRS-PRG-102": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "*Strict equality* (`===`) mencegah bug akibat konversi tipe implisit."
+      },
+      "2": {
+        "answer": "A",
+        "why": "`filter()` mengembalikan array baru berisi elemen yang lolos predikat."
+      },
+      "3": {
+        "answer": "A",
+        "why": "`fetch()` hanya reject pada error jaringan, bukan respons HTTP error 4xx/5xx."
+      },
+      "4": {
+        "answer": "B",
+        "why": "`const` mencegah reassignment tidak sengaja; gunakan `let` jika nilai perlu berubah."
+      },
+      "5": {
+        "answer": "A",
+        "why": "**Closure** mengikat lingkup leksikal tempat fungsi didefinisikan."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "false",
+        "why": "const melarang penugasan ulang binding, tetapi isi objek masih dapat berubah. === membandingkan tanpa konversi tipe implisit."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Array masih mutable."
+      },
+      "review": {
+        "answer": "B",
+        "why": "*Strict equality* (`===`) mencegah bug akibat konversi tipe implisit."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "return",
+        "why": "Closure mempertahankan akses ke lingkungan leksikal. Setiap pemanggilan fungsi pembuat counter dapat menghasilkan state yang independen."
+      },
+      "lab": {
+        "answer": "150",
+        "why": "200 - 50 = 150."
+      },
+      "transfer": {
+        "answer": "18000",
+        "why": "Empat barang masing-masing 4500. Harga berubah, aturan perkaliannya tetap sama."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "filter",
+        "why": "map mentransformasikan item, filter mempertahankan yang cocok, reduce mengakumulasi. Tangani array kosong sebelum membagi panjangnya."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "90 dan 100 lolos."
+      },
+      "transfer": {
+        "answer": "10",
+        "why": "Jejaknya 0 → 9 → 5 → 4 → 10. Tanda negatif mengurangi persediaan."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "false",
+        "why": "Promise bisa fulfilled atau rejected. fetch tidak menolak hanya karena respons 404. Tangani error jaringan dan status HTTP secara terpisah."
+      },
+      "lab": {
+        "answer": "12",
+        "why": "Nilai hasil callback menjadi fulfillment berikutnya."
+      },
+      "review": {
+        "answer": "B",
+        "why": "`const` mencegah reassignment tidak sengaja; gunakan `let` jika nilai perlu berubah."
+      }
+    },
+    "M05": {
+      "check": {
+        "answer": "import",
+        "why": "Export mendefinisikan antarmuka modul, import mengaksesnya. Lockfile menjaga resolusi dependensi; npm ci memakai lockfile yang konsisten."
+      },
+      "lab": {
+        "answer": "12",
+        "why": "3 kali 4."
+      },
+      "review": {
+        "answer": "A",
+        "why": "**Closure** mengikat lingkup leksikal tempat fungsi didefinisikan."
+      }
+    }
+  },
+  "CRS-WEB-101": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "DNS berfungsi seperti \"buku kontak internet\" (domain → IP)."
+      },
+      "2": {
+        "answer": "C",
+        "why": "`401` = belum autentikasi; `403` = sudah autentikasi tapi tidak berwenang."
+      },
+      "3": {
+        "answer": "A",
+        "why": "`HttpOnly` memblokir akses `document.cookie` dari skrip client."
+      },
+      "4": {
+        "answer": "A",
+        "why": "HTTPS melindungi kerahasiaan dan integritas data selama transit."
+      },
+      "5": {
+        "answer": "B",
+        "why": "HTML diparse menjadi pohon **DOM** lalu dipadukan dengan **CSSOM**."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "404",
+        "why": "DNS memetakan nama ke record, HTTPS melindungi transport. HTTP/3 memakai QUIC; contoh TCP/TLS berlaku untuk HTTP/1.1 dan HTTP/2."
+      },
+      "lab": {
+        "answer": "201",
+        "why": "201 Created."
+      },
+      "transfer": {
+        "answer": "14:02",
+        "why": "600 detik sama dengan 10 menit. Hitung dari waktu jawaban diterima."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "HttpOnly",
+        "why": "DOM merepresentasikan struktur dokumen. Same-origin policy membatasi pembacaan lintas origin; CORS memberikan izin browser, bukan otorisasi akses pengguna."
+      },
+      "lab": {
+        "answer": "tidak~no",
+        "why": "Port berbeda berarti origin berbeda."
+      },
+      "review": {
+        "answer": "C",
+        "why": "`401` = belum autentikasi; `403` = sudah autentikasi tapi tidak berwenang."
+      }
+    }
+  },
+  "CRS-WEB-102": {
+    "final": {
+      "1": {
+        "answer": "A",
+        "why": "Elemen semantik `<button>` memberi aksesibilitas & interaksi keyboard bawaan."
+      },
+      "2": {
+        "answer": "B",
+        "why": "`border-box` mencegah overflow tak terduga saat menambahkan padding/border."
+      },
+      "3": {
+        "answer": "B",
+        "why": "CSS Grid dirancang khusus untuk tata letak 2 dimensi."
+      },
+      "4": {
+        "answer": "C",
+        "why": "WCAG 2.x level AA mensyaratkan kontras ≥ 4.5:1 untuk teks ukuran normal."
+      },
+      "5": {
+        "answer": "D",
+        "why": "SSH adalah protokol remote shell, bukan metrik performa web."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "button",
+        "why": "Gunakan button untuk aksi dan a untuk navigasi. Label terasosiasi membantu pengguna pembaca layar dan area klik."
+      },
+      "lab": {
+        "answer": "id",
+        "why": "for mengacu pada id unik."
+      },
+      "transfer": {
+        "answer": "a",
+        "why": "Tautan memakai a dengan href. Pengguna dapat memilih membuka tab baru lewat menu browser."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "border-box",
+        "why": "Cascade mempertimbangkan asal, layer, importance, specificity dan urutan. border-box mencakup padding dan border."
+      },
+      "lab": {
+        "answer": "276",
+        "why": "300-20-4=276."
+      },
+      "review": {
+        "answer": "B",
+        "why": "`border-box` mencegah overflow tak terduga saat menambahkan padding/border."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "grid",
+        "why": "Flexbox menyusun satu sumbu utama, Grid mengatur baris dan kolom. Gunakan minmax untuk menghindari kolom meluap."
+      },
+      "lab": {
+        "answer": "200",
+        "why": "600 dibagi 3."
+      },
+      "transfer": {
+        "answer": "300",
+        "why": "Kurangi kedua jarak sebelum membagi. (932 − 32) ÷ 3 = 300."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "CLS",
+        "why": "LCP terkait tampilan konten terbesar, INP respons interaksi, CLS pergeseran layout. Ukur pada perangkat representatif; satu skor bukan seluruh pengalaman."
+      },
+      "lab": {
+        "answer": "CLS",
+        "why": "Reservasi ruang membantu mengurangi layout shift."
+      },
+      "review": {
+        "answer": "C",
+        "why": "WCAG 2.x level AA mensyaratkan kontras ≥ 4.5:1 untuk teks ukuran normal."
+      }
+    }
+  },
+  "CRS-CYB-101": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "Melumpuhkan layanan berarti menyerang **Availability** (juga berdampak ke integritas/kerahasiaan bila data dicuri)."
+      },
+      "2": {
+        "answer": "B",
+        "why": "`GOVERN (GV)` resmi ditambahkan di NIST CSF 2.0 (Feb 2024)."
+      },
+      "3": {
+        "answer": "B",
+        "why": "*Vulnerability* adalah celahnya; *Threat* adalah potensi penyerang/kejadiannya."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Pertahanan berlapis meminimalkan risiko *single point of failure*."
+      },
+      "5": {
+        "answer": "C",
+        "why": "Otorisasi tertulis dan *scope* adalah batas mutlak antara *ethical hacking* dan pelanggaran hukum."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "I",
+        "why": "CIA memetakan kerahasiaan, integritas dan ketersediaan. NIST CSF 2.0 mengatur hasil keamanan melalui enam fungsi; gunakan bersama konteks organisasi."
+      },
+      "lab": {
+        "answer": "RECOVER",
+        "why": "Recover menangani pemulihan."
+      },
+      "transfer": {
+        "answer": "I",
+        "why": "I berarti integrity. Ketersediaan layanan tidak membuktikan angka di dalamnya benar."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "vulnerability",
+        "why": "Ancaman adalah kemungkinan kejadian, kerentanan kelemahan, risiko mempertimbangkan dampak serta kemungkinan. Masukan AI eksternal harus dianggap data tak tepercaya."
+      },
+      "lab": {
+        "answer": "12",
+        "why": "4 kali 3, sesuai skala latihan."
+      },
+      "transfer": {
+        "answer": "residual",
+        "why": "Kontrol dapat mengurangi kemungkinan atau dampak tanpa menghapus semua risiko."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "berhenti~stop",
+        "why": "Izin, ruang lingkup, kontak eskalasi dan pengelolaan bukti perlu disepakati sebelum assessment. Jika ruang lingkup tidak jelas, hentikan kegiatan."
+      },
+      "lab": {
+        "answer": "25",
+        "why": "Selisih 25 menit."
+      },
+      "transfer": {
+        "answer": "3",
+        "why": "Buang lampiran yang tidak diperlukan dahulu, kemudian minimalkan data pada tiga sisanya."
+      }
+    }
+  },
+  "CRS-NET-101": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "Klien kirim `SYN`, server balas `SYN-ACK`, klien konfirmasi `ACK`."
+      },
+      "2": {
+        "answer": "B",
+        "why": "`/26` menyisakan `32 - 26 = 6` bit host → `2⁶ - 2 = 62` host usable (**terverifikasi Python `ipaddress`**)."
+      },
+      "3": {
+        "answer": "C",
+        "why": "**SSH** (port 22) menggantikan Telnet (tidak terenkripsi)."
+      },
+      "4": {
+        "answer": "A",
+        "why": "**Router** bekerja pada Layer 3 (Network) menggunakan tabel routing IP."
+      },
+      "5": {
+        "answer": "A",
+        "why": "Lebih baik suara sedikit hilang sekejap daripada tertunda menunggu kirim ulang TCP."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "network",
+        "why": "Model OSI membantu mengelompokkan fungsi; pemetaan protokol nyata tidak selalu satu banding satu. TCP menawarkan byte stream andal, UDP datagram tanpa jaminan bawaan."
+      },
+      "lab": {
+        "answer": "TCP",
+        "why": "TCP menangani urutan dan retransmisi."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Klien kirim `SYN`, server balas `SYN-ACK`, klien konfirmasi `ACK`."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "32",
+        "why": "CIDR menyatakan bit prefiks. Untuk subnet IPv4 biasa /26, enam bit host memberi 64 alamat, 62 host konvensional. /31 dan /32 memiliki kegunaan khusus."
+      },
+      "lab": {
+        "answer": "30",
+        "why": "2^5 - 2 = 30."
+      },
+      "review": {
+        "answer": "B",
+        "why": "`/26` menyisakan `32 - 26 = 6` bit host → `2⁶ - 2 = 62` host usable (**terverifikasi Python `ipaddress`**)."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "DHCP",
+        "why": "Switch meneruskan frame dalam segmen; router menghubungkan jaringan IP. DHCP memberikan konfigurasi; ARP menemukan alamat link untuk IPv4 lokal. VLAN memerlukan kebijakan routing yang sesuai."
+      },
+      "lab": {
+        "answer": "gateway",
+        "why": "Prefiks berbeda."
+      },
+      "transfer": {
+        "answer": "10.1.2.90",
+        "why": "Pada /24 tiga oktet pertama harus sama. Oktet ketiga tujuan yang lain adalah 3."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "53",
+        "why": "Port adalah konvensi endpoint transport, bukan bukti pasti aplikasi. DNS dapat memakai TCP atau UDP; HTTPS dapat memakai TCP atau QUIC."
+      },
+      "lab": {
+        "answer": "443",
+        "why": "443 adalah port konvensional HTTPS."
+      },
+      "transfer": {
+        "answer": "14:02",
+        "why": "600 detik sama dengan 10 menit. Hitung dari waktu jawaban diterima."
+      }
+    }
+  },
+  "CRS-SYS-101": {
+    "final": {
+      "1": {
+        "answer": "A",
+        "why": "`/var/log` adalah direktori utama file log pada standar FHS Linux."
+      },
+      "2": {
+        "answer": "B",
+        "why": "`7 = rwx`, `5 = r-x`, `0 = ---`."
+      },
+      "3": {
+        "answer": "B",
+        "why": "`ss -tulnp` adalah pengganti modern `netstat` pada distribusi Linux terkini."
+      },
+      "4": {
+        "answer": "B",
+        "why": "*Pipe* (\\`"
+      },
+      "5": {
+        "answer": "A",
+        "why": "Membatasi hak akses istimewa hanya saat dibutuhkan adalah prinsip inti *least privilege*."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "pwd",
+        "why": "Path absolut mulai /, relatif dari direktori kerja. Gunakan folder latihan dan baca man page sebelum mengubah file."
+      },
+      "lab": {
+        "answer": "/home/rik/notes.txt",
+        "why": "Gabungkan cwd dan nama file."
+      },
+      "review": {
+        "answer": "A",
+        "why": "`/var/log` adalah direktori utama file log pada standar FHS Linux."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "6",
+        "why": "Triplet rwx bernilai 4,2,1. Izin direktori memiliki semantik berbeda dari file; ACL dan kebijakan tambahan dapat memengaruhi akses."
+      },
+      "lab": {
+        "answer": "640",
+        "why": "6 pemilik, 4 grup, 0 lainnya."
+      },
+      "transfer": {
+        "answer": "rw-",
+        "why": "Urutan karakter tetap r, w, x. Tanda hubung menandakan izin tidak diberikan."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "status",
+        "why": "Proses adalah instans program berjalan; layanan dikelola oleh service manager. Mulai dengan status dan log yang sah di mesin sendiri sebelum menyimpulkan masalah."
+      },
+      "lab": {
+        "answer": "3",
+        "why": "Hitung hanya proses aktif."
+      },
+      "transfer": {
+        "answer": "print.service",
+        "why": "Nama unit membedakan sumber peristiwa yang tercatat berdekatan."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "grep",
+        "why": "Pipe menghubungkan stdout ke stdin. Gunakan data log sintetis; kutip variabel dan periksa exit status. set -euo pipefail membantu namun tidak menangani semua kesalahan."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Dua kejadian cocok."
+      },
+      "review": {
+        "answer": "B",
+        "why": "*Pipe* (\\`"
+      }
+    }
+  },
+  "CRS-WEB-203": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "`key` harus stabil mengikuti identitas data (`id`), bukan posisi indeks yang bisa bergeser."
+      },
+      "2": {
+        "answer": "B",
+        "why": "React mendeteksi perubahan state melalui referensi baru (*immutability*)."
+      },
+      "3": {
+        "answer": "B",
+        "why": "React Compiler v1.0 mengoptimalkan *re-render* secara otomatis pada tahap kompilasi."
+      },
+      "4": {
+        "answer": "A",
+        "why": "`useOptimistic` meningkatkan responsivitas UX saat operasi async berlangsung."
+      },
+      "5": {
+        "answer": "A",
+        "why": "Menghindari state ganda yang mudah tidak sinkron dan mencegah *extra render cycle*."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "key",
+        "why": "Komponen menerima props untuk membentuk UI. Identitas list ditentukan key stabil; indeks mudah berubah bila item disisipkan."
+      },
+      "lab": {
+        "answer": "tidak~no",
+        "why": "Key mengikuti item, bukan posisi."
+      },
+      "review": {
+        "answer": "B",
+        "why": "`key` harus stabil mengikuti identitas data (`id`), bukan posisi indeks yang bisa bergeser."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "useState",
+        "why": "State adalah snapshot render. Gunakan updater ketika bergantung nilai sebelumnya; effect untuk sinkronisasi eksternal. Nilai filter dapat dihitung dari props."
+      },
+      "lab": {
+        "answer": "4",
+        "why": "Dua updater menambah masing-masing 1."
+      },
+      "review": {
+        "answer": "B",
+        "why": "React mendeteksi perubahan state melalui referensi baru (*immutability*)."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "useOptimistic",
+        "why": "Optimistic UI menampilkan prediksi sebelum server memberi hasil. Jika gagal, tampilkan error dan kembalikan state aktual; jangan jadikan prediksi bukti transaksi."
+      },
+      "lab": {
+        "answer": "5",
+        "why": "Rekonsiliasi ke nilai server."
+      },
+      "review": {
+        "answer": "B",
+        "why": "React Compiler v1.0 mengoptimalkan *re-render* secara otomatis pada tahap kompilasi."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "Profiler",
+        "why": "React Compiler dapat mengoptimalkan memoization jika dikonfigurasi. Ukur render sebelum optimasi dan pertahankan render murni."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Dua hasil filter."
+      },
+      "review": {
+        "answer": "A",
+        "why": "`useOptimistic` meningkatkan responsivitas UX saat operasi async berlangsung."
+      }
+    }
+  },
+  "CRS-WEB-301": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "App Router menggunakan *React Server Components* secara default."
+      },
+      "2": {
+        "answer": "A",
+        "why": "Semua kode/props yang sampai ke browser harus dianggap publik."
+      },
+      "3": {
+        "answer": "B",
+        "why": "Tailwind v4 memperkenalkan engine baru & konfigurasi CSS-first (`@import \"tailwindcss\"`)."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Server Action adalah endpoint HTTP yang dapat dipanggil klien, sehingga wajib diverifikasi ulang di server."
+      },
+      "5": {
+        "answer": "A",
+        "why": "`layout.tsx` mempertahankan UI bersama dan state lintas rute anak."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "page.tsx",
+        "why": "App Router memakai file khusus page dan layout. Segmen [id] dinamis, layout menyediakan kerangka bersama. Gunakan dokumentasi versi terpasang untuk setup."
+      },
+      "lab": {
+        "answer": "app/courses/[id]/page.tsx",
+        "why": "Segmen dinamis berada di folder [id]."
+      },
+      "transfer": {
+        "answer": "app/kelas/java/page.tsx",
+        "why": "Urutan folder mengikuti URL. page.tsx mengisi halaman pada segmen terakhir."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "use client",
+        "why": "Server Component dapat mengambil data privat di server, tetapi output dan props yang dikirim harus dianggap publik. Client Component digunakan untuk interaksi state browser."
+      },
+      "lab": {
+        "answer": "client",
+        "why": "Interaksi browser memerlukan client boundary."
+      },
+      "review": {
+        "answer": "A",
+        "why": "Semua kode/props yang sampai ke browser harus dianggap publik."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "server",
+        "why": "Server Actions tetap membutuhkan autentikasi, otorisasi per operasi dan validasi. Tipe TypeScript tidak memvalidasi data runtime."
+      },
+      "lab": {
+        "answer": "tolak~deny",
+        "why": "Otorisasi server menolak."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Tailwind v4 memperkenalkan engine baru & konfigurasi CSS-first (`@import \"tailwindcss\"`)."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "build",
+        "why": "Tailwind v4 mendukung konfigurasi CSS-first. Build produksi dan tes environment server sebelum deployment; jangan menaruh rahasia pada variabel publik."
+      },
+      "lab": {
+        "answer": "server",
+        "why": "Rahasia tidak dikirim ke klien."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Server Action adalah endpoint HTTP yang dapat dipanggil klien, sehingga wajib diverifikasi ulang di server."
+      }
+    }
+  },
+  "CRS-SOC-203": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "SIEM menyatukan visibilitas log lintas sistem untuk deteksi & investigasi cepat."
+      },
+      "2": {
+        "answer": "B",
+        "why": "Event ID `4625` digunakan untuk mendeteksi upaya login gagal berulang."
+      },
+      "3": {
+        "answer": "B",
+        "why": "Verifikasi konteks membedakan serangan nyata dari kesalahan operasional sah."
+      },
+      "4": {
+        "answer": "A",
+        "why": "**KQL** adalah inti *querying*, *alerting*, dan *threat hunting* di Microsoft Sentinel."
+      },
+      "5": {
+        "answer": "A",
+        "why": "**Wazuh Agent** mengumpulkan telemetri lokal dan meneruskannya ke Wazuh Manager."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "UTC",
+        "why": "SIEM menerima log, mempertahankan sumber asli, menormalisasi field dan memperkaya konteks. Waktu seragam memudahkan korelasi; data hilang perlu ditandai."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Normalisasi tidak otomatis menghapus event."
+      },
+      "transfer": {
+        "answer": "4",
+        "why": "Selisih empat harus dijelaskan sebelum mempercayai hitungan laporan."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "agent",
+        "why": "Agent mengirim telemetri, manager memproses dan mencocokkan aturan, indexer menyediakan pencarian, dashboard menyajikan data. Gunakan data sintetis untuk memahami alur tanpa instalasi."
+      },
+      "lab": {
+        "answer": "4",
+        "why": "Satu agent tiap endpoint pada skenario."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Event ID `4625` digunakan untuk mendeteksi upaya login gagal berulang."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "KQL",
+        "why": "Kueri agregasi menghitung event sesuai filter. Tentukan jendela waktu, pengenal akun dan konteks sebelum interpretasi. Keluaran agregasi bukan bukti serangan."
+      },
+      "lab": {
+        "answer": "5",
+        "why": "3 + 2 = 5."
+      },
+      "transfer": {
+        "answer": "3",
+        "why": "Yang masuk hanya 08.00, 08.03 dan 08.09. Batas kanan menjadi awal jendela baru."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "tidak~no",
+        "why": "Klasifikasi alert bergantung pada kondisi aturan dan tujuan deteksi. Aktivitas sah dapat berupa benign true positive jika aturan tepat mendeteksinya; catat bukti dan ketidakpastian."
+      },
+      "lab": {
+        "answer": "60",
+        "why": "12/20 × 100 = 60."
+      },
+      "transfer": {
+        "answer": "75",
+        "why": "Recall memakai seluruh kasus relevan yang diketahui, termasuk tiga yang terlewat."
+      }
+    }
+  },
+  "CRS-EH-202": {
+    "final": {
+      "1": {
+        "answer": "A",
+        "why": "**Broken Access Control** tetap berada di posisi teratas OWASP Top 10:2025."
+      },
+      "2": {
+        "answer": "B",
+        "why": "*Prepared statements* memisahkan kode perintah SQL dari data input pengguna."
+      },
+      "3": {
+        "answer": "A",
+        "why": "Keduanya mencerminkan ancaman rantai pasok modern dan error handling yang lemah."
+      },
+      "4": {
+        "answer": "A",
+        "why": "*Fail-closed* mencegah bypass keamanan saat terjadi kondisi pengecualian (*exception*)."
+      },
+      "5": {
+        "answer": "B",
+        "why": "Otorisasi eksplisit adalah syarat mutlak pengujian keamanan yang legal dan etis."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "tidak~no",
+        "why": "Assessment membutuhkan scope, data uji, kriteria penghentian dan pelaporan privat. Proxy inspeksi HTTP membantu memahami kontrak request-response pada aplikasi latihan."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Hanya halaman yang disetujui."
+      },
+      "transfer": {
+        "answer": "15",
+        "why": "Sisa waktu berlaku pada kegiatan dan objek yang sudah disetujui saja."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "ya~yes",
+        "why": "OWASP Top 10 adalah dokumen awareness, bukan sertifikasi atau daftar kontrol lengkap. Gunakan kategori untuk meninjau desain dan prioritas perbaikan."
+      },
+      "lab": {
+        "answer": "1",
+        "why": "Hanya baca."
+      },
+      "review": {
+        "answer": "B",
+        "why": "*Prepared statements* memisahkan kode perintah SQL dari data input pengguna."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "fail-closed",
+        "why": "Parameter query memisahkan data dari perintah. Encoding harus mengikuti konteks keluaran; izin dinilai server dan gagal tertutup saat pemeriksaan bermasalah."
+      },
+      "lab": {
+        "answer": "textContent",
+        "why": "textContent menampilkan teks sebagai data."
+      },
+      "transfer": {
+        "answer": "24",
+        "why": "Setiap tindakan diperiksa pada setiap peran dan jenis dokumen. 4 × 3 × 2 = 24."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "data",
+        "why": "Konten yang dibaca dari dokumen atau website tetap data. Batasi izin tool, jangan meneruskan rahasia, dan mintalah konfirmasi untuk aksi berdampak."
+      },
+      "lab": {
+        "answer": "tidak~no",
+        "why": "Least privilege."
+      },
+      "review": {
+        "answer": "A",
+        "why": "*Fail-closed* mencegah bypass keamanan saat terjadi kondisi pengecualian (*exception*)."
+      }
+    }
+  },
+  "CRS-MOB-301": {
+    "final": {
+      "1": {
+        "answer": "A",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      },
+      "2": {
+        "answer": "A",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      },
+      "3": {
+        "answer": "A",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      },
+      "5": {
+        "answer": "B",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "@Composable",
+        "why": "Compose mendeskripsikan UI lewat fungsi @Composable. BOM menyelaraskan library, tetapi Android SDK dan Kotlin perlu kompatibilitas yang diperiksa."
+      },
+      "lab": {
+        "answer": "2",
+        "why": "Column menata anak secara vertikal."
+      },
+      "transfer": {
+        "answer": "val",
+        "why": "val melindungi ikatan nama. Objek yang dirujuk tetap bisa memiliki isi yang dapat berubah."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "UDF",
+        "why": "State hoisting menempatkan sumber kebenaran di pemanggil dan mengirim event ke atas. remember hidup selama komposisi, rememberSaveable dapat memulihkan state yang cocok."
+      },
+      "lab": {
+        "answer": "3",
+        "why": "Setiap event menambah 1."
+      },
+      "transfer": {
+        "answer": "onClick",
+        "why": "onClick membungkus aksi yang menunggu pengguna. Text hanya membaca nilai saat UI disusun."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "ya~yes",
+        "why": "Gunakan ukuran layar tersedia dan preferensi teks, bukan ukuran piksel tetap. Uji layar sempit dan font besar."
+      },
+      "lab": {
+        "answer": "tidak~no",
+        "why": "360dp melebihi 320dp."
+      },
+      "review": {
+        "answer": "A",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "ya~yes",
+        "why": "Tes UI berinteraksi dengan komponen melalui semantik. Periksa keadaan awal, aksi dan hasil. Jalankan pada emulator/perangkat yang didukung."
+      },
+      "lab": {
+        "answer": "0",
+        "why": "Reset mengembalikan 0."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Periksa dokumentasi Compose dan hasil latihan."
+      }
+    }
+  },
+  "CRS-MOB-202": {
+    "final": {
+      "1": {
+        "answer": "B",
+        "why": "Selaras catatan rilis resmi Flutter (11 Nov 2026)."
+      },
+      "2": {
+        "answer": "B",
+        "why": "*Sound null safety* membedakan tipe non-null (`String`) dan nullable (`String?`)."
+      },
+      "3": {
+        "answer": "A",
+        "why": "`ListView.builder` hanya membangun item yang terlihat di layar (*on-demand*)."
+      },
+      "4": {
+        "answer": "B",
+        "why": "Menjamin pengalaman pengguna tetap jelas saat menunggu atau saat jaringan gagal."
+      },
+      "5": {
+        "answer": "A",
+        "why": "Menjaga kelancaran animasi dan responsivitas layar perangkat."
+      }
+    },
+    "M01": {
+      "check": {
+        "answer": "?",
+        "why": "Tipe nullable menggunakan tanda ?. Pemeriksaan null dan operator fallback membantu menghindari assertion tak perlu."
+      },
+      "lab": {
+        "answer": "Guest",
+        "why": "Operator fallback memakai nilai kanan jika null."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Selaras catatan rilis resmi Flutter (11 Nov 2026)."
+      }
+    },
+    "M02": {
+      "check": {
+        "answer": "Column",
+        "why": "Widget adalah deskripsi immutable. State dapat disimpan pada State object; rebuild memperbarui deskripsi UI. Jangan melakukan efek samping dari build."
+      },
+      "lab": {
+        "answer": "3",
+        "why": "Tiga widget."
+      },
+      "transfer": {
+        "answer": "Expanded",
+        "why": "Expanded memberi batas lebar pada kolom teks setelah ruang foto diperhitungkan."
+      }
+    },
+    "M03": {
+      "check": {
+        "answer": "LayoutBuilder",
+        "why": "LayoutBuilder membaca constraints yang tersedia. Navigator mengelola tumpukan rute; uji tombol kembali dan overflow pada berbagai lebar."
+      },
+      "lab": {
+        "answer": "B",
+        "why": "C dihapus dari stack."
+      },
+      "review": {
+        "answer": "A",
+        "why": "`ListView.builder` hanya membangun item yang terlihat di layar (*on-demand*)."
+      }
+    },
+    "M04": {
+      "check": {
+        "answer": "await",
+        "why": "Future merepresentasikan hasil yang tersedia nanti. UI perlu state loading, sukses, kosong dan gagal. Tampilkan kegagalan secara jelas dan coba lagi sesuai kebutuhan."
+      },
+      "lab": {
+        "answer": "empty",
+        "why": "Permintaan berhasil dengan hasil kosong."
+      },
+      "review": {
+        "answer": "B",
+        "why": "Menjamin pengalaman pengguna tetap jelas saat menunggu atau saat jaringan gagal."
+      }
+    }
+  }
+}

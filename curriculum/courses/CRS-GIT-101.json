@@ -1,0 +1,215 @@
+{
+  "id": "CRS-GIT-101",
+  "number": 16,
+  "name": "Git & GitHub Workflow",
+  "source": "https://git-scm.com/book/en/v2",
+  "prerequisites": [
+    "CRS-CS-101"
+  ],
+  "sourceHours": 18,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-GIT-101-M01",
+      "title": "Konsep Version Control & Dasar Git Lokal",
+      "lessons": [
+        {
+          "id": "LES-GIT-101-M01-L01",
+          "title": "Mengapa Version Control Penting & Arsitektur Snapshot Git",
+          "body": "Sebelum ada **Version Control System (VCS)**, banyak orang menyimpan proyek dengan nama file seperti `tugas_final.docx`, `tugas_final_v2.docx`, `tugas_final_REVISI_BENAR.docx`. Cara itu rawan menimpa kerja teman dan tidak bisa melacak *siapa* mengubah *apa* dan *kapan*.\n\n**Git** adalah *Distributed Version Control System* (DVCS) yang menyimpan riwayat perubahan proyek sebagai rangkaian **snapshot** (potret kondisi seluruh file proyek pada satu waktu), bukan sekadar daftar tambalan teks terpisah. Setiap perubahan dicatat sebagai **commit** yang memiliki ID unik (*hash*), pesan deskriptif, penulis, dan waktu.\n\n**Tiga Area Utama Git:**\n\n1. **Working Directory:** Folder proyek tempat kamu mengedit file.\n\n2. **Staging Area (Index):** \"Keranjang siap simpan\" — file yang dipilih dengan `git add` sebelum benar-benar dicatat.\n\n3. **Local Repository (`.git`):** Gudang permanen lokal berisi seluruh riwayat `commit`."
+        },
+        {
+          "id": "LES-GIT-101-M01-L02",
+          "title": "Konfigurasi Awal & Perintah Dasar Lokal",
+          "body": "```\ngit config --global user.name \"Nama Kamu\"\ngit config --global user.email \"email@contoh.id\"\ngit config --global init.defaultBranch main\n\ngit init                    # Inisialisasi repositori baru\ngit status                  # Cek kondisi file (untracked / staged / modified)\ngit add README.md           # Masukkan file ke Staging Area\ngit commit -m \"docs: tambah README awal\"\ngit log --oneline --graph   # Lihat riwayat commit ringkas\n\n```\n\n**Penjelasan Bertahap:**\n\n* Gunakan pesan commit yang jelas (mis. konvensi *Conventional Commits*: `feat:`, `fix:`, `docs:`, `refactor:`).\n\n* Hindari `git add .` secara buta sebelum mengecek `git status`, agar file rahasia (`.env`) atau folder berat (`node_modules/`) tidak ikut ter-commit."
+        }
+      ],
+      "lab": "1. Buat folder `belajar-git`, jalankan `git init`.\n\n2. Buat `README.md` berisi judul proyek, lakukan `commit` pertama.\n\n3. Tambahkan bagian *Tujuan Belajar* ke `README.md`, periksa `git diff`, lalu `add` & `commit` kedua.\n\n4. **Kriteria Lulus:** `git log --oneline` menampilkan minimal 2 commit bermakna dan `git status` bersih (`nothing to commit`).",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Lengkapi git … notes.md untuk memperbarui staging setelah revisi.",
+          "en": "Fill git … notes.md to update staging after an edit.",
+          "options": []
+        }
+      ],
+      "titleEn": "Snapshots and staging",
+      "note": "Git menyimpan snapshot isi yang dipilih saat commit. Perubahan setelah staging belum ikut sampai dipilih ulang. Gunakan repo latihan, konfigurasi identitas lokal.",
+      "noteEn": "Git stores snapshots. Worktree edits after staging do not enter a commit until staged again. Practice in a separate repository; configure identity locally.",
+      "check": {
+        "id": "check",
+        "prompt": "Apa nama area yang menyimpan isi terpilih sebelum commit?",
+        "en": "Which area holds staged content? Enter index.",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "README A di-stage, lalu diubah B tanpa add. Versi mana masuk commit?",
+        "en": "Stage README A, edit to B without add. Which version is committed?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Memilih isi commit",
+          "titleEn": "Choosing commit contents",
+          "body": "Kamu baru memperbaiki judul README lalu menjalankan git add. Sesudahnya kamu menambahkan instruksi pemasangan. Apakah keduanya akan masuk commit berikutnya? Pisahkan dulu tiga tempat yang sedang kamu lihat.\n\nDirektori kerja memuat teks terbaru. Index atau staging area memuat versi yang dipilih ketika git add dijalankan. Commit terakhir adalah titik pembanding. Satu file bisa muncul sebagai staged sekaligus modified karena perbedaan di dua pasangan tempat tersebut.\n\nGunakan git diff untuk membaca perubahan direktori kerja terhadap staging, lalu git diff --staged untuk melihat isi calon commit terhadap commit terakhir. Pada repo latihan, ubah satu baris, stage, tambahkan baris kedua lalu baca kedua diff. Jika kedua perubahan memang satu tujuan, stage ulang sebelum commit. Jangan ikut mencatat konfigurasi rahasia atau ekspor profil.",
+          "bodyEn": "You staged a README title, then added installation instructions. Will both changes enter the next commit?\n\nThe working tree holds current text, the index holds the selected version and the last commit provides a baseline. One file can appear staged and modified simultaneously.\n\nUse git diff for unstaged changes and git diff --staged for the proposed commit. Try two edits separated by git add in a practice repository. Stage again if both belong together. Exclude private configuration and profile exports.",
+          "source": "https://git-scm.com/book/en/v2"
+        }
+      ]
+    },
+    {
+      "id": "MOD-GIT-101-M02",
+      "title": "Branching, Merging & Merge Conflict",
+      "lessons": [
+        {
+          "id": "LES-GIT-101-M02-L01",
+          "title": "Branch, `switch`, & `merge` (Fast-Forward vs 3-Way)",
+          "body": "**Branch** (cabang) adalah jalur pengembangan paralel yang ringan. Analogi sehari-hari: membuat fotokopi draf buku untuk bereksperimen bab baru tanpa merusak naskah utama (`main`).\n\n```\ngit switch -c feat/navbar   # Buat & pindah ke branch baru\n# ... edit file, git add, git commit ...\ngit switch main             # Kembali ke branch utama\ngit merge feat/navbar       # Gabungkan perubahan ke main\n\n```\n\n* **Fast-Forward Merge:** Terjadi jika `main` belum punya commit baru sejak branch dibuat — penunjuk `main` cukup maju.\n\n* **3-Way Merge:** Terjadi jika `main` dan branch fitur sama-sama memiliki commit baru — Git menciptakan *merge commit* baru."
+        },
+        {
+          "id": "LES-GIT-101-M02-L02",
+          "title": "Resolusi Merge Conflict & `stash`",
+          "body": "**Merge Conflict** terjadi ketika dua branch mengubah **baris yang sama** pada file yang sama. Git tidak menebak siapa yang benar — ia menyisipkan penanda:\n\n```\n<<<<<<< HEAD\nJudul dari branch main\n=======\nJudul dari branch fitur\n>>>>>>> feat/readme-update\n\n```\n\n**Langkah Resolusi:** (1) Pilih/gabungkan teks yang benar, (2) **hapus seluruh baris marker** (`<<<<<<<`, `=======`, `>>>>>>>`), (3) `git add <file>`, (4) `git commit`."
+        }
+      ],
+      "lab": "Buat conflict sengaja pada baris 1 `README.md` antara `main` dan `feat/readme-update`, selesaikan hingga bersih, dan pastikan perintah `grep -E \"<<<<<<<|>>>>>>>\" README.md` tidak menghasilkan keluaran apa pun.",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Setelah commit B di feature/profile, commit mana yang ditunjuk feature/profile?",
+          "en": "After committing B on feature/profile, which commit does it name?",
+          "options": []
+        }
+      ],
+      "titleEn": "Branches and conflicts",
+      "note": "Branch menunjuk commit. Merge fast-forward hanya memajukan penunjuk jika sejarah memungkinkan. Konflik harus diselesaikan dengan membaca kedua perubahan dan menjalankan tes.",
+      "noteEn": "A branch points to a commit. Fast-forward advances the pointer when possible. Resolve conflicts by reviewing both edits and rerunning tests.",
+      "check": {
+        "id": "check",
+        "prompt": "Subcommand untuk melihat keadaan working tree?",
+        "en": "Subcommand to inspect working tree status?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "main menunjuk A, feature menunjuk B sebagai anak A. Merge fast-forward membuat main menunjuk apa?",
+        "en": "main points to A, feature to its child B. After fast-forward, main points to?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Git & branch",
+          "titleEn": "Git & branch",
+          "body": "Dua anggota tim berangkat dari commit yang sama. Satu mengubah profil, satu lagi mengoreksi dokumentasi. Branch memungkinkan keduanya mencatat perubahan terpisah tanpa menyalin seluruh folder proyek.\n\nBayangkan commit awal sebagai A. Saat membuat feature/profile, kedua nama branch masih menunjuk A. Setelah membuat commit B di branch baru, hanya penunjuk feature/profile yang bergerak ke B. Berpindah branch mengubah berkas kerja yang dilacak agar sesuai dengan versi tujuan selama Git dapat melakukannya dengan aman.\n\nPeriksa git status sebelum berpindah. Perubahan yang belum dicatat dapat ikut terbawa atau menyebabkan Git menolak perpindahan. Catat perubahan di branch yang tepat dan gunakan git log --oneline --decorate untuk memeriksa posisi penunjuk.",
+          "bodyEn": "Two developers start from commit A. One edits profiles while the other corrects documentation. Branches let them record separate work.\n\nCreating feature/profile leaves both names at A. Committing B on the new branch advances only that pointer. Switching updates tracked files when safe.\n\nCheck git status first. Uncommitted changes might travel with you or prevent the switch. Inspect pointers with git log --oneline --decorate.",
+          "source": "https://git-scm.com/book/en/v2"
+        }
+      ]
+    },
+    {
+      "id": "MOD-GIT-101-M03",
+      "title": "Kolaborasi GitHub & Keamanan Repositori",
+      "lessons": [
+        {
+          "id": "LES-GIT-101-M03-L01",
+          "title": "Remote, Push, Pull, Fork & Pull Request (PR)",
+          "body": "* **`git remote add origin <URL>`:** Menghubungkan repo lokal dengan repo jarak jauh di GitHub.\n\n* **`git push -u origin main`:** Mengirim commit lokal ke GitHub.\n\n* **`git pull`:** Mengambil dan menggabungkan perubahan terbaru dari GitHub ke lokal.\n\n* **Pull Request (PR):** Mekanisme permintaan peninjauan kode (*code review*) sebelum branch fitur digabung ke `main`.\n\n* **GitHub Issues & Actions:** Issues untuk melacak bug/tugas; Actions untuk otomasi lint/test pada setiap PR."
+        },
+        {
+          "id": "LES-GIT-101-M03-L02",
+          "title": "`.gitignore`, Pencegahan Secret Leak & Portofolio",
+          "body": "**Aturan Emas Keamanan Git:** Jangan pernah melakukan commit terhadap file `.env`, password database, kunci privat SSH, atau API key!\n\n* Buat file `.gitignore` sejak awal proyek:\n\n```\n.env\n.env.local\nnode_modules/\n__pycache__/\n*.log\n\n```\n\n* **Troubleshooting Darurat:** Jika API key terlanjur ter-*push* ke repo publik, **hapus commit saja tidak cukup** — segera **cabut & ganti (*revoke & rotate*)** key tersebut di layanan terkait!"
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Perintah git apa yang mengirim branch lokal ke remote? Tulis kata sesudah git.",
+          "en": "Which git subcommand sends the local branch to the remote?",
+          "options": []
+        }
+      ],
+      "titleEn": "Remote collaboration and secrets",
+      "note": "Pull request memungkinkan peninjauan perubahan sebelum digabung. Remote tracking branch adalah catatan lokal tentang branch remote. .gitignore tidak menghapus berkas yang sudah dilacak.",
+      "noteEn": "A pull request supports review before merging. Remote-tracking refs represent observed remote history. .gitignore does not untrack an already tracked file.",
+      "check": {
+        "id": "check",
+        "prompt": "Subcommand mengirim commit ke remote?",
+        "en": "Subcommand that sends commits to a remote?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Secret sudah tersalin ke repo publik. Tindakan pertama: rotasi atau ubah warna README?",
+        "en": "A secret was published. First action: rotate or restyle the README?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Kolaborasi melalui branch",
+          "titleEn": "Branch collaboration",
+          "body": "Kamu mengerjakan panduan instalasi untuk teman sekelas. Perubahan perlu bisa diperiksa tanpa mengubah panduan yang sedang dipakai. Mulai dengan git status di dalam repository latihan, periksa branch aktif dan pastikan perubahan lain sudah ditangani.\n\nPada contoh, switch -c membuat branch kerja. add memilih berkas dokumentasi, commit mencatat perubahan secara lokal dan push mengirim branch ke origin. Opsi -u menghubungkan branch lokal dengan branch tujuan untuk operasi berikutnya. Tidak ada perintah yang menggabungkan perubahan ke main.\n\nDi GitHub, bandingkan sumber docs/intro dengan tujuan yang disepakati. Baca tab perubahan file sebelum mengajukan pull request. Sertakan cara menguji panduan dari folder kosong dan hasil yang seharusnya terlihat. Jika teman menemukan langkah keliru, perbarui branch yang sama agar riwayat review tetap bersama.",
+          "bodyEn": "A classmate needs to review your installation guide without changing the active guide. Start with git status inside a practice repository.\n\nswitch -c creates the working branch, add selects documentation, commit records it locally and push publishes the branch to origin. The -u option establishes upstream tracking. No merge occurs.\n\nCompare docs/intro against the agreed base. Review changed files and explain how to test the instructions. Update the same branch when responding to review comments.",
+          "source": "https://git-scm.com/book/en/v2"
+        }
+      ]
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Area Git tempat file menunggu sebelum dicatat permanen sebagai commit adalah...",
+      "options": [
+        "Working Directory",
+        "Staging Area (Index)",
+        "Branch Remote",
+        "Trash"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Perintah modern untuk membuat branch baru sekaligus berpindah ke sana adalah...",
+      "options": [
+        "`git switch -c feat/login`",
+        "`git push --force`",
+        "`git init feat/login`",
+        "`git log feat/login`"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Mengapa **merge conflict** bisa terjadi?",
+      "options": [
+        "Karena koneksi Wi-Fi lambat",
+        "Karena dua branch mengubah baris yang sama secara bertentangan",
+        "Karena nama file huruf kecil",
+        "Karena repo punya README"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Jika file `.env` berisi API key aktif terlanjur ter-push ke GitHub publik, tindakan **pertama yang paling mendesak** adalah...",
+      "options": [
+        "Mengubah warna tema GitHub",
+        "Segera *revoke/rotate* API key tersebut di penyedia layanan",
+        "Menghapus file di laptop saja",
+        "Menunggu 30 hari"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Fungsi utama **Pull Request (PR)** dalam tim adalah...",
+      "options": [
+        "Menghapus seluruh riwayat commit",
+        "Meninjau perubahan kode (*code review*) sebelum digabung ke branch utama",
+        "Menyimpan password tim",
+        "Mengganti bahasa pemrograman"
+      ]
+    }
+  ],
+  "intro": "Git adalah sistem kontrol versi terdistribusi. Ia menyimpan riwayat perubahan proyek sehingga pengembang bisa membandingkan versi, mencoba ide di branch, dan kembali ke commit tertentu. GitHub adalah layanan hosting repositori dan kolaborasi; Git sendiri bekerja tanpa koneksi internet. Contoh: dua anggota tim membuat fitur profil dan pencarian di branch berbeda lalu meninjau perubahan lewat pull request.",
+  "introEn": "Git is a distributed version control system. It records project history for comparison, branching and recovery. GitHub hosts repositories and collaboration; Git works offline. Two team members can develop independent features and review them through pull requests.",
+  "project": "Buat repositori latihan dengan README dan dua branch. Dokumentasikan perubahan, selesaikan konflik pada satu baris README, lalu buat pull request. Jangan sertakan token atau file .env."
+}

@@ -1,0 +1,234 @@
+{
+  "id": "CRS-WEB-102",
+  "number": 20,
+  "name": "HTML, CSS & Accessibility",
+  "source": "https://developer.mozilla.org/en-US/curriculum/",
+  "prerequisites": [
+    "CRS-WEB-101"
+  ],
+  "sourceHours": 40,
+  "pass": 80,
+  "modules": [
+    {
+      "id": "MOD-WEB-102-M01",
+      "title": "Semantic HTML5, Form & Aksesibilitas (WCAG & ARIA)",
+      "lessons": [
+        {
+          "id": "LES-WEB-102-M01-L01",
+          "title": "Semantic HTML5, Form & Aksesibilitas (WCAG & ARIA)",
+          "body": "Gunakan elemen **semantik** sesuai maknanya (`<header>`, `<nav>`, `<main>`, `<article>`, `<section>`, `<footer>`, `<button>`) alih-alih membungkus semua hal dengan `<div>`.\n\n* **Manfaat:** Pembaca layar (*screen reader*) dapat melompat ke navigasi/konten utama, SEO lebih baik, dan navigasi keyboard (`Tab`, `Enter`) bekerja otomatis pada `<button>` dan `<a>`.\n\n* **Aturan Form Aksesibel:** Setiap `<input>` wajib punya `<label for=\"...\">` yang terhubung. Setiap gambar bermakna wajib punya atribut `alt=\"...\"` yang deskriptif."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Elemen untuk membuka halaman detail di tab baru secara native? Tulis nama tag tanpa kurung.",
+          "en": "Which tag natively links to a detail page that can open in another tab? Tag name only.",
+          "options": []
+        }
+      ],
+      "titleEn": "Semantic HTML and accessibility",
+      "note": "Gunakan button untuk aksi dan a untuk navigasi. Label terasosiasi membantu pengguna pembaca layar dan area klik.",
+      "noteEn": "Use buttons for actions and anchors for navigation. Associate labels with controls for accessible names and a larger click target.",
+      "check": {
+        "id": "check",
+        "prompt": "Tag untuk aksi submit?",
+        "en": "Tag for a submit action?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "label for=\"email\" harus cocok dengan atribut apa pada input?",
+        "en": "Which input attribute must match label for=\"email\"?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "HTML semantik",
+          "titleEn": "Semantic HTML",
+          "body": "Pada kartu buku terdapat dua tindakan dengan tampilan serupa. Judul membuka halaman detail, sedangkan Simpan menambahkan buku ke daftar bacaan tanpa meninggalkan halaman. Coba bayangkan pengguna yang menjelajah hanya dengan tombol Tab. Apa yang seharusnya ia dengar saat fokus berpindah?\n\nTautan dengan href menyampaikan tujuan dan dapat dibuka di tab baru. Tombol menyampaikan tindakan dan mendukung aktivasi keyboard. Sebuah div yang diberi warna dan kursor tangan tidak otomatis memiliki fokus, nama, atau perilaku keyboard tersebut.\n\nTempel contoh di Playground HTML dan tambahkan tombol bertuliskan Simpan. Tekan Tab, amati urutan fokus, lalu ubah tombol menjadi span. Perhatikan titik fokus yang hilang. Di dalam form gunakan type=\"button\" untuk tindakan lokal agar tombol tidak mengirim form tanpa sengaja.",
+          "bodyEn": "A book title opens details, while Save adds it to a reading list without leaving the page. Imagine tabbing through both controls.\n\nAn anchor with href announces a destination. A button announces an action and supports keyboard activation. A styled div does not automatically get focus or keyboard behavior.\n\nPaste the example into the HTML playground, add a Save button and tab through it. Change it to a span and notice the missing stop. Inside forms, type=\"button\" avoids accidental submission.",
+          "source": "https://developer.mozilla.org/en-US/curriculum/core/"
+        }
+      ]
+    },
+    {
+      "id": "MOD-WEB-102-M02",
+      "title": "CSS Core: Box Model, Cascade, Specificity & Custom Properties",
+      "lessons": [
+        {
+          "id": "LES-WEB-102-M02-L01",
+          "title": "CSS Core: Box Model, Cascade, Specificity & Custom Properties",
+          "body": "Setiap elemen HTML adalah kotak **Box Model**: `Content` → `Padding` → `Border` → `Margin`.\n\n**Best Practice:** Selalu pasang `*, *::before, *::after { box-sizing: border-box; }` agar `padding` dan `border` tidak memperbesar lebar elemen secara tak terduga.\n\n```\n:root {\n  --bg-surface: #ffffff;\n  --text-primary: #0f172a;\n  --accent: #2563eb;\n}\n\n```\n\nUrutan kekuatan **Specificity**: Inline style > ID (`#id`) > Class/Attribute (`.cls`) > Element (`p`). Hindari `!important` kecuali untuk *utility override* yang sangat terkendali."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Efek utama aturan CSS `box-sizing: border-box;` adalah...",
+          "options": [
+            "Menghapus semua margin",
+            "Membuat `padding` dan `border` masuk ke dalam total `width`/`height` elemen",
+            "Mengubah font ke monospace",
+            "Menyembunyikan scrollbar"
+          ]
+        }
+      ],
+      "titleEn": "CSS cascade and box sizing",
+      "note": "Cascade mempertimbangkan asal, layer, importance, specificity dan urutan. border-box mencakup padding dan border.",
+      "noteEn": "The cascade considers origin, importance, layers, specificity and order. border-box includes padding and borders within width.",
+      "check": {
+        "id": "check",
+        "prompt": "Nilai box-sizing agar padding termasuk lebar?",
+        "en": "box-sizing value including padding in width?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "width 300px border-box padding 10px tiap sisi border 2px tiap sisi. Lebar konten?",
+        "en": "300px border-box, 10px padding and 2px border per side. Content width?",
+        "options": []
+      }
+    },
+    {
+      "id": "MOD-WEB-102-M03",
+      "title": "Modern Layout: Flexbox, CSS Grid & Container Queries",
+      "lessons": [
+        {
+          "id": "LES-WEB-102-M03-L01",
+          "title": "Modern Layout: Flexbox, CSS Grid & Container Queries",
+          "body": "* **Flexbox (`display: flex`):** Tata letak **1 dimensi** (baris *atau* kolom) — cocok untuk navbar, grup tombol, dan perataan vertikal.\n\n* **CSS Grid (`display: grid`):** Tata letak **2 dimensi** (baris *dan* kolom sekaligus) — cocok untuk grid katalog kartu kursus dan kerangka halaman.\n\n* **Responsive Design (*Mobile-First*):** Mulai dari CSS layar kecil, lalu perluas dengan `@media (min-width: 768px)` dan satuan fleksibel (`rem`, `%`, `clamp()`)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "transfer",
+          "prompt": "Tiga kolom setara dalam 932 px, dua gap masing-masing 16 px, isi pendek. Berapa px tiap kolom?",
+          "en": "Three equal columns in 932px with two 16px gaps and short content. Pixels each?",
+          "options": []
+        }
+      ],
+      "titleEn": "Responsive layouts",
+      "note": "Flexbox menyusun satu sumbu utama, Grid mengatur baris dan kolom. Gunakan minmax untuk menghindari kolom meluap.",
+      "noteEn": "Flexbox lays out items along a main axis; Grid supports two-dimensional tracks. Use flexible sizing and minmax to prevent overflow.",
+      "check": {
+        "id": "check",
+        "prompt": "Layout dua dimensi: flex atau grid?",
+        "en": "Two-dimensional layout: flex or grid?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Container 620px, tiga kolom sama dan dua gap 10px. Lebar kolom?",
+        "en": "620px container, 3 equal columns, two 10px gaps. Track width?",
+        "options": []
+      },
+      "worked": [
+        {
+          "title": "Grid responsif",
+          "titleEn": "Responsive grids",
+          "body": "Katalog memiliki lebar konten 912 px dengan dua kolom dan jarak 12 px. Kesalahan umum adalah memberi setiap kolom 50%. Hasilnya dua kali 456 ditambah 12, sehingga katalog melewati batas kanan.\n\nCSS Grid mengalokasikan gap lebih dahulu. Sisa 900 px dibagi menurut bobot 1fr dan 2fr. Jumlah bobot tiga membuat setiap bagian bernilai 300 px. Kolom pertama memperoleh 300, kolom kedua 600 jika isi tidak memaksakan ukuran minimum yang lebih besar.\n\nTempel aturan contoh ke dalam style dan buat dua anak di dalam .list. Uji judul panjang tanpa spasi. minmax(0,1fr) mengizinkan kolom mengecil, tetapi teks masih perlu aturan seperti overflow-wrap:anywhere. Untuk layar kecil, ubah grid-template-columns menjadi satu kolom melalui media query.",
+          "bodyEn": "A 912px catalog has two columns and a 12px gap. Two 50% columns consume the full width before the gap is added.\n\nGrid reserves the gap first. The remaining 900px split into three shares. With short content, 1fr gets 300px and 2fr gets 600px.\n\nTry a long unbroken title. minmax(0,1fr) lets the track shrink. Text may also need overflow-wrap:anywhere. Switch to one column on narrow screens.",
+          "source": "https://developer.mozilla.org/en-US/curriculum/core/"
+        }
+      ]
+    },
+    {
+      "id": "MOD-WEB-102-M04",
+      "title": "DevTools Debugging, Web Performance & Core Web Vitals",
+      "lessons": [
+        {
+          "id": "LES-WEB-102-M04-L01",
+          "title": "DevTools Debugging, Web Performance & Core Web Vitals",
+          "body": "Gunakan **Browser DevTools** (Elements, Computed Box Model, Lighthouse) untuk memeriksa kontras warna (target teks normal minimal **4.5:1** sesuai WCAG AA), ukuran gambar (`loading=\"lazy\"`, format modern WebP/AVIF), dan *Core Web Vitals* (**LCP**, **INP**, **CLS**)."
+        }
+      ],
+      "lab": "",
+      "quiz": [
+        {
+          "id": "review",
+          "prompt": "Rasio kontras warna minimum untuk teks isi normal sesuai standar **WCAG AA** adalah...",
+          "options": [
+            "1.5:1",
+            "2.0:1",
+            "4.5:1",
+            "15:1"
+          ]
+        }
+      ],
+      "titleEn": "Web performance and debugging",
+      "note": "LCP terkait tampilan konten terbesar, INP respons interaksi, CLS pergeseran layout. Ukur pada perangkat representatif; satu skor bukan seluruh pengalaman.",
+      "noteEn": "LCP measures largest contentful paint, INP interaction responsiveness, CLS unexpected layout shift. Test representative devices and real interactions.",
+      "check": {
+        "id": "check",
+        "prompt": "Metrik pergeseran layout?",
+        "en": "Metric for layout shifts?",
+        "options": []
+      },
+      "exercise": {
+        "id": "lab",
+        "prompt": "Gambar tanpa dimensi menyebabkan konten bergeser. Metrik mana terdampak?",
+        "en": "Image without reserved dimensions shifts content. Which metric?",
+        "options": []
+      }
+    }
+  ],
+  "final": [
+    {
+      "id": "1",
+      "prompt": "Mengapa `<button>` lebih baik daripada `<div onclick=\"...\">` untuk aksi klik?",
+      "options": [
+        "`<button>` otomatis mendukung fokus keyboard, Enter/Space, dan peran aksesibilitas",
+        "`<div>` tidak bisa diberi warna",
+        "`<button>` menghemat ukuran database",
+        "`<button>` hanya ada di React"
+      ]
+    },
+    {
+      "id": "2",
+      "prompt": "Efek utama aturan CSS `box-sizing: border-box;` adalah...",
+      "options": [
+        "Menghapus semua margin",
+        "Membuat `padding` dan `border` masuk ke dalam total `width`/`height` elemen",
+        "Mengubah font ke monospace",
+        "Menyembunyikan scrollbar"
+      ]
+    },
+    {
+      "id": "3",
+      "prompt": "Pilihan layout paling tepat untuk mengatur **baris dan kolom sekaligus** pada katalog kartu adalah...",
+      "options": [
+        "Flexbox 1 dimensi",
+        "CSS Grid",
+        "`<table>` untuk layout",
+        "`<br>` berulang"
+      ]
+    },
+    {
+      "id": "4",
+      "prompt": "Rasio kontras warna minimum untuk teks isi normal sesuai standar **WCAG AA** adalah...",
+      "options": [
+        "1.5:1",
+        "2.0:1",
+        "4.5:1",
+        "15:1"
+      ]
+    },
+    {
+      "id": "5",
+      "prompt": "Manakah yang **bukan** bagian dari tiga Core Web Vitals utama?",
+      "options": [
+        "LCP",
+        "INP",
+        "CLS",
+        "SSH"
+      ]
+    }
+  ],
+  "intro": "HTML memberi struktur dan makna dokumen; CSS menentukan tata letak serta tampilan. Antarmuka aksesibel memastikan informasi dan aksi dapat digunakan termasuk dengan keyboard, pembaca layar dan pembesaran teks. Keduanya menjadi fondasi situs portfolio, formulir layanan, toko online dan dashboard.",
+  "introEn": "HTML provides document structure and semantics; CSS controls presentation and layout. Accessible interfaces support keyboard navigation, assistive technologies and larger text. Both are foundations for portfolios, forms, shops and dashboards.",
+  "project": "Buat halaman profil kursus responsif dengan heading berurutan, form berlabel, navigasi keyboard dan grid adaptif. Uji pada 320px, 768px dan desktop."
+}

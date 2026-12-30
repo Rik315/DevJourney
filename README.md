@@ -1,4 +1,4 @@
-# DevJourney 2.0 · beta 1
+# DevJourney 2.1 · Learning Experience Overhaul (beta)
 
 Platform belajar mandiri berbahasa Indonesia dan Inggris dari hemzstudio. Beranda ada di `/`. Coba buka **Karier → SOC Analyst → Networking Fundamentals** untuk menelusuri satu jalur dari awal. Progres kursus yang sama berlaku di semua jalur.
 
@@ -8,7 +8,7 @@ Gunakan Node.js 22.14 atau lebih baru. Buka terminal di folder hasil clone yang 
 
 ```powershell
 git fetch origin
-git switch feat/devjourney-v2
+git switch feat/devjourney-v2.1
 npm ci
 npm run dev
 ```
@@ -17,7 +17,11 @@ Buka [localhost:3000](http://localhost:3000) atau alamat yang dicetak Next.js. J
 
 **Tanpa konfigurasi akun**, kamu bisa langsung belajar. Untuk demo ringan buka `index.html` bersama folder `public`. Penyimpanan file lokal bergantung pada browser. Playground Python versi file memerlukan internet. Versi Next.js menyiapkan Pyodide saat predev atau prebuild. Gunakan Next.js untuk menguji layanan server.
 
-## Apa yang ada di beta ini
+## Learning Center v2.1
+
+Buka [Learning Center](http://localhost:3000/academy) pada server Next.js. Paket Gelombang 1–3 telah dipetakan menjadi 15 kursus, 58 modul dan 65 lesson. Materi sumber tetap berupa draft; perluasan konten, penerjemahan penuh dan sinkronisasi progres masih dilanjutkan. Baca [catatan implementasi dan batas v2.1](docs/V21.md). Untuk registri kursus baru, jalankan juga `supabase/v21.sql` setelah migrasi v2.
+
+## Fitur v2 yang dipertahankan
 
 - Delapan jalur karier, 15 kursus dan 46 modul. Baca [panduan kurikulum](docs/CURRICULUM.md) untuk cakupan dan sumber.
 - Contoh terurai, cek pemahaman, petunjuk khusus soal, empat lab kode JavaScript dan 42 latihan keputusan berbasis kasus. Ada juga diagram dan simulasi pada modul tertentu. Playground mencakup JavaScript, HTML/CSS dan Python.
