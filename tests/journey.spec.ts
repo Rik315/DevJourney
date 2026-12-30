@@ -189,3 +189,12 @@ test('complete bilingual catalog renders on narrow screen',async({page})=>{
  expect(failures).toEqual([])
 })
 
+
+test('signed-in JavaScript and HTML playgrounds',async({page})=>{
+ await page.goto('/playground')
+ await page.locator('[data-do=run]').click()
+ await expect(page.locator('#output')).toContainText('100 XP')
+ await page.locator('[data-do="mode:html"]').click()
+ await page.locator('[data-do=run]').click()
+ await expect(page.frameLocator('#output iframe').locator('h1')).toHaveText('DevJourney')
+})

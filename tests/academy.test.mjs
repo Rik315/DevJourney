@@ -72,3 +72,18 @@ test('beginner lessons contain a scenario, worked example and self-check',()=>{
   assert.ok(Object.values(guide).join(' ').split(/\s+/).length>=70,m.id)
  }
 })
+
+test('case and surrounding spaces do not affect course results or final verification',()=>{
+ for(const c of courses){
+  const evidence={}
+  for(const m of [...c.modules,{id:'final'}]){
+   const row=solution(c,m.id==='final'?'final':m.id.slice(-3))
+   for(const id in row)row[id]=' '+[...row[id]].map((ch,i)=>i%2?ch.toLowerCase():ch.toUpperCase()).join('')+' '
+   evidence[m.id]=row
+   assert.equal(grade(c.id,m.id,row).score,100,m.id)
+  }
+  assert.equal(assessAcademy(c.id,evidence).score,100,c.id)
+ }
+ assert.ok(matches('Tautan','a','MOD-WEB-102-M01'))
+ assert.equal(matches('Tautan','A','MOD-GIT-101-M01'),false)
+})

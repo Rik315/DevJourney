@@ -1,7 +1,7 @@
 name: DevJourney checks
 on:
   push:
-    branches: ['feat/devjourney-v2.2']
+    branches: ['feat/devjourney-v2.1','feat/devjourney-v2.2']
 permissions:
   contents: read
 jobs:

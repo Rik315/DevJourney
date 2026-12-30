@@ -46,3 +46,14 @@ test('password login returns to intended lesson and progress loads from database
  await page.goto('/learn/5-0')
  await expect(page).toHaveURL(/\/login/)
 })
+
+test('public feedback and a private lesson API remain separate',async({page,request})=>{
+ await page.goto('/feedback')
+ await page.fill('[name=message]','Mohon tambah contoh latihan.')
+ await page.click('#feedback .primary')
+ await expect(page.locator('#notice')).toContainText('Masukan terkirim')
+ const response=await request.get('/api/learning',{headers:{Authorization:'Bearer verified-access'}})
+ expect(response.headers()['cache-control']).toContain('no-store')
+ const {tracks}=await response.json()
+ expect(tracks.flatMap((t:any)=>t.lessons).filter((l:any)=>l.guide?.why)).toHaveLength(104)
+})

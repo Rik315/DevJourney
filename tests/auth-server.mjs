@@ -16,6 +16,7 @@ http.createServer(async(req,res)=>{
  if(url.pathname==='/auth/v1/token')return send({access_token:'verified-access',refresh_token:'refresh',token_type:'bearer',expires_in:3600,user})
  if(url.pathname==='/auth/v1/user'&&req.headers.authorization==='Bearer anonymous')return send({...user,is_anonymous:true})
  if(url.pathname==='/auth/v1/user'&&req.headers.authorization==='Bearer pending')return send({...user,email_confirmed_at:null})
+ if(url.pathname==='/rest/v1/feedback')return send({},201)
  if(req.headers.authorization!=='Bearer verified-access')return send({message:'Invalid session'},401)
  if(url.pathname==='/auth/v1/user')return send(user)
  if(url.pathname==='/auth/v1/logout')return send({})
@@ -28,6 +29,5 @@ http.createServer(async(req,res)=>{
   }
   return send(state?[{state}]:[])
  }
- if(url.pathname==='/rest/v1/feedback')return send({},201)
  send({},404)
 }).listen(54329,'127.0.0.1')
