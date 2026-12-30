@@ -33,7 +33,7 @@ test('mobile home and navigation',async({page})=>{
  await expect(page.locator('html')).toHaveClass(/light/)
  await page.locator('.menu').click()
  await page.locator('#drawer a[href="/paths"]').click()
- await expect(page.locator('.card')).toHaveCount(15)
+ await expect(page.locator('.card')).toHaveCount(30)
 })
 
 test('extracted index.html works without a server',async({page})=>{
@@ -84,7 +84,7 @@ test('SOC route separates courses and permits public browsing',async({page})=>{
  await page.goto('/')
  await page.click('.careers a[href="/career/soc"]')
  const entries=page.locator('.route .step')
- await expect(entries).toHaveCount(6)
+ await expect(entries).toHaveCount(14)
  await expect(entries.first()).toContainText('Networking Fundamentals')
  await page.click('a[href="/path/9"]')
  await expect(page.locator('.title')).toContainText('SIEM Fundamentals')
@@ -197,7 +197,7 @@ test('SIEM time boundary, SQL null filtering and project self-review',async({pag
 test('complete bilingual catalog renders on narrow screen',async({page})=>{
  await page.setViewportSize({width:360,height:800})
  await page.goto('/paths')
- await expect(page.locator('.card')).toHaveCount(15)
+ await expect(page.locator('.card')).toHaveCount(30)
  const failures=await page.evaluate(()=>{
   const errors:string[]=[]
   for(let n=0;n<2;n++){

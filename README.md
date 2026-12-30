@@ -17,11 +17,15 @@ Buka [localhost:3000](http://localhost:3000) atau alamat yang dicetak Next.js. J
 
 **Tanpa konfigurasi akun**, kamu bisa langsung belajar. Untuk demo ringan buka `index.html` bersama folder `public`. Penyimpanan file lokal bergantung pada browser. Playground Python versi file memerlukan internet. Versi Next.js menyiapkan Pyodide saat predev atau prebuild. Gunakan Next.js untuk menguji layanan server.
 
-## Learning Center v2.1
+## Satu katalog kursus
 
-Buka [Learning Center](http://localhost:3000/academy) pada server Next.js. Paket Gelombang 1–3 telah dipetakan menjadi 15 kursus, 58 modul dan 65 lesson. Materi sumber tetap berupa draft; perluasan konten, penerjemahan penuh dan sinkronisasi progres masih dilanjutkan. Baca [catatan implementasi dan batas v2.1](docs/V21.md). Untuk registri kursus baru, jalankan juga `supabase/v21.sql` setelah migrasi v2.
+Buka [Kursus](http://localhost:3000/paths) melalui Next.js. Katalog menggabungkan 30 kursus dan 104 modul dalam satu tampilan. Cari topik atau pilih salah satu dari delapan roadmap karier. Semua kursus menggunakan halaman silabus, tab Pelajaran, Lab dan Ujian Modul, dasbor, catatan, XP serta koleksi sertifikat yang sama.
 
-## Fitur v2 yang dipertahankan
+Tautan lama ke `/academy` otomatis diarahkan ke katalog atau bagian kursus terkait. Saat membuka aplikasi dengan profil yang sama di browser dan alamat situs semula, progres dari Learning Center lama akan disalin satu kali per kursus. Data asal tetap ada. Modul yang sudah selesai sebelum penggabungan mendapat XP tanpa menambah tanggal belajar fiktif.
+
+Baca [catatan implementasi dan batas v2.1](docs/V21.md). Untuk registri kursus Gelombang 1–3, pastikan migrasi `supabase/v21.sql` telah dijalankan setelah v2. Penggabungan tampilan ini tidak memerlukan migrasi SQL tambahan. Versi demo HTML statis hanya memuat materi awal.
+
+## Cakupan 15 kursus awal
 
 - Delapan jalur karier, 15 kursus dan 46 modul. Baca [panduan kurikulum](docs/CURRICULUM.md) untuk cakupan dan sumber.
 - Contoh terurai, cek pemahaman, petunjuk khusus soal, empat lab kode JavaScript dan 42 latihan keputusan berbasis kasus. Ada juga diagram dan simulasi pada modul tertentu. Playground mencakup JavaScript, HTML/CSS dan Python.
@@ -67,7 +71,7 @@ Kosongkan port 3000 sebelum Playwright. Tes membuat server produksi lokal sendir
 ## Struktur proyek
 
 - `app/` memuat shell Next.js, API sertifikat dan tutor.
-- `public/courses.js`, `public/academy.js`, `public/workshops.js` memuat kurikulum, tugas dan pembahasan.
+- `public/courses.js`, `public/academy.js`, `public/workshops.js` memuat kurikulum awal. `scripts/study.mjs` merender Markdown dari `curriculum/courses` saat build. `public/study.js` menambahkan modul ke katalog bersama.
 - `public/app.js`, `engine.js`, `art.js`, `journey.css` di folder public mengatur interaksi dan tampilan.
 - `scripts/runtime.mjs` menyalin runtime dan membangun rubrik dari materi yang dilacak Git. Jalankan ulang dev atau build setelah mengganti materi.
 - `lib/grading.mjs` menilai jawaban untuk registri. Lihat [batas keamanan](docs/SECURITY.md) sebelum membuka pendaftaran publik.

@@ -61,3 +61,25 @@ dialog{max-width:min(94%,520px);width:100%;background:var(--solid);color:var(--f
 @media(max-width:760px){.sticky{position:static}.prose .lead,.prose p{font-size:16px}.focus{padding:16px}.job h3{margin-top:14px}.syllabus .step span{font-size:15px}.route .step small{letter-spacing:.04em}}
 @media print{.award>form{display:none}.cert img{width:15%}}
 
+
+/* Long-form readings share the same lesson panel and sidebar. */
+.reading,.study-question,.syllabus .step span,.route .step div,.prose,.title h1,.card h3{min-width:0;overflow-wrap:anywhere}
+.reading{margin:24px 0;line-height:1.8}
+.reading h3,.reading h4{margin:1.5em 0 .55em}
+.reading p,.reading li{margin:.7em 0}
+.reading ul,.reading ol{padding-inline-start:1.4em}
+.reading pre,.reading code,.study-question code{white-space:pre-wrap;overflow-wrap:anywhere}
+.reading pre{max-width:100%;overflow:auto}
+.lesson-table{max-width:100%;overflow:auto;margin:18px 0}
+.lesson-table table{border-collapse:collapse;text-align:left;font-size:14px}
+.lesson-table td,.lesson-table th{border:1px solid var(--line);padding:10px;min-width:110px}
+.study-question{border:1px solid var(--line);border-radius:14px;padding:16px;margin:24px 0}
+.study-question legend{max-width:100%;padding:0 6px;font-weight:600}
+.study-question legend p,.study-question .answer p{display:inline;margin:0}
+.study-question .answer span{min-width:0}
+.bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));margin-bottom:12px}
+.bits label{text-align:center;margin:0;font-size:12px;display:grid;justify-items:center}
+.prose input[type=checkbox]{width:17px;height:17px;min-height:0;flex:none;accent-color:var(--main);padding:0;margin:4px 0}
+#catalogSearch{max-width:560px;margin:0}
+.reading a.accent{display:inline;overflow-wrap:anywhere}
+#knowledge button:disabled{cursor:not-allowed;opacity:.55}

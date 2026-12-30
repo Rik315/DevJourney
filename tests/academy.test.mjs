@@ -35,3 +35,16 @@ test('grading rejects malformed and unknown sections and invalid proof',()=>{
  const wrong=Object.fromEntries(c.final.map(q=>[q.id,'invalid']))
  assert.equal(grade(c.id,'final',wrong).passed,false)
 })
+test('stage checks cannot substitute for full module evidence',()=>{
+ for(const c of courses)for(const m of c.modules){
+  const answer=solution(c,m.id.slice(-3))
+  const check={check:answer.check},lab={lab:answer.lab}
+  assert.equal(grade(c.id,m.id,check,'check').passed,true)
+  assert.equal(grade(c.id,m.id,lab,'lab').passed,true)
+  assert.equal(grade(c.id,m.id,check,'quiz'),null)
+  assert.equal(grade(c.id,m.id,lab),null)
+  assert.equal(grade(c.id,m.id,answer,'quiz').passed,true)
+  assert.equal(grade(c.id,m.id,{...answer,lab:'invalid'},'quiz').passed,false)
+  assert.equal(grade(c.id,'final',lab,'lab'),null)
+ }
+})

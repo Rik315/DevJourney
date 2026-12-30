@@ -1,39 +1,127 @@
-import {test,expect} from '@playwright/test'
+import {test,expect,type Page} from '@playwright/test'
 import keys from '../curriculum/answers.json'
 import c from '../curriculum/courses/CRS-CS-101.json'
-const course='/academy/'+c.id
-test('learning center: roadmap, bilingual, lesson gate, assessment and saved progress',async({page})=>{
- await page.goto('/academy')
- await expect(page.locator('.card')).toHaveCount(15)
- await page.getByRole('button',{name:'SOC Analyst',exact:true}).click()
- await expect(page.locator('.card')).toHaveCount(7)
- await page.getByRole('button',{name:'SOC Analyst',exact:true}).click()
- await page.locator('a[href="'+course+'"]').click()
- await expect(page.getByRole('heading',{name:c.name})).toBeVisible()
- await page.locator('a[href="'+course+'/final"]').click()
- await expect(page.getByText('Selesaikan semua modul terlebih dahulu.')).toBeVisible()
- await page.goto(course+'/'+c.modules[0].id)
- await expect(page.getByText('Tandai semua lesson telah dibaca untuk membuka evaluasi.')).toBeVisible()
- for(const checkbox of await page.locator('.academy-lesson input').all())await checkbox.check()
- const section=keys['CRS-CS-101'].M01
- const questions=[c.modules[0].check,c.modules[0].exercise,...c.modules[0].quiz]
- for(const [i,q] of questions.entries()){
-  const field=page.locator('.academy-questions fieldset').nth(i)
-  const answer=(section as Record<string,{answer:string}>)[q.id].answer.split('~')[0]
-  if(q.options.length)await field.locator('input[value="'+answer+'"]').check()
-  else await field.locator('input').fill(answer)
+import web from '../curriculum/courses/CRS-WEB-101.json'
+type Key=Record<string,{answer:string}>
+const answerSet=(section:Key)=>Object.fromEntries(Object.entries(section).map(([id,row])=>[id,row.answer.split('~')[0]]))
+async function solve(page:Page,section:Key){
+ const answers=answerSet(section)
+ for(const field of await page.locator('.study-question').all()){
+  const first=field.locator('input').first()
+  const id=(await first.getAttribute('name'))!
+  if(await first.getAttribute('type')==='radio')await field.locator('input[value="'+answers[id]+'"]').check()
+  else await first.fill(answers[id])
  }
- await page.getByRole('button',{name:'Periksa jawaban'}).click()
- await expect(page.getByRole('heading',{name:'100% · Lulus'})).toBeVisible()
+}
+test('single catalog, search, filters, existing shell, old module URLs and stage gates',async({page})=>{
+ test.setTimeout(60000)
+ await page.goto('/academy')
+ await expect(page).toHaveURL(/\/paths$/)
+ await expect(page.locator('.card')).toHaveCount(30)
+ await expect(page.locator('a[href^="/academy"]')).toHaveCount(0)
+ await page.fill('#catalogSearch','SIEM')
+ await expect(page.locator('#courseList a[href="/path/9"]')).toBeVisible()
+ await expect(page.locator('#courseList a[href="/path/26"]')).toBeVisible()
+ await page.click('[data-do="filter:dev"]')
+ await expect(page.locator('.card')).toHaveCount(0)
+ await page.fill('#catalogSearch','Computer Science')
+ await page.click('.card[href="/path/15"]')
+ await page.click('.syllabus a[href="/learn/15-0"]')
+ await expect(page.locator('.prose')).toContainText('Arsitektur Von Neumann')
+ await expect(page.locator('#knowledge button')).toBeDisabled()
+ await page.click('[data-do="stage:2"]')
+ await expect(page.locator('#notice')).toBeVisible()
+ await page.goto('/academy/'+c.id+'/'+c.modules[0].id)
+ await expect(page).toHaveURL(/\/learn\/15-0$/)
+ await page.check('[data-bit="1"]')
+ await expect(page.locator('#bits')).toContainText('43')
+ for(const box of await page.locator('[data-part]').all())await box.check()
+ await page.fill('#note','CPU notes')
+ await page.fill('#knowledge input','SSD')
+ await page.click('#knowledge button')
+ await expect(page.locator('#explain')).toContainText('Belum tepat')
+ await page.fill('#knowledge input','RAM')
+ await page.click('#knowledge button')
+ await page.click('#afterCheck button')
+ await page.fill('[name=lab]','45')
+ await page.click('form[data-study=lab] button')
+ await page.click('#unlocked button')
+ await solve(page,keys['CRS-CS-101'].M01)
+ await page.click('form[data-study=quiz] button')
+ await expect(page.locator('dialog')).toContainText('+100 XP')
+ await page.goto('/notebook')
+ await expect(page.locator('a[href="/learn/15-0"]')).toContainText('CPU notes')
+ await page.goto('/academy/'+c.id+'/final')
+ await expect(page).toHaveURL(/\/exam\/15$/)
+ await expect(page.locator('main')).toContainText('Selesaikan semua modul dahulu')
+ await page.goto('/academy/'+c.id+'/certificate')
+ await expect(page).toHaveURL(/\/certificate\/15$/)
+ await expect(page.locator('.cert strong')).toHaveText('Nama Kamu')
+})
+test('import same-profile records once, complete a new course and display it alongside existing awards',async({page})=>{
+ const first=answerSet(keys['CRS-WEB-101'].M01)
+ await page.addInitScript(({web,first})=>{
+  if(localStorage.getItem('seeded'))return
+  localStorage.setItem('seeded','1')
+  localStorage.setItem('dj:guest',JSON.stringify({name:'Rik',notes:{'0-0':'existing'},awards:{0:{date:'2026-01-01',who:'Rik',key:'LOCAL-0'}}}))
+  localStorage.setItem('dj:v21:guest:'+web.id,JSON.stringify({records:{[web.modules[0].id]:first},notes:{[web.modules[0].id]:'Imported'}}))
+ },{web,first})
+ await page.goto('/academy/'+web.id)
+ await expect(page).toHaveURL(/\/path\/19$/)
+ await expect(page.locator('.syllabus .passed')).toHaveCount(1)
+ await page.click('.syllabus a[href="/learn/19-0"]')
+ await expect(page.locator('#note')).toHaveValue('Imported')
+ await page.fill('#note','Updated')
  await page.reload()
- await expect(page.getByText('1/4 modul lulus')).toBeVisible()
- await page.getByRole('button',{name:'ID',exact:true}).click()
- await expect(page.getByText('English navigation and module notes', {exact:false})).toBeVisible()
- await page.goto(course+'/certificate')
- await expect(page.getByText('Pass all modules and the final before earning the certificate.')).toBeVisible()
+ await expect(page.locator('#note')).toHaveValue('Updated')
+ await page.click('.syllabus a[href="/learn/19-1"]')
+ await page.check('input[data-part]')
+ const rubric=keys['CRS-WEB-101'].M02
+ await page.fill('#knowledge input',rubric.check.answer.split('~')[0])
+ await page.click('#knowledge button')
+ await page.click('#afterCheck button')
+ await page.fill('[name=lab]',rubric.lab.answer.split('~')[0])
+ await page.click('form[data-study=lab] button')
+ await page.click('#unlocked button')
+ await solve(page,rubric)
+ await page.click('form[data-study=quiz] button')
+ await page.click('dialog a[href="/exam/19"]')
+ await solve(page,keys['CRS-WEB-101'].final)
+ await page.click('#final button')
+ await page.click('#review a[href="/certificate/19"]')
+ await expect(page.locator('.cert')).toContainText('Internet & Web Fundamentals')
+ await expect(page.locator('.cert strong')).toHaveText('Rik')
+ await page.goto('/certificates')
+ await expect(page.locator('a[href="/certificate/0"]')).toBeVisible()
+ await expect(page.locator('a[href="/certificate/19"]')).toBeVisible()
+ await page.goto('/dashboard')
+ await expect(page.locator('.stats').first()).toContainText('200')
+ await page.goto('/notebook')
+ await expect(page.locator('main')).toContainText('existing')
 })
 test('academy grading rejects cross-origin and malformed requests',async({request})=>{
  const data={course:c.id,section:c.modules[0].id,answers:{}}
  expect((await request.post('/api/academy',{headers:{Origin:'https://example.invalid'},data})).status()).toBe(403)
  expect((await request.post('/api/academy',{headers:{Origin:'http://127.0.0.1:3000'},data})).status()).toBe(400)
+})
+test('all roadmaps, imported award and new courses use the shared navigation',async({page})=>{
+ const records=Object.fromEntries(web.modules.map((m,i)=>[m.id,answerSet(i?keys['CRS-WEB-101'].M02:keys['CRS-WEB-101'].M01)]))
+ records.final=answerSet(keys['CRS-WEB-101'].final)
+ await page.addInitScript(({id,records})=>{
+  localStorage.setItem('dj:v21:guest:'+id,JSON.stringify({name:'Rik',earned:'2026-12-29',records}))
+  localStorage.setItem('dj:v21:another-account:CRS-CS-101',JSON.stringify({notes:{'MOD-CS-101-M01':'private'}}))
+ },{id:web.id,records})
+ await page.goto('/academy/'+web.id+'/certificate')
+ await expect(page.locator('.cert')).toContainText('Rik')
+ await expect(page.locator('.cert')).toContainText('2026-12-29')
+ await page.goto('/paths')
+ await expect(page.locator('.card')).toHaveCount(30)
+ const stats=await page.evaluate(()=>{
+  const {tracks,careers}=window as any
+  const ids=careers.flatMap((c:any)=>c[3])
+  return {coversAll:tracks.every((t:any)=>ids.includes(t.id)),total:tracks.flatMap((t:any)=>t.lessons).length,
+   links:new Set([...document.querySelectorAll('.card')].map(a=>a.getAttribute('href'))).size,
+   private:localStorage.getItem('dj:guest')!.includes('private')}
+ })
+ expect(stats).toEqual({coversAll:true,total:104,links:30,private:false})
 })

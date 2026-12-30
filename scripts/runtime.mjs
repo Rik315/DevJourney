@@ -19,3 +19,5 @@ const rubric=context.window.tracks.map(({name,lessons})=>({name,lessons:lessons.
 }))}))
 await writeFile(new URL('../lib/rubric.json',import.meta.url),JSON.stringify(rubric))
 
+
+await import('./study.mjs')

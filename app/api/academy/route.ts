@@ -12,7 +12,7 @@ export async function POST(req:Request){
   if(!length||length>24000)return respond(413,{error:'size'})
   const data=await req.json()
   if(typeof data.course!=='string'||typeof data.section!=='string')return respond(400,{error:'input'})
-  const result=grade(data.course,data.section,data.answers)
+  const result=grade(data.course,data.section,data.answers,data.phase)
   return result?respond(200,result):respond(400,{error:'input'})
  }catch{return respond(400,{error:'input'})}
 }
