@@ -1,14 +1,11 @@
 'use client'
 import { useEffect, useRef } from 'react'
-import { createClient } from '@supabase/supabase-js'
+import { createBrowserClient } from '@supabase/ssr'
 
-const url = process.env.NEXT_PUBLIC_SUPABASE_URL
-const key = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
-const client = typeof window !== 'undefined' && url && key ? createClient(url,key) : null
 let boot: Promise<void> | undefined
 
 async function scripts() {
-  for (const name of ['courses','academy','workshops','runtime/study','study','engine','art','app']) {
+  for (const name of ['runtime/catalog','runtime/answers','engine','art','app']) {
     await new Promise<void>((resolve,reject)=>{
       const script=document.createElement('script')
       script.src='/'+name+'.js'
@@ -18,7 +15,9 @@ async function scripts() {
     })
   }
 }
-export default function Journey(){
+export default function Journey({settings}:{settings:{url:string,key:string}}){
+  const {url,key:publishable}=settings
+  const client=typeof window!=='undefined'&&url&&publishable?createBrowserClient(url,publishable):null
   const root=useRef<HTMLDivElement>(null)
   useEffect(()=>{
     let cancelled=false

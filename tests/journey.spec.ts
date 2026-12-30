@@ -1,4 +1,5 @@
-import {test,expect} from '@playwright/test'
+import {test} from './signed'
+import {expect} from '@playwright/test'
 test('home, first lab, quiz and no premature certificate',async({page})=>{
  await page.goto('/')
  await expect(page.locator('.pitch')).toBeVisible()
@@ -36,20 +37,12 @@ test('mobile home and navigation',async({page})=>{
  await expect(page.locator('.card')).toHaveCount(30)
 })
 
-test('extracted index.html works without a server',async({page})=>{
+test('static entry directs visitors to server without loading material',async({page})=>{
  const {pathToFileURL}=await import('node:url')
  const {resolve}=await import('node:path')
  await page.goto(pathToFileURL(resolve('index.html')).href)
- await page.locator('[data-do="demo"]').click()
- await page.locator('[data-do="try:60"]').click()
- await expect(page.locator('#response')).toContainText('Tepat')
- await page.locator('[data-do="close"]').click()
- await page.locator('.bar a[href="#/playground"]').click()
- await page.locator('[data-do=run]').click()
- await expect(page.locator('#output')).toContainText('100 XP')
- await page.locator('[data-do="mode:html"]').click()
- await page.locator('[data-do=run]').click()
- await expect(page.frameLocator('#output iframe').locator('h1')).toHaveText('DevJourney')
+ await expect(page.locator('script')).toHaveCount(0)
+ await expect(page.locator('main')).toContainText('npm run dev')
 })
 test('scenario, saved note and language',async({page})=>{
  await page.goto('/learn/6-0')
@@ -64,13 +57,6 @@ test('scenario, saved note and language',async({page})=>{
  await expect(page.locator('#note')).toHaveValue('Triage notes')
  await page.locator('[data-do="lang"]').click()
  await expect(page.locator('.prose h2')).toHaveText('Alert triage')
-})
-test('guest feedback is stored locally',async({page})=>{
- await page.goto('/feedback')
- await page.fill('[name=message]','Testing local feedback')
- await page.locator('#feedback .primary').click()
- await expect(page.locator('#notice')).toContainText('Tersimpan')
- expect(await page.evaluate(()=>localStorage.getItem('dj:feedback'))).toContain('Testing local feedback')
 })
 test('Python playground loads the pinned runtime',async({page})=>{
  test.setTimeout(75000)
@@ -143,16 +129,6 @@ test('issued QR decodes to canonical URL, verification reflects registry status 
  const key='DJ-12345678-1234-4567-8123-123456789ABC'
  const verifyUrl='https://devjourney.example/verify/'+key
  const record={course:5,who:'Learner',title:'Cybersecurity Fundamentals',key,verifyUrl,modules:8,date:'2026-12-30',revoked:false}
- // Supply an in-memory auth adapter. The actual Next QR encoder and UI still run.
- await page.route('**/app.js',async route=>{
-  const src=await route.fetch()
-  await route.fulfill({response:src,body:await src.text()+`
-  const startWithFixture=window.mountJourney
-  const db={select(){return db},eq(){return db},maybeSingle(){return {data:null}}}
-  window.mountJourney=(root,_,qr)=>startWithFixture(root,{
-    auth:{getSession:async()=>({data:{session:{user:{id:'mock'},access_token:'fixture'}}})},from:()=>db
-  },qr)`})
- })
  let status=200
  await page.route('**/api/awards*',route=>route.fulfill({status,json:route.request().url().includes('?')?record:[record]}))
  await page.goto('/certificate/5')

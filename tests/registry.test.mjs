@@ -15,18 +15,27 @@ test('Postgres policies separate owners, public profiles and credentials',async(
  create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
  grant usage on schema auth to authenticated,anon;
  `)
- for(const name of ['schema','v2','v21'])await db.exec(await fs.readFile(new URL('../supabase/'+name+'.sql',import.meta.url),'utf8'))
+ for(const name of ['schema','v2','v21','v22'])await db.exec(await fs.readFile(new URL('../supabase/'+name+'.sql',import.meta.url),'utf8'))
  const command="insert into credentials(owner_id,course,title,who,modules,score) values ($1,5,'Cybersecurity Fundamentals','Guest',8,100)"
+ await db.query("insert into journeys(id,state) values ($1,'{}')",[other])
  await db.exec('set role authenticated')
  await db.query("insert into journeys(id,state) values ($1,'{}')",[id])
  await assert.rejects(db.query("insert into journeys(id,state) values ($1,'{}')",[other]))
+ assert.equal((await db.query('select id from journeys')).rows.length,1)
+ assert.equal((await db.query("update journeys set state='{}' where id=$1 returning id",[other])).rows.length,0)
  await db.query("insert into feedback(category,message,rating) values ('Content','Please review',4)")
  assert.equal((await db.query('select * from feedback')).rows.length,0)
  for(let i=1;i<=11;i++)assert.equal((await db.query('select take_tutor_credit() as ok')).rows[0].ok,i<=10)
  await assert.rejects(db.query(command,[id]))
  await db.query("insert into public_profiles(id,name,repos) values ($1,'Guest','[]')",[id])
  await assert.rejects(db.query("insert into public_profiles(id,name,repos) values ($1,'Other','[]')",[other]))
+ await db.exec(`reset role;
+ create or replace function auth.jwt() returns jsonb language sql stable as $$select '{"is_anonymous":true}'::jsonb$$;
+ set role authenticated;`)
+ assert.equal((await db.query('select id from journeys')).rows.length,0)
+ assert.equal((await db.query("update journeys set state='{}' where id=$1 returning id",[id])).rows.length,0)
  await db.exec("set role anon")
+ await assert.rejects(db.query('select * from journeys'))
  await assert.rejects(db.query('select * from credentials'))
  assert.equal((await db.query('select * from public_profiles')).rows.length,1)
  await db.exec('set role service_role')

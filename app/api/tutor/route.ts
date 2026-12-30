@@ -1,3 +1,4 @@
+import {member} from '../../../lib/account'
 import {createClient} from '@supabase/supabase-js'
 
 const fail = (status:number) => Response.json({text:null},{status})
@@ -17,7 +18,7 @@ export async function POST(request:Request) {
       auth:{persistSession:false,autoRefreshToken:false}
     })
     const {data:{user}}=await db.auth.getUser(token)
-    if(!user) return fail(401)
+    if(!member(user)) return fail(401)
     const input=await request.json().catch(()=>null)
     if(typeof input?.question!=='string'||typeof input?.topic!=='string'||
       !input.question.trim()||input.question.length>800||input.topic.length>120)return fail(400)

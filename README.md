@@ -1,29 +1,30 @@
-# DevJourney 2.1 · Learning Experience Overhaul (beta)
+# DevJourney 2.2 · Authentication & Database Integration (beta)
 
-Platform belajar mandiri berbahasa Indonesia dan Inggris dari hemzstudio. Beranda ada di `/`. Coba buka **Karier → SOC Analyst → Networking Fundamentals** untuk menelusuri satu jalur dari awal. Progres kursus yang sama berlaku di semua jalur.
+DevJourney adalah platform belajar mandiri dari hemzstudio. Beranda, katalog, silabus, roadmap karier, kritik dan saran, profil yang dipublikasikan dan verifikasi sertifikat dapat dibuka tanpa akun. Pilih **Karier → SOC Analyst → Networking Fundamentals** untuk menelusuri contoh jalur. Untuk belajar, menjalankan lab, mengerjakan ujian, atau melihat progres pribadi, masuk dengan akun Supabase yang terverifikasi.
 
 ## Menjalankan di VS Code
 
-Gunakan Node.js 22.14 atau lebih baru. Buka terminal di folder hasil clone yang berisi `.git`. Jika sebelumnya sedang mengerjakan perubahan lain, simpan dahulu pekerjaanmu.
+Gunakan Node.js 22.14 atau lebih baru. Simpan perubahan lokal terlebih dahulu. Jalankan dari folder hasil clone yang berisi `.git` dan `package.json`.
 
 ```powershell
 git fetch origin
-git switch feat/devjourney-v2.1
+git switch feat/devjourney-v2.2
 npm ci
-npm run dev
+if (-not (Test-Path .env.local)) { Copy-Item .env.example .env.local }
 ```
 
-Buka [localhost:3000](http://localhost:3000) atau alamat yang dicetak Next.js. Jika branch lokal sudah ada, perbarui dengan `git pull --ff-only` setelah berpindah branch. Untuk berkas ZIP, ekstrak seluruh folder dan mulai dari `npm ci` di folder yang berisi package.json.
+1. Siapkan proyek uji Supabase. Untuk **database baru**, jalankan [schema.sql](supabase/schema.sql), [v2.sql](supabase/v2.sql), [v21.sql](supabase/v21.sql), lalu [v22.sql](supabase/v22.sql) satu per satu di SQL Editor. Untuk **database yang sudah sampai v2.1**, cadangkan data dan jalankan hanya [v22.sql](supabase/v22.sql). Jangan ulangi pembuatan tabel. Periksa bahwa tidak ada kebijakan tambahan yang membuka akses lintas akun.
+2. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` dalam `.env.local` dengan nilai proyek yang sama. Jangan masukkan service role ke variabel publik atau mengunggah berkas ini.
+3. Aktifkan email dan konfirmasi email di Supabase Auth. Matikan anonymous sign-ins. Daftarkan `http://localhost:3000/login` dalam Redirect URLs. Tambahkan alamat HTTPS yang tepat saat memasang di hosting. Google dan GitHub dapat diaktifkan terpisah.
+4. Jalankan `npm run dev`, buka [localhost:3000](http://localhost:3000), daftar, konfirmasi email dan masuk. Buka satu modul, simpan catatan, lalu periksa catatan di akun yang sama dari browser lain.
 
-**Tanpa konfigurasi akun**, kamu bisa langsung belajar. Untuk demo ringan buka `index.html` bersama folder `public`. Penyimpanan file lokal bergantung pada browser. Playground Python versi file memerlukan internet. Versi Next.js menyiapkan Pyodide saat predev atau prebuild. Gunakan Next.js untuk menguji layanan server.
+Tanpa konfigurasi, bagian publik tetap dapat dibuka dan akses belajar ditutup. Verifikasi kredensial memerlukan registri aktif. Gunakan server Next.js untuk menjalankan aplikasi. Membuka index.html secara langsung hanya menampilkan petunjuk.
 
 ## Satu katalog kursus
 
-Buka [Kursus](http://localhost:3000/paths) melalui Next.js. Katalog menggabungkan 30 kursus dan 104 modul dalam satu tampilan. Cari topik atau pilih salah satu dari delapan roadmap karier. Semua kursus menggunakan halaman silabus, tab Pelajaran, Lab dan Ujian Modul, dasbor, catatan, XP serta koleksi sertifikat yang sama.
+Katalog memiliki 30 kursus, 104 modul dan delapan roadmap. Progres kursus yang sama berlaku di semua jalur. Tautan lama ke `/academy` mengarah ke katalog, modul atau sertifikat yang sesuai.
 
-Tautan lama ke `/academy` otomatis diarahkan ke katalog atau bagian kursus terkait. Saat membuka aplikasi dengan profil yang sama di browser dan alamat situs semula, progres dari Learning Center lama akan disalin satu kali per kursus. Data asal tetap ada. Modul yang sudah selesai sebelum penggabungan mendapat XP tanpa menambah tanggal belajar fiktif.
-
-Baca [catatan implementasi dan batas v2.1](docs/V21.md). Untuk registri kursus Gelombang 1–3, pastikan migrasi `supabase/v21.sql` telah dijalankan setelah v2. Penggabungan tampilan ini tidak memerlukan migrasi SQL tambahan. Versi demo HTML statis hanya memuat materi awal.
+Setiap modul memuat tambahan panduan pemula dalam bahasa Indonesia dengan skenario, contoh, pertanyaan latihan dan pembahasan di tab Pelajaran. Sebagian bacaan dan soal masih berbahasa Indonesia ketika antarmuka Inggris aktif. Jawaban singkat mengabaikan kapitalisasi, spasi di tepi dan spasi berulang. Padanan Indonesia dan Inggris mengikuti daftar istilah per jawaban. Misalnya, jawaban C pada soal kerahasiaan menerima "Kerahasiaan" dan "CONFIDENTIALITY". Nama berkas, perintah, angka dan identifier tetap mengikuti permintaan soal. Kode program dinilai menurut sintaks dan hasil eksekusi. Pemeriksaan otomatis belum menggantikan ulasan pengajar.
 
 ## Cakupan 15 kursus awal
 
@@ -34,22 +35,23 @@ Baca [catatan implementasi dan batas v2.1](docs/V21.md). Untuk registri kursus G
 - Catatan, bookmark, jurnal proyek dengan pembahasan, ekspor README, XP, streak, tema, kontrol gerak, kalender 365 hari dan kritik serta saran. Masukan tanpa koneksi Supabase disimpan di perangkat.
 - GitHub bersifat baca. Pengguna dapat menghubungkan akun, melihat kalender kontribusi dan hingga enam repo publik terakhir, menyematkan repo serta meninjau README sebelum membuat commit sendiri. Menuntaskan modul tidak membuat commit GitHub.
 
-## Penyimpanan dan perpindahan dari v1
+## Progres dan akses
 
-Profil tamu terikat pada browser dan origin. Masuk dengan akun membuka profil terpisah. Ekspor progres melalui Pengaturan sebelum berpindah perangkat atau menghapus data. Ekspor adalah arsip JSON, belum ada impor otomatis. Untuk sertifikat publik, belajar dari akun yang sama sejak awal.
+Server memeriksa sesi untuk halaman privat. API materi dan penilaian memverifikasi token Supabase. RLS membatasi pembacaan dan penulisan tabel journeys ke pemilik akun. Jika sinkronisasi gagal, periksa koneksi lalu gunakan tombol Coba lagi sebelum menutup tab. Seluruh progres akun disimpan dalam satu baris. Perubahan terakhir dapat menimpa perubahan dari tab lain.
 
-Jika memakai penyimpanan v1 pada origin dan profil yang sama, riwayat XP serta catatan dengan ID lama dipertahankan. Selesaikan cek, lab dan kuis v2 untuk membuka ujian. Sertifikat per materi lama tidak dikonversi menjadi bukti lulus satu kursus. Hindari membuka v1 dan v2 bersamaan untuk akun yang sama. Sinkronisasi menulis satu salinan profil, perubahan terakhir bisa menggantikan perubahan sebelumnya.
+Progres akun yang tersimpan di database tetap dipakai. Data Learning Center v2.1 yang cocok dengan ID akun di browser lama dapat diimpor sekali per kursus. Data Guest lama tidak dihapus atau disalin ke akun. Backup JSON dari Pengaturan berfungsi sebagai arsip. Belum ada impor manual.
 
-## Mengaktifkan layanan opsional
+Materi lengkap tidak lagi disajikan sebagai aset publik. Pengguna yang memiliki akses ke repository tetap bisa membaca sumbernya. Sebagian jawaban latihan kursus awal tersedia di browser setelah login. Sertifikat adalah bukti belajar mandiri. Lihat [batas keamanan](docs/SECURITY.md).
 
-Salin `.env.example` ke `.env.local`. Jangan unggah rahasia ke repository. Biaya penyedia dan kuota tergantung pengaturan akun masing-masing. Semua latihan inti dapat dipakai tanpa kunci API berbayar.
+## Layanan opsional
 
-1. **Supabase**. Pada proyek baru jalankan [schema.sql](supabase/schema.sql) satu kali, lalu [v2.sql](supabase/v2.sql). Untuk database v1 yang sudah memakai schema.sql, buat cadangan dan jalankan hanya v2.sql. Uji dahulu di staging. Isi `NEXT_PUBLIC_SUPABASE_URL` dan `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
-2. **Login**. Aktifkan email dan provider Google atau GitHub yang dipakai. Pasang callback milik Supabase di masing-masing provider. Daftarkan URL aplikasi yang berakhir dengan `/login` pada daftar redirect Supabase, termasuk `http://localhost:3000/login` untuk pengembangan. Izinkan manual identity linking jika ingin memakai tombol Hubungkan GitHub. [Dokumentasi GitHub OAuth Supabase](https://supabase.com/docs/guides/auth/social-login/auth-github).
-3. **GitHub**. Masuk dengan GitHub untuk sinkronisasi awal. Jika izin tidak lagi tersedia, masuk ulang lewat GitHub. Ringkasan aktivitas tersimpan bersama progres privat. Profil publik opsional menampilkan salinan nama dan tautan proyek yang disematkan. Tarik publikasi untuk menghapus salinan atau terbitkan kembali setelah perubahan.
-4. **Registri**. Isi `SUPABASE_SERVICE_ROLE_KEY` hanya pada server dan `DEVJOURNEY_ORIGIN` dengan origin HTTPS publik persis tanpa garis miring akhir. Contoh format `https://belajar.example.org`. Gunakan domain yang stabil. Server menilai ulang bukti yang dikirim setelah peserta menyetujui publikasi. Pindai QR cetak dengan perangkat berbeda, periksa nama, kursus, tanggal, jumlah modul dan ID di `/verify/<ID>`. Gunakan [catatan keamanan](docs/SECURITY.md) untuk pengujian staging.
-5. **Tutor**. Isi `GEMINI_API_KEY` dan `GEMINI_MODEL` sesuai model yang tersedia di akun server. Pertanyaan dikirim ke Gemini. Jangan menyertakan rahasia atau data pribadi. Batas internal sepuluh permintaan per akun per hari database, termasuk percobaan setelah kuota diambil bila penyedia gagal. Petunjuk lokal selalu ada.
-6. **Admin**. Hanya administrator tepercaya yang boleh memberi `app_metadata.role` bernilai `admin` di Supabase. Tab Admin Studio membuka masukan pengguna. Jangan memakai metadata yang dapat diubah sendiri oleh pengguna untuk otorisasi.
+Biaya dan kuota bergantung pada penyedia. Latihan inti tidak memerlukan Gemini, service role atau OAuth.
+
+1. **OAuth**. Pasang callback milik Supabase di masing-masing provider. Daftarkan URL aplikasi yang berakhir dengan `/login` pada daftar redirect Supabase, termasuk `http://localhost:3000/login` untuk pengembangan. Izinkan manual identity linking jika ingin memakai tombol Hubungkan GitHub. [Dokumentasi GitHub OAuth Supabase](https://supabase.com/docs/guides/auth/social-login/auth-github).
+2. **GitHub**. Masuk dengan GitHub untuk sinkronisasi awal. Jika izin tidak lagi tersedia, masuk ulang lewat GitHub. Ringkasan aktivitas tersimpan bersama progres privat. Profil publik opsional menampilkan salinan nama dan tautan proyek yang disematkan. Tarik publikasi untuk menghapus salinan atau terbitkan kembali setelah perubahan.
+3. **Registri**. Isi `SUPABASE_SERVICE_ROLE_KEY` hanya pada server dan `DEVJOURNEY_ORIGIN` dengan origin HTTPS publik persis tanpa garis miring akhir. Contoh format `https://belajar.example.org`. Gunakan domain yang stabil. Server menilai ulang bukti yang dikirim setelah peserta menyetujui publikasi. Pindai QR cetak dengan perangkat berbeda, periksa nama, kursus, tanggal, jumlah modul dan ID di `/verify/<ID>`. Gunakan [catatan keamanan](docs/SECURITY.md) untuk pengujian staging.
+4. **Tutor**. Isi `GEMINI_API_KEY` dan `GEMINI_MODEL` sesuai model yang tersedia di akun server. Pertanyaan dikirim ke Gemini. Jangan menyertakan rahasia atau data pribadi. Batas internal sepuluh permintaan per akun per hari database, termasuk percobaan setelah kuota diambil bila penyedia gagal. Petunjuk lokal selalu ada.
+5. **Admin**. Hanya administrator tepercaya yang boleh memberi `app_metadata.role` bernilai `admin` di Supabase. Tab Admin Studio membuka masukan pengguna. Jangan memakai metadata yang dapat diubah sendiri oleh pengguna untuk otorisasi.
 
 Mulai ulang server setelah mengubah konfigurasi. Bangun ulang untuk perubahan variabel publik. Gunakan hosting dengan runtime Next.js dan HTTPS untuk registri dan tutor. Hosting HTML statis saja tidak menjalankan route API.
 
@@ -66,13 +68,13 @@ npm run test:e2e
 npm audit --omit=dev
 ```
 
-Kosongkan port 3000 sebelum Playwright. Tes membuat server produksi lokal sendiri. Variabel opsional `CHROMIUM_PATH` memilih executable Chromium lain. Tes QR memakai registri simulasi dan membaca kembali piksel dari gambar. Tes PostgreSQL menggunakan PGlite dengan peran uji. Keduanya belum menguji akun dan infrastruktur publik sesungguhnya.
+Kosongkan port 3000 dan 54329 sebelum Playwright. Tes menjalankan server Next.js lokal dan simulasi Supabase di loopback. Variabel opsional `CHROMIUM_PATH` memilih executable Chromium lain. Tes QR memakai registri simulasi dan membaca kembali piksel dari gambar. Tes PostgreSQL menggunakan PGlite dengan peran uji. Keduanya belum menguji akun dan infrastruktur publik sesungguhnya.
 
 ## Struktur proyek
 
-- `app/` memuat shell Next.js, API sertifikat dan tutor.
-- `public/courses.js`, `public/academy.js`, `public/workshops.js` memuat kurikulum awal. `scripts/study.mjs` merender Markdown dari `curriculum/courses` saat build. `public/study.js` menambahkan modul ke katalog bersama.
+- `app/` memuat shell Next.js, API materi, evaluasi, sertifikat dan tutor.
+- `curriculum/legacy/` dan `curriculum/guides.json` memuat kurikulum awal. `scripts/study.mjs` merender Markdown dari `curriculum/courses` saat build. `curriculum/legacy/study.js` menambahkan modul ke katalog bersama.
 - `public/app.js`, `engine.js`, `art.js`, `journey.css` di folder public mengatur interaksi dan tampilan.
-- `scripts/runtime.mjs` menyalin runtime dan membangun rubrik dari materi yang dilacak Git. Jalankan ulang dev atau build setelah mengganti materi.
+- `scripts/runtime.mjs` membangun katalog publik, materi privat dan rubrik dari materi yang dilacak Git. Jalankan ulang dev atau build setelah mengganti materi.
 - `lib/grading.mjs` menilai jawaban untuk registri. Lihat [batas keamanan](docs/SECURITY.md) sebelum membuka pendaftaran publik.
 

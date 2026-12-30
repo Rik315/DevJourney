@@ -10,3 +10,4 @@ playwright-report/
 public/runtime/
 
 lib/rubric.json
+lib/learning.json

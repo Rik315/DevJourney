@@ -1,3 +1,4 @@
 import Journey from '../journey'
-export default function Page(){ return <Journey/> }
-
+import { config } from '../../lib/account'
+export const dynamic='force-dynamic'
+export default function Page(){return <Journey settings={config()} />}

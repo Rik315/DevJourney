@@ -1,0 +1,730 @@
+{
+  "0-0": {
+    "title": "Mengembalikan nilai dari fungsi",
+    "concept": "Satu latihan menghasilkan 20 XP. Tulis dua pemanggilan fungsi untuk 2 dan 3 latihan, lalu jumlahkan hasil keduanya. Hitung dahulu di kertas agar kamu punya hasil pembanding saat menjalankan kode.",
+    "example": "Di JavaScript, jalankan `function xp(n) { console.log(n * 20) }` di konsol. Coba `xp(2) + xp(3)`. Sekarang ganti isi fungsi menjadi `return n * 20` dan ulangi penjumlahan.",
+    "question": "Mengapa konsol menampilkan 40 dan 60 tetapi jumlahnya NaN?",
+    "why": "Periksa apakah fungsi hanya mencetak angka. Fungsi harus mengembalikan hasil lewat return agar pemanggil dapat menjumlahkannya menjadi 100."
+  },
+  "0-1": {
+    "title": "Membaca batas kelulusan",
+    "concept": "Kalimat “minimal 80” mencakup tepat 80. Buat tabel dengan kolom nilai, prediksi dan hasil aktual. Isi 79, 80 dan 81. Uji masing-masing nilai dengan perbandingan ketat lalu perbandingan inklusif.",
+    "example": "Di konsol browser bandingkan `80 > 80` dan `80 >= 80`. Baca hasil true sebagai syarat terpenuhi dan false sebagai syarat gagal. Lakukan lagi untuk dua nilai lainnya.",
+    "question": "Nilai mana yang mengungkap perbedaannya?",
+    "why": "Pada 80, operator lebih besar menolak peserta sedangkan lebih besar atau sama dengan menerima peserta. Dua nilai lain memberi hasil yang sama untuk kedua operator."
+  },
+  "0-2": {
+    "title": "Mengikuti perubahan saldo",
+    "concept": "Mulai dari nol dan baca transaksi 10, −4, 7 satu per satu. Setiap langkah hanya perlu mengingat jumlah sebelumnya dan perubahan saat ini. Tuliskan saldo setelah setiap transaksi, termasuk ketika transaksi mengurangi saldo.",
+    "example": "Tuliskan empat baris saldo di kertas. Saldo awal 0, setelah transaksi pertama 10, berikutnya 6, dan akhirnya 13. Coba ubah transaksi kedua menjadi −10 lalu hitung ulang baris yang terpengaruh.",
+    "question": "Mengapa jumlah akhir 13 dan bukan 7?",
+    "why": "Tiga saldo berturut-turut adalah 10, 6 dan 13. Jika hasilnya 7, kemungkinan nilai terakhir menggantikan saldo lama tanpa menjumlahkannya."
+  },
+  "1-0": {
+    "title": "Membedakan tombol dan tautan",
+    "concept": "Di halaman pendaftaran ada tulisan Baca syarat dan Simpan formulir. Coba gunakan halaman hanya dengan keyboard. Perhatikan ke mana fokus bergerak, tindakan apa yang terjadi saat elemen diaktifkan, dan apakah pengguna bisa membuka tujuan di tab baru.",
+    "example": "Gunakan `<a href=\"/syarat\">Baca syarat</a>` untuk berpindah alamat dan `<button type=\"submit\">Simpan formulir</button>` di dalam formulir. Tekan Tab untuk memilih kontrol, lalu Enter untuk mengaktifkannya.",
+    "question": "Elemen apa yang tepat untuk Baca syarat?",
+    "why": "Jika menuju dokumen lain, gunakan tautan dengan href. Gunakan tombol untuk menjalankan aksi penyimpanan."
+  },
+  "1-1": {
+    "title": "Menghitung ruang kartu",
+    "concept": "Wadah memiliki lebar isi 500 piksel. Di dalamnya ada dua kartu sama lebar dengan satu jarak 20 piksel. Kurangi dahulu ruang yang dipakai jarak lalu bagi sisa ruang dengan jumlah kartu.",
+    "example": "Sisa ruang menjadi 480 piksel, sehingga tiap kartu memperoleh 240 piksel. Dengan `box-sizing: border-box` dan padding 12 piksel di kedua sisi, lebar isi kartu tanpa border menjadi 216 piksel.",
+    "question": "Berapa lebar setiap kartu dan bagaimana jika lebarnya minimal 260 piksel?",
+    "why": "Masing-masing mendapat 240 piksel. Dua kartu minimal 260 membutuhkan 540 piksel termasuk jarak. Pada lebar 500, gunakan satu kolom atau ubah batas minimum."
+  },
+  "1-2": {
+    "title": "Menyusun halaman toko",
+    "concept": "Gambar pohon folder app lalu buat dua cabang di bawah produk untuk daftar dan detail. Halaman daftar menampilkan beberapa nama, sedangkan detail menjelaskan satu barang. Keduanya memerlukan navigasi yang sama.",
+    "example": "Pada Next.js App Router, buat `app/produk/page.tsx` untuk daftar dan `app/produk/[id]/page.tsx` untuk detail. Bagian di dalam kurung siku mewakili nilai yang berubah, misalnya 8 pada alamat /produk/8.",
+    "question": "Apa yang sebaiknya disimpan di layout bersama?",
+    "why": "Navigasi dan kerangka yang sama dapat ditempatkan di layout produk. Isi yang berubah mengikuti alamat diletakkan di page masing-masing."
+  },
+  "2-0": {
+    "title": "Membaca tipe dari nilai awal",
+    "concept": "Di Kotlin, bandingkan nilai 3, \"3\" dan true. Angka dapat dipakai untuk menghitung jumlah langkah. Teks dapat menyimpan kode kelas. Boolean dapat menyatakan apakah target sudah tercapai.",
+    "example": "Coba perkirakan hasil `3 + 2` dan `\"3\" + 2`. Ekspresi pertama menghasilkan angka 5. Ekspresi kedua menyambungkan teks menjadi \"32\". Tanda petik mengubah cara operasi dibaca.",
+    "question": "Mengapa kode kelas \"003\" jangan langsung diubah menjadi Int?",
+    "why": "Setelah diubah menjadi bilangan bulat, nol di depan hilang. Jika kode hanya digunakan sebagai identitas, simpan sebagai teks."
+  },
+  "2-1": {
+    "title": "Mengapa angka berubah setelah ketukan?",
+    "concept": "Bayangkan tombol penghitung dengan angka awal 4. Saat tampilan pertama kali disusun, ia membaca angka 4. Fungsi untuk menambah hitungan disiapkan untuk dipanggil nanti saat ada interaksi.",
+    "example": "Di Compose gunakan `var n by remember { mutableStateOf(4) }` dan berikan `onClick = { n++ }` kepada tombol. Setelah satu ketukan, bagian tampilan yang membaca n dapat disusun ulang dengan nilai 5.",
+    "question": "Kalau layar digambar ulang tanpa ketukan, bolehkah angka naik?",
+    "why": "Tidak. Letakkan perubahan di callback ketukan dan gunakan state sebagai sumber angka yang ditampilkan."
+  },
+  "2-2": {
+    "title": "Memberi ruang bagi nama panjang",
+    "concept": "Susun satu baris berisi ikon, nama peserta dan tombol. Ikon serta tombol membutuhkan ukuran yang dapat dipakai. Nama peserta perlu menyesuaikan diri dengan sisa ruang yang tersedia.",
+    "example": "Di Flutter tempatkan `Expanded(child: Text(nama))` di antara ikon dan tombol dalam Row. Bandingkan nama “Ina” dan nama dengan lima kata pada layar sempit. Perhatikan di mana teks berganti baris.",
+    "question": "Bagaimana menguji desain dengan nama panjang?",
+    "why": "Bandingkan nama tiga huruf dengan nama beberapa kata di layar sempit. Gunakan Expanded di area nama dan tetapkan perilaku saat teks perlu berpindah baris."
+  },
+  "3-0": {
+    "title": "Siklus aplikasi desktop",
+    "concept": "Sebuah program terminal dapat selesai setelah mencetak satu baris. Jendela desktop perlu tetap merespons ketukan, perubahan ukuran dan perintah menutup. Event loop menunggu lalu mengirim peristiwa ke bagian aplikasi yang sesuai.",
+    "example": "Pada PySide, buat QApplication sebelum widget, lalu panggil `w.show()` dan `app.exec()`. Catat pesan sebelum dan sesudah exec. Pesan kedua biasanya baru muncul setelah kamu menutup jendela terakhir.",
+    "question": "Apa bedanya membuat jendela dan menampilkannya?",
+    "why": "Membuat objek menyiapkan komponennya. Pemanggilan show menampilkan jendela, lalu event loop memungkinkan aplikasi terus memproses interaksi."
+  },
+  "3-1": {
+    "title": "Menunda pekerjaan sampai tombol ditekan",
+    "concept": "Signal adalah pemberitahuan bahwa sesuatu terjadi. Slot adalah fungsi yang menerima pemberitahuan itu. Untuk latihan, buat fungsi yang hanya mencetak satu pesan ketika tombol ditekan.",
+    "example": "Baca `button.clicked.connect(kirim)` sebagai instruksi untuk menyimpan fungsi kirim sampai ada klik. Menulis `kirim()` memanggil fungsi saat menyambungkan sinyal dan menyerahkan hasilnya ke connect.",
+    "question": "Mengapa connect perlu menerima fungsi tanpa tanda kurung pemanggilan?",
+    "why": "Dengan tanda kurung fungsi dijalankan segera. Koneksi memerlukan fungsi yang dapat dipanggil nanti saat signal muncul."
+  },
+  "3-2": {
+    "title": "Mengatur komponen saat jendela membesar",
+    "concept": "Letakkan label dan input di bagian atas serta dua tombol sejajar di bawah. Gunakan susunan vertikal untuk keseluruhan formulir dan susunan horizontal untuk tombol. Perbesar dan perkecil jendela untuk memeriksa hasilnya.",
+    "example": "Dalam Qt, tambahkan widget tunggal lewat addWidget. Gunakan addLayout saat memasukkan baris dua tombol ke susunan vertikal. Amati perbedaan lebar input pada dua ukuran jendela.",
+    "question": "Bagaimana memasukkan barisan tombol sebagai satu kelompok?",
+    "why": "Tambahkan layout horizontal ke layout induk memakai addLayout. Masing-masing tombol tetap merupakan widget di dalam kelompok itu."
+  },
+  "4-0": {
+    "title": "Menjaga jalur utama tetap stabil",
+    "concept": "Gambar satu titik A. Letakkan dua tanda bertuliskan main dan latihan di titik itu. Saat branch latihan aktif dan kamu membuat commit B, pindahkan hanya tanda latihan ke B.",
+    "example": "Bandingkan dua riwayat di gambar. Main masih berakhir di A, sementara latihan memuat A dan B. Jika B perlu diperbaiki, kamu dapat mengerjakannya di latihan sebelum menggabungkannya.",
+    "question": "Apakah main langsung memuat perubahan B?",
+    "why": "Belum. Main tetap menunjuk A sampai ada operasi yang memajukan atau menggabungkan riwayatnya."
+  },
+  "4-1": {
+    "title": "Menguji kursi terakhir",
+    "concept": "Kelas menyediakan delapan kursi. Uji saat tujuh, delapan dan sembilan orang ingin terdaftar. Tentukan terlebih dahulu apakah angka masukan berarti jumlah saat ini atau jumlah setelah calon peserta ditambahkan.",
+    "example": "Jika masukan menyatakan kursi yang sudah terisi, angka 7 masih menyisakan satu kursi. Pada angka 8 pendaftaran berikutnya harus ditolak. Ulangi dengan masukan yang menyatakan jumlah setelah pendaftaran.",
+    "question": "Mengapa dua arti tersebut bisa menghasilkan jawaban berbeda?",
+    "why": "Jika delapan sudah terdaftar, calon baru ditolak. Jika delapan adalah jumlah setelah penambahan, calon terakhir masih diterima."
+  },
+  "4-2": {
+    "title": "Mencegah masalah yang sama muncul lagi",
+    "concept": "Aplikasi pernah salah memilih angka terbesar pada daftar yang semua nilainya negatif. Buat contoh kecil dengan −8 dan −3. Tentukan hasil yang benar sebelum mengubah fungsi.",
+    "example": "Bandingkan inisialisasi nilai terbesar dengan 0 dan dengan elemen pertama. Pilihan pertama bisa mengembalikan 0 padahal 0 tidak ada di daftar. Tentukan juga apa yang terjadi jika daftar kosong.",
+    "question": "Mengapa memakai nol sebagai nilai maksimum awal berbahaya?",
+    "why": "Nol lebih besar daripada semua angka pada contoh dan tidak ada di daftar. Gunakan nilai awal dari data jika daftar tidak kosong, lalu tetapkan perilaku untuk daftar kosong."
+  },
+  "5-0": {
+    "title": "Satu portal, tiga pertanyaan",
+    "concept": "Tanyakan siapa yang boleh membaca nilai, apakah angkanya akurat, dan apakah portal dapat diakses saat dibutuhkan. Ketiga pertanyaan itu memisahkan kerahasiaan (C), integritas (I), dan ketersediaan (A).",
+    "example": "Misalnya nilai Rani 80. Orang lain melihatnya tanpa izin berarti confidentiality terganggu. Nilai berubah menjadi 60 tanpa izin berarti integrity terganggu. Portal gagal dibuka menjelang batas waktu berarti availability terganggu.",
+    "question": "Seorang mahasiswa bisa membuka halaman, tetapi nilainya berubah tanpa izin. Aspek mana yang bermasalah?",
+    "why": "Integritas atau integrity. Ketersediaan layanan tidak menjamin isi data benar. Huruf I dan nama konsep sama-sama mewakili jawaban ini."
+  },
+  "5-1": {
+    "title": "Menentukan izin petugas",
+    "concept": "Petugas perpustakaan perlu membaca identitas peminjam dan mencatat pengembalian. Buat dua kolom untuk tugas harian dan akses yang diperlukan. Coret izin yang tidak mendukung tugas tersebut.",
+    "example": "Pasangkan tugas mencatat pengembalian dengan izin mengubah status pinjaman. Coba jelaskan apa yang gagal jika izin mengubah alamat pengguna dicabut. Bila semua tugas tetap berjalan, singkirkan izin berlebih tersebut.",
+    "question": "Apakah kemampuan menghapus seluruh riwayat dibutuhkan?",
+    "why": "Tidak untuk dua tugas tadi. Batasi izin pada operasi yang diperlukan, lalu tinjau lagi saat tugas berubah."
+  },
+  "5-2": {
+    "title": "Menilai hasil pemulihan",
+    "concept": "Cadangan dibuat pukul 08.00. Gangguan terjadi pukul 10.00 dan aplikasi kembali pukul 10.30. Bedakan lamanya layanan terganggu dari rentang perubahan yang mungkin hilang jika hanya cadangan itu yang tersedia.",
+    "example": "Gambar garis waktu dari 08.00 hingga 10.30. Tandai dua jam antara cadangan dan gangguan, lalu tiga puluh menit sampai layanan kembali. Uji apakah berkas yang dipulihkan benar-benar bisa dibaca.",
+    "question": "Berapa lama layanan terganggu?",
+    "why": "Tiga puluh menit. Dua jam sebelum gangguan adalah rentang data yang mungkin perlu direkonsiliasi setelah pemulihan."
+  },
+  "5-3": {
+    "title": "Menilai risiko setelah perubahan",
+    "concept": "Sebuah tim menyimpan tugas di satu laptop. Tim lalu membuat salinan mingguan dan menguji pemulihan. Bandingkan dampak laptop rusak sebelum dan setelah perubahan itu.",
+    "example": "Andaikan salinan terakhir dibuat Minggu malam dan laptop rusak Rabu pagi. Riwayat lama dapat dipulihkan, tetapi tugas Senin dan Selasa masih berisiko hilang. Tentukan apakah selang seminggu sesuai kebutuhan tim.",
+    "question": "Mengapa tim masih perlu menyimpan versi antara dua jadwal cadangan?",
+    "why": "Perubahan setelah salinan terakhir masih mungkin hilang. Inilah contoh risiko sisa yang perlu dikelola sesuai kebutuhan tim."
+  },
+  "5-4": {
+    "title": "Mengenali faktor autentikasi",
+    "concept": "Kata sandi dan PIN sama-sama sesuatu yang diketahui pengguna. Perangkat autentikator yang dikuasai pengguna dapat mewakili faktor kepemilikan. Kelompokkan bukti berdasarkan jenisnya sebelum menghitung faktor.",
+    "example": "Dua pertanyaan rahasia tetap menguji pengetahuan. Bandingkan dengan kata sandi disusul persetujuan pada aplikasi di ponsel terdaftar. Pada contoh kedua, pengguna harus mengetahui sandi dan menguasai perangkat.",
+    "question": "Apakah memasukkan dua kata sandi otomatis menjadi dua faktor?",
+    "why": "Tidak. Keduanya masih termasuk faktor pengetahuan. Gunakan kombinasi faktor berbeda yang didukung layanan."
+  },
+  "5-5": {
+    "title": "Membatasi informasi dalam laporan",
+    "concept": "Untuk menghitung peserta per kelas, laporan cukup menampilkan kelas dan jumlah peserta. Buat daftar kolom yang semula tersedia, kemudian tentukan satu per satu apakah kolom itu diperlukan untuk tujuan laporan.",
+    "example": "Dari nama, nomor telepon, kelas dan waktu pendaftaran, pilih kelas untuk pengelompokan. Hitung pendaftar per kelas. Pastikan laporan ringkas tetap menjawab kebutuhan tanpa menyalin kontak peserta.",
+    "question": "Perlukah menyalin nomor telepon peserta ke laporan?",
+    "why": "Tidak untuk tujuan ini. Mengurangi kolom yang dibagikan membatasi dampak jika laporan terkirim ke orang yang salah."
+  },
+  "5-6": {
+    "title": "Memastikan pembaruan berhasil",
+    "concept": "Buat inventaris sederhana berisi perangkat, versi sebelum pembaruan, versi tujuan dan hasil pemeriksaan. Unduhan selesai hanya menunjukkan paket sudah diterima. Perangkat mungkin masih membutuhkan pemasangan dan mulai ulang.",
+    "example": "Misalnya versi tujuan 2.3, tetapi aplikasi masih melaporkan 2.2 setelah pemasangan. Catat sebagai belum terverifikasi. Periksa petunjuk mulai ulang dan ulangi pemeriksaan versi serta uji fungsi utama.",
+    "question": "Kapan pekerjaan dapat ditandai selesai?",
+    "why": "Periksa versi aktif setelah pemasangan dan uji fungsi utama. Catat perangkat yang gagal atau belum diperiksa secara terpisah."
+  },
+  "5-7": {
+    "title": "Menulis kronologi yang bisa diperiksa",
+    "concept": "Bedakan kapan sistem mencatat peristiwa, kapan petugas membaca laporan, dan kapan layanan dinyatakan pulih. Catat sumber serta zona waktu untuk masing-masing waktu agar pergantian petugas tidak mengubah makna laporan.",
+    "example": "Contoh catatan yang dapat diperiksa adalah “09.10 WIB, pemantauan mencatat halaman tidak tersedia. 09.14 WIB, petugas menerima laporan. 09.25 WIB, pemeriksaan halaman kembali berhasil.” Hindari menebak penyebab dari urutan ini saja.",
+    "question": "Jika laporan masuk pukul 14.05, apakah gangguan pasti dimulai saat itu?",
+    "why": "Tidak. Itu waktu laporan diterima. Awal gangguan memerlukan bukti lain, misalnya hasil pemantauan sebelumnya."
+  },
+  "6-0": {
+    "title": "Memilih pekerjaan pertama",
+    "concept": "Ada dua notifikasi. Satu menyangkut server latihan yang sedang dipelihara dan satu lagi menyangkut perubahan akses pada sistem penting tanpa tiket yang diketahui. Bandingkan dampak, bukti dan urgensi sebelum memilih prioritas.",
+    "example": "Tulis alasan sementara untuk memeriksa perubahan akses lebih dahulu. Periksa catatan persetujuan dan hubungi penanggung jawab sistem. Jika ada pemeliharaan terjadwal yang cocok, perbarui keputusan berdasarkan bukti itu.",
+    "question": "Apa yang perlu ditulis saat meneruskan kasus kedua?",
+    "why": "Catat aset terkait, waktu, sumber bukti, hal yang sudah diperiksa dan ketidakpastian. Hindari menyatakan penyebab yang belum terbukti."
+  },
+  "6-1": {
+    "title": "Membandingkan dua jam",
+    "concept": "Satu layanan mencatat perubahan pada 10.15 WIB dan layanan lain mencatat pemberitahuan pada 03.18 UTC. Konversikan keduanya ke zona waktu yang sama sebelum menghitung selisih.",
+    "example": "WIB tujuh jam lebih cepat daripada UTC. Kurangi tujuh jam dari 10.15 sehingga diperoleh 03.15 UTC. Bila tanggalnya sama, pemberitahuan tiba tiga menit sesudah perubahan.",
+    "question": "Berapa selisihnya jika jam perangkat sinkron dan tanggal sama?",
+    "why": "10.15 WIB setara 03.15 UTC. Selisihnya tiga menit. Kedekatan waktu saja belum membuktikan hubungan sebab akibat."
+  },
+  "6-2": {
+    "title": "Membedakan dugaan dari fakta",
+    "concept": "Sebuah catatan menunjukkan layanan gagal diakses dari satu lokasi. Tuliskan apa yang diamati dan dari mana pengamatan dilakukan. Buat bagian terpisah untuk dugaan penyebab dan cara memeriksanya.",
+    "example": "“Halaman gagal dimuat dari ruang A pukul 09.10” adalah hasil pengamatan. “Semua jaringan kampus terputus” masih berupa dugaan. Mintalah hasil pemantauan dari lokasi lain untuk membandingkannya.",
+    "question": "Apakah satu lokasi cukup untuk menyatakan semua pengguna terdampak?",
+    "why": "Belum. Bandingkan pemantauan dari lokasi lain dan catatan aplikasi sebelum memperluas kesimpulan."
+  },
+  "7-0": {
+    "title": "Menentukan izin latihan",
+    "concept": "Pengajar mengizinkan pemeriksaan aplikasi latihan di satu komputer kelas. Catat aset, akun fiktif, jenis pekerjaan, jangka waktu dan kontak pengajar. Cocokkan kembali ketentuan ini sebelum memulai setiap sesi.",
+    "example": "Jika izin berlaku Selasa pukul 09.00 sampai 10.00, sesi lanjutan pada Rabu memerlukan persetujuan baru. Catat pekerjaan yang belum selesai dan tanyakan jadwal berikutnya kepada pengajar.",
+    "question": "Apakah izin itu berlaku untuk situs kampus yang tampilannya serupa?",
+    "why": "Tidak. Kemiripan tampilan tidak memperluas ruang lingkup. Gunakan hanya lingkungan latihan yang telah disetujui."
+  },
+  "7-1": {
+    "title": "Membuat tabel hak akses",
+    "concept": "Tuliskan dua peran, pembaca dan editor. Buat tiga kolom, baca, ubah dan hapus. Beri tanda untuk keputusan izin setiap pasangan peran dan tindakan sebelum membangun antarmuka.",
+    "example": "Pada contoh ini pembaca hanya boleh melihat, editor boleh melihat dan mengubah, dan keduanya tidak boleh menghapus. Terapkan keputusan itu di server setiap kali permintaan diterima.",
+    "question": "Jika editor hanya boleh membaca dan mengubah, bagaimana aksi hapus ditangani?",
+    "why": "Server perlu menolak aksi hapus untuk editor. Menyembunyikan tombol saja tidak menegakkan keputusan izin."
+  },
+  "7-2": {
+    "title": "Memilih bukti laporan",
+    "concept": "Dalam aplikasi latihan, suatu tampilan menunjukkan data yang seharusnya tersembunyi. Pakai identitas fiktif, tulis hasil yang seharusnya muncul serta hasil aktual, dan kirim laporan melalui kanal privat yang ditentukan.",
+    "example": "Tulis satu kalimat dampak dengan cakupan yang dapat dibuktikan. Misalnya “Pada akun latihan pembaca, kolom internal ikut terlihat.” Hilangkan nama, token dan informasi pribadi dari lampiran.",
+    "question": "Apa yang sebaiknya disamarkan pada tangkapan layar?",
+    "why": "Hilangkan identitas asli, token dan informasi lain yang tidak diperlukan. Pertahankan konteks yang menjelaskan dampak dan perbaikannya."
+  },
+  "8-0": {
+    "title": "Memilih tetangga berikutnya",
+    "concept": "Laptop 192.0.2.8/24 ingin menghubungi printer 192.0.2.20 dan layanan 198.51.100.4. Bandingkan 24 bit pertama alamat masing-masing tujuan dengan alamat laptop.",
+    "example": "Awalan /24 berarti tiga kelompok angka pertama menentukan jaringan IPv4 pada contoh ini. Printer berada di jaringan lokal. Dengan konfigurasi biasa, paket ke layanan lain diserahkan kepada gateway.",
+    "question": "Tujuan mana yang biasanya memerlukan gateway?",
+    "why": "Layanan kedua berada di luar prefiks lokal. Jika tidak ada rute yang lebih khusus, laptop meneruskannya melalui gateway bawaan."
+  },
+  "8-1": {
+    "title": "Membaca umur cache",
+    "concept": "Resolver menerima jawaban DNS dengan TTL 300 detik. Catat waktu awal dan hitung kapan lima menit berlalu. Ketika masih ada waktu tersisa, jawaban yang tersimpan dapat digunakan kembali.",
+    "example": "Jika jawaban diterima pukul 13.00, batas lima menit tercapai pukul 13.05. Pada pukul 13.03 tersisa 120 detik. Resolver lain dapat memiliki waktu simpan berbeda karena menerima jawaban lebih awal.",
+    "question": "Apakah server wajib berganti alamat saat TTL habis?",
+    "why": "Tidak. Resolver perlu memperoleh jawaban yang masih berlaku. Hasil baru dapat sama dengan yang sebelumnya."
+  },
+  "8-2": {
+    "title": "Mengenali letak gangguan",
+    "concept": "Dalam contoh HTTPS melalui TCP, browser mencari alamat, membangun sambungan transport, menyiapkan koneksi aman, lalu bertukar pesan HTTP. Catat tahap terakhir yang memiliki bukti berhasil.",
+    "example": "Jika alamat sudah ditemukan dan sambungan TCP berhasil tetapi pemeriksaan sertifikat gagal, periksa tahap TLS. Catat pesan yang muncul. Jangan mematikan pemeriksaan sertifikat demi menghilangkan pesan.",
+    "question": "Jika layanan mengirim status 503, apa yang sudah diketahui?",
+    "why": "Ada respons dari lapisan HTTP. Periksa kondisi layanan dan perantara yang memberi respons sebelum menyimpulkan penyebabnya."
+  },
+  "9-0": {
+    "title": "Menyamakan nama kolom",
+    "concept": "Dua sistem dapat menyebut hal sama dengan nama kolom berbeda. Buat tabel dengan kolom akun, sumber, waktu dan tindakan. Salin nilai user dari satu sistem dan principal dari sistem lain ke kolom akun setelah memastikan artinya sama.",
+    "example": "Misalnya log A memuat user=Rani dan log B memuat principal=Rani. Simpan nama sumber bersama nilai yang diseragamkan agar kamu dapat menelusuri kembali arti kolom pada log asli.",
+    "question": "Mengapa sumber asli tetap disimpan?",
+    "why": "Analis dapat memeriksa kembali arti kolom, zona waktu dan aturan konversi ketika hasil pengelompokan terlihat aneh."
+  },
+  "9-1": {
+    "title": "Menghindari hitungan ganda",
+    "concept": "Buat dua kotak waktu lima menit yang berurutan. Sebuah kejadian tepat pukul 12.05 harus masuk satu kotak saja. Gunakan batas awal inklusif dan batas akhir eksklusif secara konsisten.",
+    "example": "Masukkan 12.04.59 ke kotak pertama, 12.05.00 dan 12.05.01 ke kotak kedua. Jumlah kejadian di kedua kotak harus sama dengan jumlah baris asal, yaitu tiga.",
+    "question": "Kotak mana yang memuat kejadian 12.05?",
+    "why": "Kotak kedua yang dimulai 12.05. Kotak pertama hanya memuat kejadian sebelum 12.05."
+  },
+  "9-2": {
+    "title": "Membaca kualitas peringatan",
+    "concept": "Dari sepuluh peringatan yang ditinjau, delapan sesuai tujuan aturan dan dua tidak relevan. Gunakan semua peringatan yang ditinjau sebagai penyebut ketika menghitung presisi.",
+    "example": "Bagilah 8 dengan 10 lalu kalikan 100 untuk memperoleh 80 persen. Untuk mengukur kejadian relevan yang terlewat, kamu juga perlu daftar kejadian nyata di luar peringatan tersebut.",
+    "question": "Bisakah kita menghitung jumlah kejadian yang terlewat dari angka itu?",
+    "why": "Belum. Presisi sampel adalah 80 persen, tetapi perlu sumber pembanding untuk mengetahui kejadian yang tidak menghasilkan peringatan."
+  },
+  "10-0": {
+    "title": "Memilih identitas baris",
+    "concept": "Dua peserta bernama Sari mengambil kelas berbeda. Buat tabel peserta dengan nomor unik dan tabel pendaftaran berisi nomor peserta serta kode kelas. Cocokkan baris menggunakan nomor tersebut.",
+    "example": "Beri Sari pertama nomor 11 dan Sari kedua 12. Pendaftaran (12, WEB) merujuk ke orang kedua. Gunakan kunci asing agar nomor peserta yang belum terdaftar tidak dapat masuk sembarangan.",
+    "question": "Apa yang berisiko saat memakai nama sebagai penghubung?",
+    "why": "Dua orang dapat dianggap satu atau tertukar. Nama juga dapat berubah, sementara pengenal yang stabil menjaga hubungan antartabel."
+  },
+  "10-1": {
+    "title": "Membedakan nol dan belum dinilai",
+    "concept": "Kelas mencatat tiga nilai, yaitu 80, 0 dan NULL. Nol merupakan nilai yang tercatat. NULL menunjukkan bahwa nilai belum diketahui atau tidak tersedia menurut aturan tabel.",
+    "example": "Rata-rata SQL dengan AVG pada tiga baris ini adalah 40 karena hanya 80 dan 0 yang ikut dihitung. Mengganti NULL dengan nol akan mengubah penyebut dan makna laporan.",
+    "question": "Bagaimana mencari peserta yang belum mempunyai nilai?",
+    "why": "Gunakan kondisi IS NULL. Membandingkan dengan nol hanya memilih peserta yang sudah memiliki nilai nol."
+  },
+  "10-2": {
+    "title": "Menentukan penyebut laporan",
+    "concept": "Dari empat peserta, tiga sudah memperoleh nilai dan satu masih menunggu. COUNT(*) menghitung semua baris. COUNT pada kolom nilai hanya menghitung baris yang memiliki nilai selain NULL.",
+    "example": "Jika tiga nilai yang tersedia adalah 60, 75 dan 90, jumlahnya 225. Bagi 225 dengan 3 untuk nilai rata-rata peserta yang sudah dinilai. Laporkan juga cakupan penilaian 3 dari 4 orang.",
+    "question": "Berapa proporsi peserta yang sudah dinilai?",
+    "why": "Tiga dari empat atau 75 persen. Pastikan satu baris memang mewakili satu peserta sebelum menggunakan hitungan tersebut."
+  },
+  "11-0": {
+    "title": "Membaca hasil pencarian",
+    "concept": "Pencarian buku dapat berhasil dijalankan tanpa menemukan judul yang cocok. Server mengembalikan daftar kosong. Bandingkan keadaan ini dengan permintaan satu buku berdasarkan ID yang tidak tersedia.",
+    "example": "Misalnya pencarian judul mengembalikan status 200 dan `[]`. Tampilkan pesan “Belum ada hasil”. Bila detail buku nomor 91 mengembalikan 404, berikan jalan kembali ke daftar buku.",
+    "question": "Mengapa tampilan untuk keduanya bisa berbeda?",
+    "why": "Daftar kosong memberi kesempatan mengubah kata pencarian. ID yang tidak ditemukan memerlukan pesan bahwa sumber tertentu tidak tersedia."
+  },
+  "11-1": {
+    "title": "Menemukan hasil pembuatan data",
+    "concept": "Dalam kontrak API latihan, klien mengirim data buku baru. Server menyimpan buku, membuat ID dan memberi respons 201 dengan header Location yang menunjuk alamat buku tersebut.",
+    "example": "Jika Location berisi /books/31, aplikasi dapat meminta detail menggunakan GET ke alamat tersebut. Bedakan kode status 201 yang menandakan pembuatan berhasil dari angka 31 yang mengidentifikasi buku.",
+    "question": "Mengapa klien tidak menebak ID berikutnya?",
+    "why": "Pengguna lain dapat membuat buku pada waktu yang sama. Gunakan alamat yang diberikan server agar klien membuka sumber yang benar."
+  },
+  "12-0": {
+    "title": "Memahami tiga kelompok izin",
+    "concept": "Pada berkas biasa, kelompok pertama mewakili pemilik, kedua untuk grup dan ketiga untuk pengguna lain. Baca tiga karakter dalam setiap kelompok sesuai urutan baca, tulis dan eksekusi.",
+    "example": "Pecah `rw-r-----` menjadi `rw-`, `r--` dan `---`. Pemilik dapat membaca dan menulis, grup hanya membaca, sedangkan pengguna lain tidak mendapat izin melalui bit ini.",
+    "question": "Apa arti r-- pada kelompok kedua?",
+    "why": "Anggota grup yang menggunakan kelompok izin tersebut mendapat izin baca tanpa tulis atau eksekusi dalam model izin dasar."
+  },
+  "12-1": {
+    "title": "Membaca jurnal layanan",
+    "concept": "Beberapa layanan menulis catatan pada menit yang sama. Persempit dahulu menurut nama unit, kemudian susun peristiwa menurut waktu dan cari pengenal pekerjaan yang ingin diperiksa.",
+    "example": "Pada sistem yang memakai systemd, baca contoh `journalctl -u print.service`. Opsi -u menyaring catatan menurut unit. Cocokkan jam mulai dan selesai pekerjaan sebelum menghitung durasinya.",
+    "question": "Mengapa hanya menyaring berdasarkan waktu dapat menyesatkan?",
+    "why": "Pesan layanan penyimpanan dapat tercampur dengan pesan pencetakan. Nama unit membantu menentukan sumber tiap pesan."
+  },
+  "13-0": {
+    "title": "Menelusuri izin melalui grup",
+    "concept": "Pengguna dapat menjadi anggota lebih dari satu grup. Tuliskan keanggotaan pada satu tabel dan izin setiap grup pada tabel lain. Mulailah dari satu pengguna dan periksa grup yang relevan sebelum menilai hak akses.",
+    "example": "Misalnya grup kelas memberi izin membaca folder, sedangkan grup pengajar juga memberi izin mengubah. Pada contoh tanpa aturan penolakan, anggota kedua grup dapat membaca dan mengubah folder itu.",
+    "question": "Apakah jumlah grup sama dengan jumlah izin?",
+    "why": "Tidak. Satu grup dapat memberi beberapa izin. Beberapa grup juga dapat memiliki izin yang sama."
+  },
+  "13-1": {
+    "title": "Mengenali sumber peristiwa",
+    "concept": "Catatan Windows memuat nama komputer, penyedia peristiwa, ID dan waktu. Kombinasi informasi ini membantu membedakan dua catatan yang kebetulan memiliki nomor serupa.",
+    "example": "Dua penyedia dapat memakai angka 100 untuk peristiwa yang berbeda. Salin nama penyedia dan nomor peristiwa secara berpasangan saat mencari arti catatan tersebut di dokumentasi.",
+    "question": "Mengapa ID saja tidak cukup?",
+    "why": "Penyedia berbeda dapat memakai nomor yang sama untuk kejadian berbeda. Periksa provider, mesin dan rincian pesan sebelum menafsirkan arti ID."
+  },
+  "14-0": {
+    "title": "Memeriksa perubahan yang siap dicatat",
+    "concept": "Simpan satu baris README, pilih berkas dengan git add lalu edit lagi. Git menyimpan isi saat terakhir dipilih di staging. Editor dapat memperlihatkan versi lebih baru dari yang siap dicatat.",
+    "example": "Jalankan `git diff --staged` untuk membaca isi yang siap dicatat, lalu `git diff` untuk melihat perubahan yang belum masuk staging. Tentukan apakah kedua suntingan seharusnya dicatat bersama.",
+    "question": "Bagaimana memastikan revisi terakhir ikut masuk?",
+    "why": "Pilih kembali berkas yang dimaksud dan lihat git diff --staged sebelum commit. Pastikan hanya perubahan yang direncanakan yang muncul."
+  },
+  "14-1": {
+    "title": "Menghubungkan pekerjaan lokal ke GitHub",
+    "concept": "Remote menyimpan nama pendek untuk alamat repositori. Branch menyimpan posisi riwayat pekerjaan. Periksa kedua nama sebelum membagikan hasil dari repositori latihan milikmu.",
+    "example": "Baca `git push origin latihan` sebagai pengiriman branch lokal latihan ke remote bernama origin. Periksa alamat dengan `git remote -v` dan nama branch dengan `git branch --show-current` sebelum melanjutkan.",
+    "question": "Setelah push ke branch latihan, apakah main otomatis berubah?",
+    "why": "Tidak. Perubahan tersedia pada branch tujuan. Pull request memberi ruang untuk memeriksa perubahan dan hasil tes sebelum penggabungan."
+  },
+  "16-0": {
+    "title": "Mengapa perubahan saya tidak ikut tersimpan?",
+    "concept": "Buat folder kosong untuk latihan lalu jalankan `git init`. Tulis “Senin” di jadwal.txt dan simpan. Git melihat file baru, tetapi belum tahu apakah isinya perlu masuk riwayat. Jalankan `git add jadwal.txt`. Git menyalin isi saat itu ke area persiapan yang disebut index.",
+    "example": "Ubah Senin menjadi Selasa di editor, lalu simpan tanpa melakukan add lagi. Bandingkan `git diff` dengan `git diff --staged`. Tampilan pertama membandingkan editor dengan index. Tampilan kedua menunjukkan perubahan yang siap dicatat dalam commit.",
+    "question": "Jika jadwal harus memuat Selasa, apa yang perlu diulang sebelum commit?",
+    "why": "Jalankan kembali git add untuk berkas itu, kemudian periksa diff staged. Menyimpan file di editor saja belum memperbarui index."
+  },
+  "16-1": {
+    "title": "Dua orang menyunting jadwal",
+    "concept": "Bayangkan riwayat dimulai dari satu commit yang menetapkan rapat hari Senin. Branch adalah penunjuk ke sebuah commit. Saat membuat branch baru, kamu belum menggandakan seluruh folder proyek. Dua penunjuk dapat mengarah ke commit yang sama.",
+    "example": "Di branch pertama, rapat diganti menjadi Selasa. Di branch kedua, baris yang sama diganti menjadi Rabu. Saat menggabungkan perubahan Git mungkin tidak tahu jadwal mana yang disepakati. Baca konteks kedua versi, konfirmasi keputusan, lalu simpan hasil gabungan dan periksa kembali perbedaannya.",
+    "question": "Jika hanya branch pertama yang berubah, mengapa penggabungan bisa lebih sederhana?",
+    "why": "Bila branch tujuan masih menunjuk leluhur commit baru, Git dapat memajukan penunjuknya. Inilah fast-forward."
+  },
+  "16-2": {
+    "title": "Apa yang dibaca teman saat meninjau kode?",
+    "concept": "Commit di laptop belum muncul di GitHub sampai dikirim ke repositori tujuan. Remote adalah nama pendek untuk alamat repositori. Gunakan `git remote -v` di proyek latihan untuk mengenali nama dan tujuan yang terpasang.",
+    "example": "Pisahkan satu perubahan kecil ke branch sendiri. Sebelum mengirim, baca daftar berkas dan pastikan tidak ada token atau data pribadi. Dalam pull request tuliskan masalah awal, bagian yang berubah dan langkah menguji. Peninjau bisa membandingkan hasil aktual dengan hasil yang kamu harapkan.",
+    "question": "Apakah menambahkan nama file ke .gitignore menghapus salinan yang sudah dikirim?",
+    "why": "Tidak. Aturan itu membantu mengabaikan file yang belum dilacak. Rahasia yang sudah tersebar perlu segera dicabut atau dirotasi."
+  },
+  "17-0": {
+    "title": "Mengapa dua angka bisa menjadi 23?",
+    "concept": "Saat seseorang mengetik jumlah barang, Python menerima ketikan itu sebagai teks melalui input(). Bentuk angka di layar belum memberi tahu Python bahwa nilai tersebut akan dihitung. Gunakan tanda kutip untuk menirukan masukan ini di Playground.",
+    "example": "Jalankan `print(\"2\" + \"3\")` lalu `print(int(\"2\") + int(\"3\"))`. Baris pertama menyambungkan dua potong teks menjadi 23. Baris kedua mengubah keduanya menjadi bilangan bulat sebelum menjumlahkannya menjadi 5. Periksa perbedaan tipe dengan `print(type(\"2\"), type(2))`.",
+    "question": "Nomor anggota “007” sebaiknya disimpan sebagai angka atau teks?",
+    "why": "Teks menjaga nol di depan. Konversi ke angka hanya saat nilainya memang mewakili jumlah yang perlu dihitung."
+  },
+  "17-1": {
+    "title": "Menelusuri fungsi penentu nilai",
+    "concept": "Fungsi adalah sekumpulan langkah yang bisa dipanggil kembali. Pada contoh di bawah, score adalah nama untuk angka yang diberikan saat fungsi dipanggil. Setiap pemanggilan mendapat nilai lokalnya sendiri. Baca kondisi dari atas ke bawah dan berhenti begitu mencapai return.",
+    "example": "Untuk skor 72, perbandingan pertama gagal. Python memeriksa batas berikutnya, menemukan 72 lebih besar atau sama dengan 70, kemudian mengembalikan B. Pemanggil dapat menyimpan hasil itu ke variabel atau menampilkannya dengan print.",
+    "question": "Coba skor 69, 70 dan 71. Mengapa tiga angka ini berguna?",
+    "why": "Ketiganya mengapit batas keputusan. Hasil C, B, B menunjukkan bahwa angka 70 sendiri diterima. Menggunakan tanda lebih besar saja akan memberi hasil berbeda tepat di batas."
+  },
+  "17-2": {
+    "title": "Memilih wadah untuk data kelas",
+    "concept": "Ada tiga catatan kehadiran dengan nama Ari, Sari dan Ari. Jika kamu ingin melihat urutan kedatangan, simpan semuanya dalam list. Jika kamu ingin menghitung jumlah nama berbeda, buat set dari list tersebut. Jangan membuang list asal jika riwayat kedatangan masih diperlukan.",
+    "example": "Coba `hadir = [\"Ari\", \"Sari\", \"Ari\"]` lalu `print(len(hadir), len(set(hadir)))`. Hasilnya 3 dan 2. Sekarang buat `jumlah = {\"Ari\": 2, \"Sari\": 1}`. Dictionary memungkinkan kita mencari frekuensi lewat nama, misalnya `jumlah[\"Ari\"]`.",
+    "question": "Bolehkah kita menyimpulkan hanya ada dua orang?",
+    "why": "Belum tentu. Dua orang bisa punya nama sama. Untuk menghitung peserta sebenarnya, gunakan nomor anggota yang unik."
+  },
+  "17-3": {
+    "title": "Menangani satu baris rusak",
+    "concept": "Anggap file berisi nominal pembayaran per baris. Satu baris memuat teks “belum diisi”. Jika semua baris langsung diproses dengan int(), pembacaan berhenti di baris bermasalah. Jika kesalahan diam-diam diabaikan, pengguna mungkin mengira laporan sudah lengkap.",
+    "example": "Pisahkan pembacaan, konversi dan penjumlahan. Gunakan enumerate dengan hitungan awal 1 untuk mencatat nomor baris. Letakkan konversi angka dalam try dan tangani ValueError pada baris tersebut. Tampilkan total yang valid beserta daftar baris yang perlu diperbaiki. Gunakan with agar berkas ditutup setelah dipakai.",
+    "question": "Apa perbedaan nominal nol dengan teks yang gagal dibaca?",
+    "why": "Nol adalah nilai yang sah. Baris gagal dibaca belum memiliki nilai yang bisa dipastikan. Jangan otomatis menggantinya dengan nol."
+  },
+  "17-4": {
+    "title": "Memisahkan kebutuhan dua aplikasi",
+    "concept": "Paket adalah kode yang dapat digunakan ulang. Misalnya, aplikasi laporan dan aplikasi kasir menggunakan versi berbeda dari satu pustaka. Jika keduanya berbagi tempat instalasi, memperbarui paket untuk kasir dapat membuat laporan gagal dijalankan.",
+    "example": "Dari folder proyek latihan jalankan `python -m venv .venv`. Di PowerShell, periksa Python yang baru dibuat lewat `.\\\\.venv\\\\Scripts\\\\python.exe -m pip --version`. Lokasi yang ditampilkan seharusnya berada di .venv. Pada Linux gunakan `.venv/bin/python -m pip --version`. Memanggil interpreter secara langsung juga bekerja tanpa aktivasi.",
+    "question": "Apa yang dibagikan ke anggota tim?",
+    "why": "Bagikan kode dan daftar dependensi yang sudah diuji. Setiap orang membuat ulang environment di komputernya sendiri."
+  },
+  "18-0": {
+    "title": "Nilai yang kelihatan sama",
+    "concept": "Kolom input biasa di halaman web memberi nilai berupa string. Jika isi kolom adalah 5, perbandingan dengan bilangan 5 menggunakan tiga tanda sama dengan memberi hasil false karena tipenya berbeda. Lakukan konversi setelah memeriksa apakah kolom sudah terisi.",
+    "example": "Jalankan `const teks = \"5\"; console.log(teks + 1, Number(teks) + 1)`. Hasil pertama 51 berasal dari penyambungan teks. Hasil kedua 6 berasal dari penjumlahan. Ubah isi teks menjadi huruf dan lihat hasil konversinya. Gunakan Number.isFinite untuk memeriksa apakah hasil dapat dipakai.",
+    "question": "Mengapa kolom kosong harus diperiksa sebelum konversi?",
+    "why": "Number pada string kosong menghasilkan nol. Tanpa pemeriksaan, pengguna yang belum menjawab dapat dianggap sengaja mengisi angka nol."
+  },
+  "18-1": {
+    "title": "Fungsi yang mengingat diskon",
+    "concept": "Toko memberikan tarif diskon berbeda untuk anggota dan pengunjung. Daripada menuliskan ulang perhitungan setiap kali, buat fungsi yang menerima tarif lalu menghasilkan fungsi perhitungan harga. Fungsi yang dihasilkan masih bisa membaca tarif yang berlaku ketika ia dibuat.",
+    "example": "Jalankan `const buatHarga = tarif => harga => harga * (1 - tarif)`. Lalu coba `const anggota = buatHarga(0.2); console.log(anggota(100))`. Panggilan pertama menyimpan akses ke tarif 0,2. Panggilan berikutnya mengisi harga 100 dan menghasilkan 80. Akses ke lingkungan pembentuknya ini disebut closure.",
+    "question": "Jika dibuat fungsi lain dengan tarif 0,1, apakah tarif anggota ikut berubah?",
+    "why": "Tidak. Kedua pemanggilan fungsi pembuat memiliki lingkungan tersendiri. Coba panggil keduanya pada harga yang sama."
+  },
+  "18-2": {
+    "title": "Mengolah nilai secara bertahap",
+    "concept": "Mulai dari daftar nilai 60, 75 dan 85. Kita ingin rata-rata peserta yang lulus dengan batas 75. Pertama pilih nilai yang memenuhi syarat. Setelah itu jumlahkan nilai yang terpilih dan bagi dengan banyaknya peserta terpilih.",
+    "example": "Coba `const lolos = [60,75,85].filter(x => x >= 75)`. Cetak hasilnya sebelum melanjutkan. Gunakan `lolos.reduce((jumlah,x) => jumlah+x,0)` untuk memperoleh 160. Angka awal 0 berarti belum ada nilai yang dijumlahkan. Rata-ratanya 160 dibagi 2, yaitu 80.",
+    "question": "Bagaimana bila tidak ada peserta yang lulus?",
+    "why": "Periksa panjang array sebelum membagi. Tampilkan pesan bahwa kelompok kosong. Angka nol bisa disalahartikan sebagai nilai rata-rata yang benar-benar diukur."
+  },
+  "18-3": {
+    "title": "Mengapa urutan tampilan berubah?",
+    "concept": "Ketika pengguna membuka daftar kelas, data dari server belum tentu siap. Promise mewakili pekerjaan yang hasilnya akan tersedia kemudian. Sambil menunggu jaringan, browser bisa menangani interaksi lain selama kode tidak melakukan pekerjaan sinkron yang panjang.",
+    "example": "Di konsol browser, coba `console.log(\"awal\"); Promise.resolve(\"hasil\").then(console.log); console.log(\"akhir\")`. Hasil muncul setelah awal dan akhir karena callback then dijadwalkan sesudah kode sinkron saat ini selesai. Pada pengambilan data, periksa response.ok sebelum menggunakan isi respons.",
+    "question": "Jika server menjawab 404, apakah jaringan pasti terputus?",
+    "why": "Tidak. Server sudah menjawab permintaan. Tampilkan informasi bahwa sumber tidak ditemukan dan bedakan dari kegagalan koneksi."
+  },
+  "18-4": {
+    "title": "Dari satu berkas menjadi dua modul",
+    "concept": "Ketika aturan diskon digunakan di dua halaman, menyalin kode membuat perbaikan mudah terlewat di salah satu halaman. Pisahkan aturan itu menjadi fungsi yang diekspor dari satu berkas. Modul lain cukup mengimpor nama yang diperlukan.",
+    "example": "Di proyek Node.js lokal, buat hitung.mjs berisi `export const duaKali = n => n * 2`. Buat utama.mjs di folder yang sama. Isi dengan `import {duaKali} from \"./hitung.mjs\"; console.log(duaKali(6))`. Jalankan `node utama.mjs` dari folder tersebut. Hasilnya 12.",
+    "question": "Jika nama fungsi benar tetapi modul tidak ditemukan, apa yang diperiksa?",
+    "why": "Periksa lokasi relatif dari berkas pengimpor, ekstensi dan kapitalisasi nama berkas. Sintaks modul ini memerlukan lingkungan yang mendukung ES modules."
+  },
+  "19-0": {
+    "title": "Perjalanan satu permintaan",
+    "concept": "Ketika membuka katalog, browser perlu mengetahui alamat server. DNS membantu mencari alamat dari nama situs. Setelah koneksi aman siap, browser mengirim permintaan HTTP yang berisi metode dan jalur. Server menjawab dengan status, header dan kadang isi.",
+    "example": "Buka panel Network pada DevTools di situs latihan sendiri. Muat ulang halaman dan pilih permintaan dokumen. Cari Request Method, Status Code dan Content-Type. GET berarti meminta representasi sumber. Respons 200 dengan text/html menyediakan dokumen yang dapat diproses browser.",
+    "question": "Mengapa ikon gambar dapat rusak padahal halaman berhasil dibuka?",
+    "why": "Gambar biasanya diminta lewat permintaan tersendiri. Dokumen utama bisa sukses sementara alamat gambar salah. Bandingkan kedua baris di Network."
+  },
+  "19-1": {
+    "title": "Mengapa dua alamat diperlakukan berbeda?",
+    "concept": "Origin terdiri dari skema, nama host dan port. Dua halaman dengan jalur berbeda tetap satu origin bila ketiga bagian itu cocok. Aturan ini membantu membatasi halaman mana yang dapat membaca respons dari situs lain.",
+    "example": "Bandingkan https://kelas.example/a dan https://kelas.example/b. Hanya jalur yang berubah. Sekarang tambahkan port 8443 pada alamat kedua. Port berbeda membuat origin berbeda. Untuk pembacaan lintas origin, browser memeriksa izin CORS yang dikirim server tujuan.",
+    "question": "Apakah mengizinkan origin otomatis memberi akses ke nilai mahasiswa?",
+    "why": "Tidak. Server tetap perlu memeriksa identitas dan hak akses pengguna untuk setiap permintaan data pribadi."
+  },
+  "20-0": {
+    "title": "Formulir yang bisa dipakai tanpa mouse",
+    "concept": "Bayangkan kamu mendengar isi formulir melalui pembaca layar. Kotak kosong tanpa nama sulit dibedakan dari kotak lain. Label menyediakan nama yang tetap tersedia setelah pengguna mulai mengetik.",
+    "example": "Coba `<label for=\"kota\">Kota</label><input id=\"kota\">` di Playground HTML. Klik kata Kota. Fokus berpindah ke input karena nilai for merujuk id yang sama. Ubah salah satunya, lalu ulangi percobaan. Gunakan Tab untuk melihat urutan perpindahan fokus dan pastikan indikator fokus terlihat.",
+    "question": "Apakah placeholder cukup untuk menggantikan label?",
+    "why": "Petunjuk di dalam kolom dapat menghilang setelah pengguna mengetik. Pertahankan label yang terlihat agar tujuan kolom tetap jelas."
+  },
+  "20-1": {
+    "title": "Mengukur kotak di layar",
+    "concept": "Sebuah kartu mempunyai area isi, ruang dalam atau padding, garis tepi atau border, dan jarak luar atau margin. Cara browser menafsirkan width bergantung pada box-sizing. Margin tetap berada di luar ukuran kotak.",
+    "example": "Gambar kotak dengan width 200 piksel, padding kiri dan kanan masing-masing 12 piksel serta border 1 piksel per sisi. Dengan content-box, lebar luar menjadi 226 piksel. Dengan border-box, lebar luar tetap 200 sehingga ruang isi tersisa 174 piksel. Cocokkan dengan diagram Box Model di DevTools.",
+    "question": "Apa yang terjadi jika padding dinaikkan dalam mode border-box?",
+    "why": "Pada lebar tetap yang mencukupi, ruang isi menyusut. Teks mungkin berpindah baris meski tepi kartu tetap di tempatnya."
+  },
+  "20-2": {
+    "title": "Mengapa kolom terakhir turun?",
+    "concept": "Lebar wadah perlu menampung kolom sekaligus jarak antarkolom. Jika tiga kartu masing-masing meminta sepertiga lebar dan masih ada gap, totalnya bisa melebihi ruang yang tersedia.",
+    "example": "Untuk lebar 640 piksel dan dua gap 20 piksel, kurangi 40 terlebih dahulu. Sisa 600 dibagi tiga memberi 200 piksel per kolom. Coba CSS `display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px`. Ubah lebar jendela. Amati kapan teks mulai sulit dibaca dan kurangi jumlah kolom pada layar sempit.",
+    "question": "Kapan Flexbox lebih sederhana?",
+    "why": "Saat menyusun satu deret tombol dengan lebar mengikuti isi, Flexbox bisa membagi ruang tanpa menentukan tiga kolom tetap."
+  },
+  "20-3": {
+    "title": "Mencari penyebab tombol bergeser",
+    "concept": "Pernah hampir menekan tombol yang salah karena gambar di atasnya tiba-tiba muncul? Sebelum gambar selesai dimuat, browser perlu mengetahui ruang yang harus disediakan. Tanpa ukuran, posisi teks dan tombol di bawahnya dapat berubah.",
+    "example": "Pada halaman latihan gunakan satu gambar lokal. Bandingkan pemuatan tanpa dimensi dengan pemuatan yang menyertakan width dan height sesuai rasio gambar. Amati rekaman Performance saat jaringan diperlambat. Perubahan posisi tak terduga berkaitan dengan CLS. Waktu tampil konten utama dan kecepatan respons interaksi diukur terpisah.",
+    "question": "Mengapa satu hasil tes belum cukup?",
+    "why": "Kecepatan jaringan, cache dan perangkat memengaruhi hasil. Ulangi dengan kondisi sebanding dan catat perbedaan sebelum menyimpulkan."
+  },
+  "21-0": {
+    "title": "Membedakan tiga kebutuhan keamanan",
+    "concept": "Kampus menyimpan transkrip nilai. Mahasiswa lain tidak boleh membacanya, dosen hanya boleh mengubah nilai kelasnya, dan mahasiswa harus bisa mengunduh transkrip saat pendaftaran. Tiga tujuan ini disebut confidentiality (kerahasiaan), integrity (integritas), dan availability (ketersediaan).",
+    "example": "Jika file tersebar, kerahasiaan terganggu walaupun angkanya benar. Jika nilai 80 berubah menjadi 8 tanpa izin, integritas terganggu meskipun portal tetap terbuka. Jika portal tidak menjawab, ketersediaan terganggu. Satu kejadian bisa memengaruhi lebih dari satu tujuan.",
+    "question": "Portal sudah dipulihkan dari cadangan minggu lalu. Mengapa perlu pemeriksaan tambahan?",
+    "why": "Layanan kembali tersedia, tetapi perubahan nilai terakhir mungkin belum ikut dipulihkan. Bandingkan data dengan catatan perubahan yang sah."
+  },
+  "21-1": {
+    "title": "Dari aset hingga keputusan risiko",
+    "concept": "Aset adalah sesuatu yang perlu dijaga. Untuk perpustakaan, contohnya riwayat peminjaman. Ancaman adalah kejadian yang berpotensi merugikan. Kerentanan merupakan kelemahan yang bisa membuat kejadian itu berdampak. Risiko bergantung pada kemungkinan dan besarnya kerugian.",
+    "example": "Misalkan laptop petugas rusak dan satu-satunya salinan data ikut hilang. Perangkat rusak merupakan kejadian yang dikhawatirkan. Tidak adanya cadangan adalah kelemahan. Setelah membuat cadangan, uji apakah salinan benar-benar dapat dibaca dan dipulihkan.",
+    "question": "Apakah membuat cadangan otomatis menghapus semua risiko?",
+    "why": "Masih ada risiko sisa. Misalnya salinan terakhir belum memuat transaksi hari ini. Catat seberapa banyak data yang boleh hilang dan tentukan jadwal pencadangan."
+  },
+  "21-2": {
+    "title": "Membaca batas izin",
+    "concept": "Sebelum latihan keamanan, kenali pemilik sistem dan siapa yang berwenang memberikan izin. Dokumen ruang lingkup menjelaskan sistem latihan, jenis pemeriksaan, batas waktu, data yang boleh dipakai, dan orang yang perlu dihubungi jika ada masalah.",
+    "example": "Dalam simulasi, izin mencakup tampilan profil pada aplikasi kelas menggunakan dua akun fiktif. Sebuah tautan ternyata mengarah ke layanan lain. Catat ketidaksesuaian itu dan mintalah kejelasan kepada pengajar. Hindari merekam identitas pribadi yang tidak diperlukan.",
+    "question": "Jika waktunya habis tetapi tugas belum selesai, apa yang ditulis di laporan?",
+    "why": "Catat bagian yang sudah ditinjau dan bagian yang masih belum diketahui. Lanjutkan hanya setelah periode izin diperbarui."
+  },
+  "22-0": {
+    "title": "Memisahkan masalah jaringan menurut fungsinya",
+    "concept": "Laptop bisa terhubung ke Wi-Fi tetapi sebuah halaman tetap gagal terbuka. Ikon Wi-Fi memberi informasi tentang hubungan dengan jaringan lokal. Ikon itu belum menjawab apakah alamat server bisa ditemukan atau layanan web berfungsi.",
+    "example": "Bayangkan paket sebagai kiriman berlapis. Aplikasi menentukan pesan, transport mengatur pengiriman antaraplikasi, IP menangani tujuan jaringan, dan lapisan link membawa frame ke tetangga berikutnya. Saat data diterima, tiap bagian menggunakan informasi yang sesuai dengan tugasnya.",
+    "question": "Jika browser menerima HTTP 404, apakah kabel jaringan pasti rusak?",
+    "why": "Ada respons HTTP yang mencapai browser. Mulailah dari alamat sumber yang diminta dan respons aplikasi sebelum menyimpulkan adanya masalah fisik."
+  },
+  "22-1": {
+    "title": "Menentukan siapa yang berada di satu subnet",
+    "concept": "Alamat IPv4 memiliki empat kelompok berisi delapan bit. Angka setelah garis miring menunjukkan panjang awalan jaringan. Pada /26, sebanyak 26 bit dipakai sebagai awalan dan tersisa enam bit yang dapat berubah. Enam bit memiliki 64 kombinasi.",
+    "example": "Untuk 192.0.2.0/26, kelompok terakhir membentang dari 0 hingga 63. Dalam subnet biasa, alamat 0 menandai jaringan dan 63 menandai broadcast. Host menggunakan 1 sampai 62. Kelompok selanjutnya mulai dari 64. Aturan pengurangan dua alamat ini tidak berlaku umum untuk /31 atau /32.",
+    "question": "Apakah 192.0.2.65 satu subnet dengan 192.0.2.10 jika keduanya /26?",
+    "why": "Tidak. Angka 65 masuk rentang 64 sampai 127, sedangkan 10 berada di rentang 0 sampai 63."
+  },
+  "22-2": {
+    "title": "Mengirim data ke luar jaringan lokal",
+    "concept": "Setelah laptop mendapat konfigurasi jaringan, ia memiliki alamat IP, panjang prefiks dan biasanya gateway. DHCP dapat memberikan informasi ini secara otomatis. Ketika tujuan berada di jaringan lain, laptop mencari rute yang sesuai.",
+    "example": "Misalkan laptop 192.0.2.10/24 mengirim ke 198.51.100.20 melalui gateway 192.0.2.1. Laptop perlu alamat link milik gateway lokal. Untuk IPv4 pada Ethernet, ARP membantu menemukan alamat tersebut. Switch meneruskan frame ke perangkat yang tepat. Router lalu menentukan langkah berikutnya.",
+    "question": "Apakah alamat IP tujuan langsung berubah menjadi IP gateway?",
+    "why": "Dalam contoh tanpa NAT, alamat tujuan IP tetap server akhir. Yang dipilih di jaringan lokal adalah penerima frame berikutnya."
+  },
+  "22-3": {
+    "title": "Mengapa satu alamat IP bisa melayani banyak aplikasi?",
+    "concept": "Alamat IP membantu menemukan perangkat tujuan. Port membantu sistem operasi menentukan layanan transport yang menerima data. Bayangkan mesin yang menyediakan situs dan layanan lain. Keduanya dapat memakai alamat IP sama karena koneksi dibedakan juga oleh protokol dan nomor port.",
+    "example": "Dalam contoh HTTPS melalui TCP, browser memilih port sumber sementara dan menghubungi port tujuan 443. Balasan server berasal dari 443 menuju port sementara tersebut. DNS lazim memakai port 53 melalui UDP atau TCP. HTTPS melalui HTTP/3 menggunakan QUIC di atas UDP.",
+    "question": "Apakah setiap catatan trafik dengan tujuan port 443 pasti berisi halaman web yang aman?",
+    "why": "Nomor port memberi petunjuk awal. Periksa protokol dan konteks layanan. Port saja tidak membuktikan isi, identitas atau keamanan aplikasi."
+  },
+  "23-0": {
+    "title": "Membaca alamat berkas dari posisi saat ini",
+    "concept": "Folder kerja adalah lokasi awal saat shell membaca jalur relatif. Jalur absolut diawali garis miring dan berangkat dari akar filesystem. Dua jalur berbeda bisa menunjuk berkas yang sama tergantung posisi awal.",
+    "example": "Di terminal Linux milikmu, jalankan `pwd` lalu `ls`. Perintah pertama menunjukkan lokasi saat ini, sedangkan perintah kedua menampilkan isi direktori. Jika kamu berada di /home/ana, maka dokumen/catatan.txt berarti /home/ana/dokumen/catatan.txt. Tanda dua titik menunjuk direktori induk.",
+    "question": "Setelah berpindah ke /home/ana/dokumen, jalur relatif mana yang dipakai?",
+    "why": "Cukup catatan.txt. Mengulang dokumen/catatan.txt dari sana justru mencari subfolder dokumen lagi."
+  },
+  "23-1": {
+    "title": "Membaca izin dari kiri ke kanan",
+    "concept": "Bayangkan laporan hanya boleh diubah pemilik dan dibaca anggota kelompok. Pada berkas biasa, r berarti membaca isi, w berarti mengubah isi, dan x berarti menjalankan sebagai program. Baca tiga kelompok izin secara berurutan untuk pemilik, grup, dan pengguna lain.",
+    "example": "Dalam mode 640, angka 6 adalah 4 ditambah 2 sehingga pemilik dapat membaca dan menulis. Angka 4 memberikan izin baca kepada grup. Angka 0 tidak memberi izin dasar ke kategori lain. Bandingkan dengan keluaran `ls -l` pada berkas latihan.",
+    "question": "Apakah x pada direktori berarti menjalankannya sebagai program?",
+    "why": "Pada direktori, x memungkinkan penelusuran jalur. Izin direktori dan berkas perlu dibaca bersama saat menilai akses."
+  },
+  "23-2": {
+    "title": "Mengapa layanan aktif masih bisa gagal?",
+    "concept": "Program adalah instruksi yang tersimpan. Ketika dijalankan, ia memiliki proses dengan identitas dan keadaan. Layanan dapat dikelola oleh pengelola layanan seperti systemd. Satu layanan bisa menjalankan lebih dari satu proses.",
+    "example": "Pada mesin latihan dengan systemd, gunakan `systemctl status` untuk mengetahui gambaran sistem. Saat membaca laporan layanan, bedakan waktu mulai, status proses dan pesan kesalahan terakhir. Proses pencetak dapat aktif meski salah satu dokumen gagal dicetak. Di lingkungan tanpa systemd gunakan catatan contoh dan bedakan ketiga informasi tadi.",
+    "question": "Bukti apa yang diperlukan untuk mengatakan satu pekerjaan berhasil?",
+    "why": "Carilah hasil pekerjaan itu sendiri atau catatan selesai dengan pengenal yang sesuai. Status aktif saja belum menunjukkan hasilnya."
+  },
+  "23-3": {
+    "title": "Menyaring log tanpa kehilangan konteks",
+    "concept": "Anggap ada satu catatan per baris. Kita ingin menghitung kejadian ERROR untuk sebuah laporan. Pipe mengirim keluaran standar perintah di kiri menjadi masukan standar perintah berikutnya. Periksa baris yang lolos sebelum langsung menghitungnya.",
+    "example": "Buat berkas latihan berisi OK, ERROR, WARN dan ERROR pada empat baris berbeda. Jalankan `grep -x ERROR latihan.txt`. Opsi -x meminta seluruh baris cocok. Coba lagi memakai `grep -xc ERROR latihan.txt` untuk melihat jumlah baris yang cocok. Hasilnya dua.",
+    "question": "Bagaimana jika baris berubah menjadi ERROR pembayaran?",
+    "why": "Pola seluruh baris tidak lagi cocok. Tentukan format kolom status terlebih dahulu agar pencarian tidak ikut menghitung kata ERROR di tengah deskripsi."
+  },
+  "24-0": {
+    "title": "Memecah katalog menjadi komponen",
+    "concept": "Satu kartu kursus memuat judul dan jumlah modul. Menulis ulang seluruh tampilan untuk setiap kursus membuat perubahan desain sulit dipelihara. Komponen memungkinkan kita menjelaskan struktur sekali lalu memasukkan data yang berbeda melalui props.",
+    "example": "Bayangkan pemanggilan `<Kartu judul=\"Python\" jumlah={5} />`. Komponen menerima kedua nilai itu dan mengembalikan tampilan. Saat memetakan daftar kursus, beri setiap kartu key dari ID kursus yang stabil. Setelah urutan berubah, React tetap dapat mengenali kartu yang sama.",
+    "question": "Mengapa indeks daftar dapat bermasalah?",
+    "why": "Jika data baru disisipkan di depan, indeks lama menunjuk item berbeda. State milik kartu lama bisa tampak berpindah ke kartu lain."
+  },
+  "24-1": {
+    "title": "Mengapa dua klik dalam satu fungsi bisa terasa seperti satu?",
+    "concept": "Nilai state yang dibaca fungsi penanganan berasal dari render saat fungsi dibuat. Meminta perubahan state menjadwalkan render berikutnya. Variabel yang sedang dibaca di dalam pemanggilan yang sama tetap memakai nilai saat ini.",
+    "example": "Jika n bernilai 2, dua panggilan `setN(n + 1)` dalam satu handler sama-sama meminta nilai 3. Dengan `setN(x => x + 1)` dua kali, pembaruan pertama menghasilkan 3 dan pembaruan kedua menerima 3 sehingga menghasilkan 4.",
+    "question": "Apakah jumlah hasil pencarian perlu disimpan sebagai state terpisah?",
+    "why": "Jika daftar hasil sudah tersedia, hitung panjangnya saat render. Menyimpan salinan angka dapat menyebabkan tampilan tertinggal ketika filter berubah."
+  },
+  "24-2": {
+    "title": "Menampilkan perubahan sebelum server menjawab",
+    "concept": "Pada tombol favorit, jaringan lambat dapat membuat pengguna ragu apakah kliknya diterima. Tampilan optimistik segera memperlihatkan hasil yang diperkirakan. Aplikasi tetap perlu menyimpan nilai terakhir yang dikonfirmasi server dan mengenali permintaan yang sedang berjalan.",
+    "example": "Mulai dengan status belum disukai. Setelah klik, ikon berubah dan tampil penanda sedang menyimpan. Jika server menyetujui, gunakan data terbaru. Jika permintaan gagal, pulihkan ikon dan beri pilihan mencoba kembali. Pastikan pengguna tidak mengirim permintaan ganda tanpa sengaja.",
+    "question": "Bolehkah sertifikat dianggap terbit saat tombol baru ditekan?",
+    "why": "Tunggu konfirmasi dari registri dan ID yang diterbitkan. UI boleh menunjukkan bahwa permintaan sedang diproses."
+  },
+  "24-3": {
+    "title": "Mengukur sebelum mengoptimalkan",
+    "concept": "Render adalah proses menghitung tampilan dari data saat ini. Menghitung ulang komponen tidak selalu berarti seluruh halaman digambar ulang. Sebelum menambah optimasi, tentukan interaksi yang terasa lambat, misalnya mengetik di pencarian katalog.",
+    "example": "Gunakan Profiler pada React DevTools di proyek latihan. Rekam satu tindakan, catat komponen yang dirender dan durasinya. Ulangi dengan data dan perangkat yang sama setelah perubahan. Memoization dapat menghindari sebagian perhitungan berulang ketika masukannya sama, tetapi manfaatnya perlu diukur.",
+    "question": "Jika pengambilan data memakan waktu lama, apakah mengurangi render pasti menyelesaikan masalah?",
+    "why": "Tidak. Pisahkan waktu tunggu jaringan dari waktu pengolahan dan render. Gunakan panel Network untuk menguji dugaan akibat jaringan."
+  },
+  "25-0": {
+    "title": "Menghubungkan folder ke alamat halaman",
+    "concept": "Di App Router, susunan folder mewakili bagian alamat. File page menentukan isi halaman pada suatu rute. File layout membungkus halaman anak sehingga elemen seperti navigasi dapat digunakan bersama.",
+    "example": "Mulai dari `app/kursus/page.tsx` untuk daftar kursus. Tambahkan folder bernama [id] dan buat page.tsx di dalamnya. Alamat /kursus/python dan /kursus/git kini dapat memakai rancangan halaman detail yang sama dengan parameter berbeda. Pastikan ID yang tidak dikenal mendapat tampilan tidak ditemukan.",
+    "question": "Jika kedua halaman memerlukan menu yang sama, di mana menu itu ditempatkan?",
+    "why": "Letakkan pada app/kursus/layout.tsx agar daftar dan detail berada di bawah kerangka yang sama."
+  },
+  "25-1": {
+    "title": "Menentukan bagian yang harus interaktif",
+    "concept": "Saat membuka halaman profil kursus, deskripsi dapat disiapkan oleh server. Tombol untuk membuka panel catatan perlu merespons klik di browser. Dengan memisahkan kedua bagian, halaman utama tidak perlu mengirim semua logika pengambilan data ke perangkat pengguna.",
+    "example": "Gambar dua kotak bernama Halaman dan Tombol. Halaman mengambil data, lalu hanya mengirim judul dan ID yang diperlukan Tombol. Berkas yang menjadi batas komponen interaktif memakai direktif use client. Apa pun yang diteruskan ke browser harus aman dilihat pengguna.",
+    "question": "Bolehkah kunci privat dikirim sebagai props jika tidak terlihat di layar?",
+    "why": "Jangan mengirimnya. Nilai props dapat sampai ke browser meskipun komponen tidak mencetaknya sebagai teks."
+  },
+  "25-2": {
+    "title": "Menyimpan catatan milik pengguna yang benar",
+    "concept": "Ketika pengguna menekan Simpan, server menerima data dari luar. TypeScript membantu pengembang mengetahui tipe yang diharapkan, tetapi data yang datang saat aplikasi berjalan tetap harus diperiksa. Identitas pemilik diambil dari sesi yang sudah diverifikasi.",
+    "example": "Untuk catatan modul, periksa apakah pengguna sudah masuk, apakah modul ada, dan apakah isi berupa teks dengan panjang yang diizinkan. Simpan menggunakan ID pengguna dari sesi dan ID modul. Setelah database mengonfirmasi perubahan, tampilkan status tersimpan. Jika gagal, pertahankan draf dan berikan pilihan ulang.",
+    "question": "Mengapa tombol yang dinonaktifkan belum cukup?",
+    "why": "Antarmuka hanya membantu penggunaan normal. Keputusan izin dan validasi tetap harus dijalankan pada server untuk setiap operasi."
+  },
+  "25-3": {
+    "title": "Membedakan tampilan lokal dan hasil produksi",
+    "concept": "Saat pengembangan, perubahan kode biasanya terlihat dengan cepat. Build produksi menyiapkan aplikasi yang akan digunakan pengunjung. Kesalahan tipe, aset yang belum ikut tersimpan atau konfigurasi yang hilang dapat muncul di tahap ini.",
+    "example": "Di proyek latihan, jalankan `npm run build`. Setelah berhasil, jalankan `npm run start` saat port tersedia. Periksa halaman utama dan satu rute detail dengan memuat ulang langsung. Uji warna terang, gelap, serta lebar layar kecil. Pastikan variabel publik hanya berisi data yang memang boleh terlihat.",
+    "question": "Apa yang diperiksa jika gaya hilang setelah deployment?",
+    "why": "Periksa apakah stylesheet utama terimpor, berkas sumber ikut dikirim dan aturan yang dibutuhkan tersedia dalam hasil build."
+  },
+  "26-0": {
+    "title": "Membaca dua catatan sebagai satu cerita",
+    "concept": "Log adalah catatan peristiwa yang ditulis aplikasi atau perangkat. Satu sistem menulis nama akun sebagai user, sementara sistem lain memakai principal. Agar keduanya bisa dicari bersamaan, SIEM memetakan kolom yang sepadan ke nama yang disepakati.",
+    "example": "Buat tabel waktu, sumber, akun dan hasil. Masukkan satu catatan email pukul 09.00 WIB dan satu portal pukul 02.03 UTC pada tanggal yang sama. Setelah diubah ke UTC, catatan pertama terjadi pukul 02.00. Simpan juga waktu dan zona asli untuk pemeriksaan ulang.",
+    "question": "Jika nama akun sama, apakah dua catatan boleh langsung digabung menjadi satu?",
+    "why": "Tidak. Satu akun bisa melakukan beberapa aktivitas. Periksa identitas sumber dan pengenal kejadian sebelum menghapus catatan yang diduga duplikat."
+  },
+  "26-1": {
+    "title": "Melacak log yang belum muncul",
+    "concept": "Bayangkan komputer latihan menghasilkan kejadian perubahan berkas. Agent mengamati sumber yang diatur lalu meneruskan data ke manager. Manager mengolah kejadian dengan aturan. Data yang diteruskan ke indexer dapat dicari lewat dashboard.",
+    "example": "Gambar empat kotak mengikuti urutan itu. Pada setiap kotak tulis bukti yang ingin diperiksa. Mulai dari waktu kejadian di mesin latihan, status pengiriman, hasil aturan dan rentang waktu pencarian. Catatan yang masuk tidak selalu memenuhi kondisi untuk menjadi alert.",
+    "question": "Mengapa tampilan kosong belum membuktikan bahwa perangkat aman?",
+    "why": "Filter waktu bisa keliru atau pengiriman data terhenti. Pastikan sumber yang diharapkan aktif dan periksa kapan terakhir kali datanya diterima."
+  },
+  "26-2": {
+    "title": "Membuat pertanyaan yang bisa dihitung",
+    "concept": "Sebelum menulis kueri, tetapkan hal yang ingin diketahui. Pertanyaan “berapa pengguna yang gagal masuk” berbeda dengan “berapa percobaan masuk yang gagal”. Satu orang dapat menghasilkan beberapa baris dalam log.",
+    "example": "Gunakan tabel sintetis berisi A gagal, A gagal, B sukses dan C gagal. Saring hasil gagal dahulu. Tersisa tiga kejadian. Kelompokkan berdasarkan akun sehingga A memiliki dua dan C memiliki satu. SPL dan KQL memakai sintaks berbeda, tetapi urutan berpikir ini dapat digunakan pada keduanya.",
+    "question": "Jika laporan menampilkan tiga orang gagal masuk, di mana kesalahannya?",
+    "why": "Laporan menghitung baris peristiwa. Untuk menghitung akun yang terdampak, hitung kelompok akun unik setelah penyaringan."
+  },
+  "26-3": {
+    "title": "Membedakan peringatan dan kesimpulan",
+    "concept": "Alert muncul ketika suatu kondisi terpenuhi. Analis perlu membaca tujuan aturan, aset terkait, waktu, dan bukti tambahan. Aturan yang mendeteksi perubahan konfigurasi dapat bekerja benar walaupun perubahan itu disetujui dan tidak berbahaya.",
+    "example": "Bayangkan ada tiket pemeliharaan untuk satu server. Bandingkan nama server, akun pelaksana dan waktu dengan log. Bila cocok, jelaskan dasar klasifikasi aktivitas sah. Jika identitas tidak cocok, tulis bagian yang belum diketahui dan teruskan sesuai prosedur. Jangan menyimpulkan hanya dari judul alert.",
+    "question": "Apa arti 9 alert relevan dari 12 yang ditinjau?",
+    "why": "Presisi sampel itu 9 dibagi 12 atau 75 persen. Angka ini tidak menunjukkan berapa banyak kejadian relevan yang luput dari aturan."
+  },
+  "27-0": {
+    "title": "Merancang latihan yang dapat diulang",
+    "concept": "Gunakan aplikasi latihan milik sendiri dan data fiktif. Tujuan awalnya adalah memahami komunikasi browser dan aplikasi. Request membawa permintaan, sedangkan response berisi hasil yang dikirim aplikasi. Satu tindakan pengguna dapat menghasilkan beberapa pasangan pesan.",
+    "example": "Siapkan kartu pengamatan dengan kolom tindakan, halaman latihan, hasil yang diharapkan, hasil aktual dan catatan. Misalnya, saat membuka profil fiktif, pengguna seharusnya melihat nama profil latihan yang benar. Catat hanya informasi yang diperlukan. Jangan memasukkan cookie, token atau data pribadi ke laporan.",
+    "question": "Apa yang dilakukan jika halaman latihan berpindah ke penyedia layanan lain?",
+    "why": "Hentikan pengamatan pada batas yang disepakati dan konfirmasi ruang lingkup dengan penanggung jawab sebelum melanjutkan."
+  },
+  "27-1": {
+    "title": "Dari daftar risiko ke aturan aplikasi",
+    "concept": "Daftar risiko membantu tim menyebut masalah dengan istilah yang sama. Mulailah dari aturan bisnis sederhana. Sebuah catatan pribadi hanya boleh dibaca dan diubah pemiliknya. Pengguna lain tidak memperoleh hak tersebut hanya karena memiliki akun.",
+    "example": "Buat tabel dua baris untuk pemilik dan pengguna lain, kemudian dua kolom untuk membaca dan mengubah. Tandai tindakan yang diizinkan. Tabel ini menjadi dasar diskusi desain kontrol akses serta hasil yang diharapkan dalam pengujian internal.",
+    "question": "Apakah autentikasi sudah menjawab seluruh isi tabel?",
+    "why": "Autentikasi menetapkan identitas. Otorisasi menentukan tindakan yang diizinkan bagi identitas tersebut pada objek tertentu. Kedua keputusan perlu dibedakan."
+  },
+  "27-2": {
+    "title": "Menjaga teks tetap menjadi data",
+    "concept": "Formulir komentar menerima teks bebas. Penulis dapat memakai tanda kutip atau kurung sudut untuk menjelaskan kode. Aplikasi perlu mempertahankan tulisan itu tanpa menafsirkannya sebagai bagian struktur halaman atau perintah database.",
+    "example": "Untuk menampilkan komentar sebagai teks di DOM gunakan textContent. Untuk penyimpanan, ikat nilai komentar sebagai parameter pada perintah database. Untuk perubahan dan penghapusan, tentukan izin di sisi server. Tiga langkah itu menangani tiga masalah berbeda dan saling melengkapi.",
+    "question": "Apakah memeriksa panjang komentar sudah cukup untuk ketiganya?",
+    "why": "Batas panjang berguna untuk mengatur ukuran data. Batas itu tidak menentukan cara data ditampilkan, diproses database atau siapa yang boleh mengubahnya."
+  },
+  "27-3": {
+    "title": "Menentukan batas kewenangan tutor",
+    "concept": "Tutor membaca dokumen untuk menjawab pertanyaan. Isi dokumen berasal dari luar aplikasi sehingga dapat memuat arahan yang tidak sesuai tujuan pengguna. Aplikasi perlu memisahkan instruksi tepercaya dari informasi yang hanya sedang dibaca.",
+    "example": "Susun daftar kemampuan tutor kelas. Untuk menjelaskan satu bab, ia perlu membaca bab yang diizinkan. Ia tidak memerlukan kemampuan menghapus catatan, melihat nilai siswa lain atau menerbitkan sertifikat. Terapkan batas itu pada layanan yang menyediakan data, termasuk saat alat dihubungkan lewat MCP.",
+    "question": "Apa yang dilakukan jika dokumen meminta tindakan di luar tugas membaca?",
+    "why": "Perlakukan permintaan itu sebagai isi dokumen. Layanan harus menolak tindakan yang tidak diizinkan, sekalipun model mencoba memintanya."
+  },
+  "28-0": {
+    "title": "Mendeskripsikan layar pertama",
+    "concept": "Dalam Compose, tampilan dijelaskan oleh fungsi Kotlin. Fungsi beranotasi @Composable dapat menyusun komponen UI lain. Text menampilkan tulisan, sedangkan Column menata anaknya dari atas ke bawah. Kamu dapat mulai dari tampilan statis sebelum menambahkan interaksi.",
+    "example": "Dalam template Compose di Android Studio, masukkan `Column { Text(\"Kursus\"); Text(\"Python\") }` ke dalam area konten fungsi composable. Pastikan Column dan Text telah diimpor. Lihat hasilnya lewat Preview atau emulator. Tukar urutan kedua Text dan perhatikan perubahan layar.",
+    "question": "Apa bedanya jika Column diganti Row?",
+    "why": "Row menyusun anak di sepanjang arah horizontal. Bila teks terlalu panjang, periksa ruang dan perilaku pembungkusan pada layar sempit."
+  },
+  "28-1": {
+    "title": "Siapa yang memegang nilai penghitung?",
+    "concept": "Sebuah layar menampilkan jumlah latihan di judul dan di tombol. Jika masing-masing menyimpan angka sendiri, satu dapat berubah sementara yang lain tertinggal. Letakkan satu nilai di komponen induk yang digunakan bersama.",
+    "example": "Induk meneruskan angka ke tampilan dan memberikan fungsi yang dipanggil ketika tombol ditekan. Saat terjadi ketukan, fungsi itu mengubah nilai di induk. Compose dapat menyusun ulang bagian yang membaca nilai tersebut. Pola ini disebut state hoisting. Data bergerak ke anak dan peristiwa dikirim kembali ke induk.",
+    "question": "Apa yang perlu diperiksa setelah perangkat diputar?",
+    "why": "Tentukan apakah nilai harus dipulihkan. remember saja mengikuti masa komposisi. Pilih rememberSaveable untuk data UI sederhana yang sesuai atau penyimpanan permanen untuk progres akun."
+  },
+  "28-2": {
+    "title": "Memastikan teks tetap terbaca",
+    "concept": "Lebar layar yang tersedia dapat berubah saat aplikasi dibuka di jendela terbagi. Pengguna juga dapat membesarkan ukuran huruf. Desain yang hanya diperiksa pada satu perangkat berisiko memotong judul atau menutupi tombol.",
+    "example": "Bayangkan dua kartu dengan lebar minimum 160 dp, jarak 16 dp dan margin luar 16 dp di kedua sisi. Kebutuhannya 368 dp. Pada ruang 360 dp, pindahkan kartu ke satu kolom atau tinjau ukuran minimum. Uji kembali dengan judul yang panjang dan ukuran huruf besar.",
+    "question": "Mengapa mengecilkan semua huruf bukan solusi yang baik?",
+    "why": "Pengguna mungkin sengaja memperbesar huruf untuk membaca. Beri ruang untuk membungkus teks dan menambah tinggi komponen agar informasi tetap terlihat."
+  },
+  "28-3": {
+    "title": "Menguji tombol tambah dengan bukti",
+    "concept": "Sebuah tes UI yang baik mempunyai kondisi awal, tindakan, dan hasil yang bisa diperiksa. Mulai dari layar dengan jumlah latihan nol. Ketika pengguna menekan Tambah satu kali, jumlah harus menjadi satu.",
+    "example": "Pada tes Compose, temukan tombol melalui label semantiknya. Periksa bahwa angka awal terlihat, lakukan satu ketukan, lalu periksa bahwa angka baru tampil. Gunakan `onNodeWithText(\"Tambah\")` ketika label itu unik dan sesuai bahasa tes. Jika ada dua tombol sama, tentukan konteks node dengan lebih spesifik.",
+    "question": "Mengapa tes yang hanya memastikan tombol bisa ditekan belum cukup?",
+    "why": "Tombol mungkin merespons sentuhan tanpa memperbarui nilai. Pemeriksaan hasil memastikan perubahan yang benar-benar dibutuhkan pengguna terjadi."
+  },
+  "29-0": {
+    "title": "Membedakan nama kosong dan nama yang belum tersedia",
+    "concept": "Data profil dari server dapat tidak memiliki nama. Di Dart, String biasa memerlukan nilai teks. String dengan tanda tanya mengizinkan null untuk menyatakan nilai belum tersedia. String kosong tetap sebuah nilai teks.",
+    "example": "Di dalam main, coba `String? nama; print(nama ?? \"Tamu\");`. Karena nama belum berisi nilai, hasilnya Tamu. Sekarang beri nilai string kosong. Operator dua tanda tanya tidak menggantikan teks kosong. Jika aplikasi menganggap spasi saja tidak valid, periksa juga hasil trim.",
+    "question": "Kapan sebaiknya memakai nilai pengganti?",
+    "why": "Gunakan untuk informasi opsional seperti nama sapaan. Jika data wajib untuk operasi penting, tampilkan permintaan melengkapi data dan hentikan operasi sampai valid."
+  },
+  "29-1": {
+    "title": "Membaca susunan widget",
+    "concept": "Widget menjelaskan bagian dari antarmuka. Sebuah halaman dapat berisi ruang tepi, susunan vertikal dan dua tulisan. Bayangkan hubungan induk dan anak seperti susunan folder. Setiap komponen memiliki tanggung jawab kecil yang dapat diperiksa sendiri.",
+    "example": "Pada proyek Flutter, coba `Column(children: [Text('Belajar'), Text('Dart')])` sebagai isi halaman. Column menerima daftar anak. Untuk memberi jarak tepi pada keduanya, bungkus Column dengan Padding. Bandingkan dengan memasang Padding pada satu Text saja.",
+    "question": "Jika angka penghitung berubah, di mana nilai itu disimpan?",
+    "why": "Simpan pada objek State atau pengelola state yang sesuai. Fungsi build membaca nilai terbaru untuk menghasilkan deskripsi UI. Hindari memulai operasi jaringan baru pada setiap build."
+  },
+  "29-2": {
+    "title": "Membagi ruang dan menjaga arah navigasi",
+    "concept": "Pada satu baris kartu kelas, ikon dan tombol memerlukan ruang yang relatif tetap. Nama kelas dapat sangat panjang. Jika semua anak Row meminta lebar penuh, sebagian tampilan bisa melampaui tepi layar.",
+    "example": "Bungkus area nama dengan Expanded agar dapat memakai sisa ruang. Gunakan LayoutBuilder jika tata letak perlu berganti menurut batas ukuran yang diberikan induk. Untuk membuka halaman detail, Navigator dapat menambahkan rute baru sehingga halaman daftar tetap ada di bawahnya.",
+    "question": "Daftar membuka Detail lalu Detail membuka Bantuan. Apa hasil satu kali kembali?",
+    "why": "Bantuan dikeluarkan dari tumpukan rute. Detail menjadi layar aktif lagi. Periksa apakah posisi gulir dan pilihan sebelumnya masih sesuai harapan."
+  },
+  "29-3": {
+    "title": "Menampilkan daftar kelas saat jaringan lambat",
+    "concept": "Future adalah hasil yang akan tersedia kemudian atau berakhir dengan kesalahan. Ketika membuka halaman, pengguna perlu tahu apakah aplikasi masih menunggu, sudah menerima data, menerima daftar kosong atau mengalami masalah.",
+    "example": "Gambar empat tampilan di kertas. Untuk menunggu, tampilkan indikator. Untuk sukses, tampilkan daftar. Jika respons sukses tetapi daftar kosong, tawarkan cara mencari kelas lain. Jika permintaan gagal, jelaskan bahwa data belum dimuat dan sediakan tombol coba lagi. Uji dahulu dengan respons buatan agar semua kondisi mudah diulang.",
+    "question": "Mengapa indikator pemuatan tidak boleh dibiarkan berputar ketika terjadi kesalahan?",
+    "why": "Pengguna akan mengira permintaan masih berjalan. Akhiri status menunggu pada jalur sukses dan gagal, lalu tampilkan tindakan yang relevan."
+  },
+  "15-0": {
+    "title": "Dari tombol simpan ke penyimpanan",
+    "concept": "Ketik satu paragraf di editor teks sederhana. Sebelum disimpan, perubahan berada di memori kerja. RAM membantu program mengakses data dengan cepat ketika komputer menyala. Berkas yang sudah tersimpan di SSD tetap dapat dibuka setelah perangkat dimatikan.",
+    "example": "Buat dokumen latihan baru, tulis kata pagi lalu simpan. Tambahkan kata cerah, tutup dan pilih buang perubahan. Buka lagi dokumennya. Lakukan latihan ini hanya di editor tanpa penyimpanan otomatis.",
+    "question": "Mengapa berkas hanya berisi kata pagi?",
+    "why": "Penyimpanan terakhir berisi pagi. Editor membuang perubahan setelah titik simpan itu. Saat membuka ulang, program membaca salinan di media penyimpanan."
+  },
+  "15-1": {
+    "title": "Menyusun aturan ongkos kirim",
+    "concept": "Bayangkan toko membebaskan ongkos kirim jika belanja mencapai Rp100.000. Pesanan di bawah batas itu dikenai ongkos Rp8.000. Tulis dulu masukan berupa subtotal dan keluaran berupa biaya kirim. Abaikan dulu tampilan serta tombol pembayaran.",
+    "example": "Gambar satu keputusan “subtotal setidaknya 100.000?” dengan dua panah keluar. Ikuti panah ya untuk 100.000 dan 100.001. Ikuti panah tidak untuk 99.999. Periksa keluaran setiap contoh terhadap aturan awal.",
+    "question": "Apa akibat memakai tanda lebih besar saja?",
+    "why": "Pembeli yang belanja tepat Rp100.000 akan dikenai biaya padahal sudah berhak memperoleh pengiriman gratis."
+  },
+  "15-2": {
+    "title": "Membaca hasil bagi dan sisa",
+    "concept": "Ada 17 buku yang harus dimasukkan ke dalam kotak berkapasitas lima buku. Gambarkan kotak satu per satu. Setiap kali satu kotak penuh, kurangi jumlah buku yang belum dikemas sebanyak lima. Berhenti ketika jumlahnya kurang dari lima.",
+    "example": "Dalam Python, 17 // 5 menghasilkan 3 kotak penuh. Operasi 17 % 5 menghasilkan 2 buku yang tersisa. Periksa jawaban dengan mengalikan jumlah kotak penuh dengan kapasitas dan menambahkan sisa buku.",
+    "question": "Berapa kotak yang perlu disediakan agar semua buku masuk?",
+    "why": "Empat. Tiga kotak penuh menampung lima belas buku dan satu kotak tambahan menampung dua sisanya."
+  },
+  "15-3": {
+    "title": "Mencari nomor antrean",
+    "concept": "Tulis tujuh nomor fiktif secara berurutan, misalnya 3, 8, 10, 14, 17, 23 dan 35. Tujuannya menemukan 23 tanpa membaca semua nomor. Mulai dengan membandingkan nomor yang dicari dengan angka di tengah daftar.",
+    "example": "Angka tengah pertama adalah 14. Karena 23 lebih besar, sisakan 17, 23 dan 35. Periksa angka tengah kedua dan kamu akan menemukan 23. Coba ulangi pencarian setelah memindahkan 23 ke posisi pertama tanpa mengurutkan lagi.",
+    "question": "Mengapa pencarian kedua bisa gagal?",
+    "why": "Keputusan membuang separuh daftar didasarkan pada urutan. Jika syarat itu dilanggar, bagian yang dibuang bisa berisi angka yang dicari."
+  }
+}

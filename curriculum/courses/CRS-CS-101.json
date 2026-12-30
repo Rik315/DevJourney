@@ -404,7 +404,7 @@
       },
       "exercise": {
         "id": "lab",
-        "prompt": "Jumlah bilangan genap dari 1 sampai 8 inklusif?",
+        "prompt": "Berapa hasil penjumlahan semua bilangan genap dari 1 sampai 8, termasuk 8?",
         "en": "Sum the even numbers from 1 through 8.",
         "options": []
       },

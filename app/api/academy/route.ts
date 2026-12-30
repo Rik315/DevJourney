@@ -1,8 +1,10 @@
+import {account} from '../../../lib/account'
 import {grade} from '../../../lib/academy-grade.mjs'
 export const dynamic='force-dynamic'
 export async function POST(req:Request){
  const respond=(status:number,body:unknown)=>Response.json(body,{status,headers:{'Cache-Control':'no-store','X-Robots-Tag':'noindex'}})
  try{
+  if(!await account(req))return respond(401,{error:'auth'})
   const origin=req.headers.get('origin')
   const host=req.headers.get('host')
   const sameOrigin=origin===new URL(req.url).origin||origin===process.env.DEVJOURNEY_ORIGIN||Boolean(origin&&host&&new URL(origin).host===host&&['http:','https:'].includes(new URL(origin).protocol))

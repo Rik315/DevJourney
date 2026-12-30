@@ -1,4 +1,5 @@
-import {test,expect,type Page} from '@playwright/test'
+import {test} from './signed'
+import {expect,type Page} from '@playwright/test'
 import keys from '../curriculum/answers.json'
 import c from '../curriculum/courses/CRS-CS-101.json'
 import web from '../curriculum/courses/CRS-WEB-101.json'
@@ -59,12 +60,13 @@ test('single catalog, search, filters, existing shell, old module URLs and stage
  await expect(page.locator('.cert strong')).toHaveText('Nama Kamu')
 })
 test('import same-profile records once, complete a new course and display it alongside existing awards',async({page})=>{
+ await page.request.post('http://127.0.0.1:54329/reset',{data:{name:'Rik',notes:{'0-0':'existing'},awards:{0:{date:'2026-01-01',who:'Rik',key:'LOCAL-0'}}}})
  const first=answerSet(keys['CRS-WEB-101'].M01)
  await page.addInitScript(({web,first})=>{
   if(localStorage.getItem('seeded'))return
   localStorage.setItem('seeded','1')
-  localStorage.setItem('dj:guest',JSON.stringify({name:'Rik',notes:{'0-0':'existing'},awards:{0:{date:'2026-01-01',who:'Rik',key:'LOCAL-0'}}}))
-  localStorage.setItem('dj:v21:guest:'+web.id,JSON.stringify({records:{[web.modules[0].id]:first},notes:{[web.modules[0].id]:'Imported'}}))
+
+  localStorage.setItem('dj:v21:mock:'+web.id,JSON.stringify({records:{[web.modules[0].id]:first},notes:{[web.modules[0].id]:'Imported'}}))
  },{web,first})
  await page.goto('/academy/'+web.id)
  await expect(page).toHaveURL(/\/path\/19$/)
@@ -101,14 +103,14 @@ test('import same-profile records once, complete a new course and display it alo
 })
 test('academy grading rejects cross-origin and malformed requests',async({request})=>{
  const data={course:c.id,section:c.modules[0].id,answers:{}}
- expect((await request.post('/api/academy',{headers:{Origin:'https://example.invalid'},data})).status()).toBe(403)
- expect((await request.post('/api/academy',{headers:{Origin:'http://127.0.0.1:3000'},data})).status()).toBe(400)
+ expect((await request.post('/api/academy',{headers:{Authorization:'Bearer verified-access',Origin:'https://example.invalid'},data})).status()).toBe(403)
+ expect((await request.post('/api/academy',{headers:{Authorization:'Bearer verified-access',Origin:'http://127.0.0.1:3000'},data})).status()).toBe(400)
 })
-test('all roadmaps, imported award and new courses use the shared navigation',async({page})=>{
+test('all roadmaps, imported award and new courses use the shared navigation',async({page,request})=>{
  const records=Object.fromEntries(web.modules.map((m,i)=>[m.id,answerSet(i?keys['CRS-WEB-101'].M02:keys['CRS-WEB-101'].M01)]))
  records.final=answerSet(keys['CRS-WEB-101'].final)
  await page.addInitScript(({id,records})=>{
-  localStorage.setItem('dj:v21:guest:'+id,JSON.stringify({name:'Rik',earned:'2026-12-29',records}))
+  localStorage.setItem('dj:v21:mock:'+id,JSON.stringify({name:'Rik',earned:'2026-12-29',records}))
   localStorage.setItem('dj:v21:another-account:CRS-CS-101',JSON.stringify({notes:{'MOD-CS-101-M01':'private'}}))
  },{id:web.id,records})
  await page.goto('/academy/'+web.id+'/certificate')
@@ -121,7 +123,11 @@ test('all roadmaps, imported award and new courses use the shared navigation',as
   const ids=careers.flatMap((c:any)=>c[3])
   return {coversAll:tracks.every((t:any)=>ids.includes(t.id)),total:tracks.flatMap((t:any)=>t.lessons).length,
    links:new Set([...document.querySelectorAll('.card')].map(a=>a.getAttribute('href'))).size,
-   private:localStorage.getItem('dj:guest')!.includes('private')}
+   cached:localStorage.getItem('dj:mock')!==null}
  })
- expect(stats).toEqual({coversAll:true,total:104,links:30,private:false})
+ expect(stats).toEqual({coversAll:true,total:104,links:30,cached:false})
+ const saved=await request.get('http://127.0.0.1:54329/rest/v1/journeys',{headers:{Authorization:'Bearer verified-access'}})
+ const state=(await saved.json())[0].state
+ expect(state.name).toBe('Rik')
+ expect(JSON.stringify(state)).not.toContain('private')
 })

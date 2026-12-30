@@ -48,3 +48,27 @@ test('stage checks cannot substitute for full module evidence',()=>{
   assert.equal(grade(c.id,'final',lab,'lab'),null)
  }
 })
+import {matches} from '../lib/match.mjs'
+test('allow equivalent answers and mixed case in text fields, preserve meaning and option IDs',()=>{
+ for(const [input,key] of [[' KeRaHaSiaAn ','C'],['CONFIDENTIALITY','C'],['Integritas','I'],['INTEGRITY','I'],['PEMULIHAN','recover'],['kerentanan','vulnerability'],['jaringan','network'],['  Belah   Ketupat ','diamond~belah ketupat'],['nO','tidak~no'],['YA','ya~yes'],['TaMu','Guest']])assert.ok(matches(input,key))
+ assert.ok(matches('TaUtAn','a','1-0'))
+ assert.equal(matches('tautan','A'),false)
+ assert.ok(matches('dUa','2'))
+ assert.ok(matches('TWO','2'))
+ assert.equal(matches('integrity','C'),false)
+ assert.equal(matches('kerahasiaan','A'),false)
+ assert.equal(matches('',''),false)
+ const id='CRS-CYB-101',section='MOD-CYB-101-M01'
+ assert.ok(grade(id,section,{check:'InTeGrItAs'},'check').passed)
+ assert.ok(grade(id,section,{lab:'PeMuLiHaN'},'lab').passed)
+ assert.equal(grade(id,section,{lab:'deteksi'},'lab').passed,false)
+})
+import guides from '../curriculum/guides.json' with {type:'json'}
+test('beginner lessons contain a scenario, worked example and self-check',()=>{
+ assert.equal(Object.keys(guides).length,104)
+ for(const c of courses)for(const [index,m] of c.modules.entries()){
+  const guide=guides[c.number+'-'+index]
+  assert.ok(guide?.title&&guide.concept&&guide.example&&guide.question&&guide.why,m.id)
+  assert.ok(Object.values(guide).join(' ').split(/\s+/).length>=70,m.id)
+ }
+})

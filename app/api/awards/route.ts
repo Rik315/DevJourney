@@ -1,3 +1,4 @@
+import {member} from '../../../lib/account'
 import {createClient} from '@supabase/supabase-js'
 import {assess} from '../../../lib/grading.mjs'
 import courses from '../../../lib/rubric.json'
@@ -26,7 +27,7 @@ async function owner(req:Request,db:NonNullable<ReturnType<typeof dbClient>>){
  const token=req.headers.get('authorization')?.match(/^Bearer (.+)$/)?.[1]
  if(!token)return null
  const {data,error}=await db.auth.getUser(token)
- return error?null:data.user?.id
+ return error?null:member(data.user)?.id
 }
 
 export async function GET(req:Request){

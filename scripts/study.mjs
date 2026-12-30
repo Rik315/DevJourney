@@ -1,5 +1,4 @@
 // Compile only repository-owned teaching text. Do not expose grading rubrics.
-import {writeFile} from 'node:fs/promises'
 import {createElement as h} from 'react'
 import {renderToStaticMarkup} from 'react-dom/server'
 import Markdown from 'react-markdown'
@@ -13,11 +12,10 @@ const components={
   h1:({children})=>h('h3',null,children),
   h2:({children})=>h('h3',null,children)
 }
-const markdown=text=>text?renderToStaticMarkup(h(Markdown,{skipHtml:true,remarkPlugins:[gfm],components},text)):''
+export const markdown=text=>text?renderToStaticMarkup(h(Markdown,{skipHtml:true,remarkPlugins:[gfm],components},text)):''
 const question=q=>({...q,prompt:markdown(q.prompt),en:markdown(q.en),options:q.options.map(markdown)})
-const catalog=courses.map(c=>({...c,final:c.final.map(question),modules:c.modules.map(m=>({
+export const catalog=courses.map(c=>({...c,final:c.final.map(question),modules:c.modules.map(m=>({
   ...m,lessons:m.lessons.map(l=>({...l,body:markdown(l.body)})),
   worked:(m.worked||[]).map(w=>({...w,body:markdown(w.body),bodyEn:markdown(w.bodyEn)})),
   lab:markdown(m.lab),quiz:m.quiz.map(question)
 }))}))
-await writeFile(new URL('../public/runtime/study.js',import.meta.url),'window.studyCourses='+JSON.stringify(catalog)+';\n')

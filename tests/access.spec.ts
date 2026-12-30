@@ -1,0 +1,48 @@
+import {test,expect} from '@playwright/test'
+test('public catalog and roadmap hide curriculum and redirect guests even with old profiles',async({page,request})=>{
+ await page.addInitScript(()=>localStorage.setItem('dj:guest',JSON.stringify({name:'Guest',completed:{'0-0':true}})))
+ await page.goto('/paths')
+ await expect(page.locator('.card')).toHaveCount(30)
+ expect(await page.evaluate(()=>JSON.stringify((window as any).tracks))).not.toContain('"work":')
+ await page.click('[href="/path/15"]')
+ await page.click('[href="/learn/15-0"]')
+ await expect(page).toHaveURL(/\/login$/)
+ await expect(page.locator('#auth')).toBeVisible()
+ for(const path of ['/','/careers','/career/soc','/verify','/paths','/path/15'])expect((await request.get(path)).status()).toBe(200)
+ for(const path of ['/learn/0-0','/exam/15','/profile','/settings','/certificate/0','/certificates','/playground','/dashboard','/projects','/admin']){
+  const r=await request.get(path,{maxRedirects:0})
+  expect(r.status(),path).toBe(307)
+  expect(r.headers().location).toContain('/login')
+ }
+ for(const path of ['/courses.js','/workshops.js','/runtime/study.js','/academy.js'])expect((await request.get(path,{maxRedirects:0})).ok()).toBe(false)
+ expect((await request.get('/api/learning')).status()).toBe(401)
+ for(const token of ['invalid','anonymous','pending']){
+  const headers={Authorization:'Bearer '+token}
+  expect((await request.get('/api/learning',{headers})).status()).toBe(401)
+  expect((await request.post('/api/academy',{headers,data:{}})).status()).toBe(401)
+ }
+ expect((await request.post('/api/academy',{data:{}})).status()).toBe(401)
+})
+test('password login returns to intended lesson and progress loads from database',async({page,request})=>{
+ await request.post('http://127.0.0.1:54329/reset')
+ await page.goto('/learn/5-0')
+ await page.fill('[name=email]','student@example.test')
+ await page.fill('[name=password]','mock-password')
+ await page.click('[value=signin]')
+ await page.fill('[name=name]','Rik')
+ await page.click('#profile button')
+ await expect(page).toHaveURL(/\/learn\/5-0$/)
+ await page.fill('#knowledge input','KeRaHaSiAaN')
+ await page.click('#knowledge button')
+ await expect(page.locator('#afterCheck button')).toBeVisible()
+ await page.fill('#note','catatan')
+ await expect.poll(async()=>((await (await request.get('http://127.0.0.1:54329/rest/v1/journeys',{headers:{Authorization:'Bearer verified-access'}})).json())[0]?.state.notes['5-0'])).toBe('catatan')
+ await page.evaluate(()=>localStorage.clear())
+ await page.reload()
+ await expect(page.locator('#note')).toHaveValue('catatan')
+ await page.goto('/settings')
+ await page.click('[data-do=logout]')
+ await expect(page).toHaveURL('http://127.0.0.1:3000/')
+ await page.goto('/learn/5-0')
+ await expect(page).toHaveURL(/\/login/)
+})

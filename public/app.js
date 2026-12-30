@@ -5,9 +5,9 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  const lessons=tracks.flatMap(t=>t.lessons),find=id=>lessons.find(l=>l.id===id)
  const local=!makeQR, careers=window.careers
  let githubToken=null
- let registry=[], remote=null, cloudError=false
+ let registry=[], syncFailed=false, cloudError=false
  const modules=t=>t.lessons.filter(l=>p.completed[l.id]).length
- const match=(x,y)=>typeof x==='string'&&x.trim().toLowerCase()===y.toLowerCase()
+ const match=window.matches
  const credential=t=>registry.find(c=>c.course===t.id)||(p.awards[t.id]?{...p.awards[t.id],public:false}:null)
  const rubric=l=>l.work
  const stamp=()=>{const d=today();if(!p.days.includes(d))p.days.push(d)}
@@ -18,20 +18,22 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  let pref=read('ui',{lang:'id',light:false,quiet:matchMedia('(prefers-reduced-motion: reduce)').matches}),user=null
  const T=(id,en)=>pref.lang==='id'?id:en??String(id).split('|')[1]??id
  const L=x=>T(...x.split('|'))
- let key='guest',p={...blank(),...read(key,{})},queue=Promise.resolve(),closed=false
+ let key='',p=blank(),queue=Promise.resolve(),closed=false
  let route='',page='',id='',current,toastTimer,scene='',filter='all',pending='',playMode='js',stage=0
  const $=s=>root.querySelector(s)
  const show=(msg)=>{const el=$('#notice');if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200)}
  const save=()=>{
-   write(key,p)
-   if(user&&!cloudError){
-     const data={id:user.id,state:JSON.parse(JSON.stringify(p))}
-     queue=queue.then(async()=>{
-       const {error}=await cloud.from('journeys').upsert(data)
-       if(error)show(T('Sinkronisasi gagal. Salinan tersimpan lokal.','Sync failed. Saved locally.'))
-     }).catch(()=>show('Sync error'))
-   }
+   if(!user||cloudError)return
+   const data={id:user.id,state:JSON.parse(JSON.stringify(p))}
+   queue=queue.then(async()=>{
+     const {error}=await cloud.from('journeys').upsert(data)
+     if(error)throw error
+     syncFailed=false;if($('#syncStatus'))$('#syncStatus').hidden=true
+   }).catch(()=>{syncFailed=true;show(T('Progres belum tersimpan di database. Periksa koneksi dan coba lagi.','Database save failed. Check your connection and try again.'));const status=$('#syncStatus');if(status)status.hidden=false})
  }
+ const openPages=new Set(['','login','register','about','paths','journey','careers','career','path','verify','feedback','member'])
+ const restricted=path=>!openPages.has(path.split('/')[0])
+ const intended=()=>{const url=sessionStorage.getItem('dj:next')||'';return /^(?:learn|exam|certificate|projects|dashboard|certificates|profile|settings|playground|rewards|notebook|onboarding)(?:\/[\w-]+)?$/.test(url)?url:''}
  const address=path=>local?'#/'+path:'/'+path
  function go(path=''){
    if(local){if(location.hash!==address(path)){location.hash=address(path);return}}
@@ -40,7 +42,14 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  }
  function navigate(){
    route=(local?location.hash.slice(1):location.pathname).replace(/^\/|\/$/g,'')
+   if(!user&&restricted(route)){
+    sessionStorage.setItem('dj:next',route)
+    history.replaceState({},'','/login')
+    route='login'
+   }
    ;[page,id]=route.split('/')
+   if(page==='register')page='login'
+   if(page==='admin'&&user?.app_metadata?.role!=='admin')page='missing'
    current=find(id)
    stage=page==='learn'&&current?(p.stage[id]||0):0;filter='all';pending='';query=''
    if(page==='learn'&&current){p.last=id;p.focus=current.track;save()}
@@ -53,7 +62,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  const tags=(icon,label)=>`<span class="tag">${I(icon,17)}${label}</span>`
  const navLinks=()=>[['',T('Beranda','Home')],['careers',T('Karier','Careers')],['paths',T('Kursus','Courses')],['playground','Playground'],['certificates',T('Sertifikat','Certificates')],['feedback',T('Kritik & Saran','Feedback')]].map(([url,name])=>link(url,name,(page===url||url==='paths'&&['path','learn','exam'].includes(page))?'active':'')).join('')
  function header(){
-   return `<header><div class="wrap bar">${brand()}<nav>${navLinks()}</nav><div class="actions">${btn('lang',I('globe',17)+pref.lang.toUpperCase(),'plain','ID / EN')}${btn('theme',I(pref.light?'moon':'sun'),'plain',T('Ganti tema','Switch theme'))}${link(p.name?'dashboard':'login',p.name?I('user',17)+T('Dasbor','Dashboard'):T('Masuk','Sign in')+I('up',16),'outline account')}${btn('menu',I('menu'),'plain menu','Menu')}</div></div><nav id="drawer" hidden>${navLinks()}</nav></header>`
+   return `<header><div class="wrap bar">${brand()}<nav>${navLinks()}</nav><div class="actions">${btn('lang',I('globe',17)+pref.lang.toUpperCase(),'plain','ID / EN')}${btn('theme',I(pref.light?'moon':'sun'),'plain',T('Ganti tema','Switch theme'))}${link(user?'dashboard':'login',user?I('user',17)+T('Dasbor','Dashboard'):T('Masuk','Sign in')+I('up',16),'outline account')}${btn('menu',I('menu'),'plain menu','Menu')}</div></div><nav id="drawer" hidden>${navLinks()}</nav></header>`
  }
  const footer=()=>`<footer><div class="wrap">${brand()}<span>by hemzstudio</span>${link('about',T('Tentang','About'))}${link('feedback',T('Kritik & Saran','Feedback'))}${link('settings',T('Pengaturan','Settings'))}${btn('motion',I(pref.quiet?'play':'pause',16)+T('Animasi','Motion'),'plain')}</div></footer>`
  function render(stay=false){
@@ -61,13 +70,13 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
    document.documentElement.className=(pref.light?'light ':'')+(pref.quiet?'quiet ':'')+'skin'+p.skin
    const oldY=scrollY
    let view=Object.hasOwn(views,page)?views[page]:missing
-   root.innerHTML=header()+(page?`<main class="wrap inner">${view()}</main>`:home())+footer()+'<div id="notice" role="status" hidden></div><dialog id="dialog"></dialog>'
+   root.innerHTML=header()+'<div id="syncStatus" role="alert" class="wrap focus" '+(syncFailed?'':'hidden')+'>'+T('Progres belum tersinkron.','Progress not synced.')+btn('retrySync',T('Coba lagi','Retry'))+'</div>'+(page?`<main class="wrap inner">${view()}</main>`:home())+footer()+'<div id="notice" role="status" hidden></div><dialog id="dialog"></dialog>'
    if(stay)window.scrollTo(0,oldY)
    if(page==='certificate'&&tracks[id]?.lessons)qr()
    if(page==='verify'&&id)verify()
    if(page==='member'&&id)member()
    
-   if(volatile)show(T('Penyimpanan tidak tersedia. Progres hanya untuk sesi ini.','Storage unavailable. Progress lasts for this session.'))
+   if(volatile)show(T('Preferensi browser tidak dapat disimpan.','Browser preferences could not be saved.'))
  }
  function missing(){return title('404',T('Halaman tidak ditemukan','Page not found'))+link('',T('Beranda','Home'),'primary')}
  function home(){
@@ -79,7 +88,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  <small class="eyebrow"><i></i>${T('PLATFORM BELAJAR INTERAKTIF','INTERACTIVE LEARNING PLATFORM')}</small>
  <h1>${T('Belajar coding.','Learn to code.')}<br><em>${T('Naik level.','Level up.')}</em></h1>
  <p>${T('Dari baris kode pertama hingga proyek nyata. Pilih jalurmu, taklukkan lab, dan raih sertifikat setelah lulus ujian akhir.','From your first line of code to real projects. Choose a path, solve hands-on labs and earn a certificate after the final exam.')}</p>
- <div class="row">${link(p.name?'dashboard':'onboarding',T(p.name?'Lanjut Belajar':'Mulai Belajar',p.name?'Continue':'Start Learning')+I('arrow'),'primary')}${btn('demo',I('play',17)+T('Coba Demo','Try Demo'),'glass')}</div>
+ <div class="row">${link(user?'dashboard':'login',T(p.name?'Lanjut Belajar':'Mulai Belajar',p.name?'Continue':'Start Learning')+I('arrow'),'primary')}${user?btn('demo',I('play',17)+T('Coba Demo','Try Demo'),'glass'):link('paths',T('Lihat kursus','Explore courses'),'glass')}</div>
  <div class="facts">${tags('map',T('8 karier','8 careers'))}${tags('lab',lessons.length+T(' lab',' labs'))}${tags('badge',T('Sertifikat','Certificates'))}</div>
  </div></div></section>
  <div class="wrap below">${careerList(true)}<div class="row spread"><div><small>${T('KURIKULUM','CURRICULUM')}</small><h2>${T('Pilih jalur belajarmu','Choose your path')}</h2></div>${link('paths',T('Lihat semua','View all')+I('arrow',18),'accent')}</div>
@@ -96,7 +105,7 @@ reward(<b id="num">3</b>)</code></pre><input aria-label="n" type="range" min="0"
 function about(){
  return `<section class="faq"><small>DEVJOURNEY / HEMZSTUDIO</small><h2>${T('Pertanyaan umum','Common questions')}</h2>`+
  [[T('Apa itu DevJourney?','What is DevJourney?'),T('Tempat belajar mandiri buatan hemzstudio. Kamu bisa memilih jalur apa pun. Mulai dari dasar pemrograman jika ini pertama kalinya kamu menulis kode.','Self-paced learning by hemzstudio. Choose any path. Start with programming fundamentals if you are new to coding.')],
- [T('Apakah harus membuat akun?','Do I need an account?'),T('Tidak. Profil lokal tersimpan di browser ini. Ekspor data di Pengaturan sebelum menghapus data browser. Profil akun cloud terpisah dari profil lokal.','No. Local profiles live in this browser. Export data from Settings before clearing storage. Cloud and local profiles are separate.')],
+ [T('Apakah harus membuat akun?','Do I need an account?'),T('Ya. Masuk untuk membuka materi, mengerjakan lab, dan menyimpan progres. Katalog dan roadmap dapat dilihat tanpa akun.','Yes. Sign in to study, use labs and save progress. Catalog and roadmaps are public.')],
  [T('Bagaimana cara melewati lab?','How do labs work?'),T('Kerjakan tugas kode atau simulasi keputusan, lalu jawab kuis. Journey AI tersedia untuk akun jika layanan diaktifkan. Petunjuk bawaan selalu bisa dibuka.','Complete a coding exercise or decision simulation, then take the quiz. Journey AI is available for accounts when enabled. Built-in hints are always available.')],
  [T('Apakah sertifikat terakreditasi?','Are certificates accredited?'),T('Sertifikat ini catatan belajar mandiri, tanpa akreditasi atau afiliasi lembaga referensi.','Certificates record self-study without accreditation or affiliation with reference providers.')]].map(([q,a])=>`<details><summary>${q}</summary><p>${a}</p></details>`).join('')+'</section>'
 }
@@ -115,7 +124,9 @@ function playground(){
  return title('SANDBOX','Playground',T('Uji JavaScript di konsol atau lihat pratinjau HTML dan CSS.','Try JavaScript in the console or preview HTML and CSS.'))+`<div class="row filters">${btn('mode:js','JavaScript',playMode==='js'?'primary':'soft')}${btn('mode:py','Python',playMode==='py'?'primary':'soft')}${btn('mode:html','HTML + CSS',playMode==='html'?'primary':'soft')}</div><div class="split"><div class="panel">${playMode==='py'?'<p>'+T('Gunakan print() untuk output. Versi file memuat Pyodide dari jsDelivr dan perlu internet.','Use print() for output. The file edition loads Pyodide from jsDelivr and needs internet.')+'</p>':''}<textarea id="play" class="editor tall" spellcheck="false" aria-label="Code">${E(p.drafts[playMode]??example)}</textarea><div class="row">${btn('run',I('play',16)+T('Jalankan','Run'),'primary')}${btn('resetPlay','Reset')}</div></div><section class="panel"><small>${playMode!=='html'?'CONSOLE':'PREVIEW'}</small><div id="output" role="status"><p>${T('Klik Jalankan untuk melihat hasil.','Press Run to see the result.')}</p></div></section></div>`
 }
 function login(){
- return `<div class="compact">${title('DEVJOURNEY',T('Selamat datang','Welcome'))}<div class="panel">${user?btn('logout',T('Keluar','Sign out')):cloud?`<form id="auth"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>${T('Kata sandi','Password')}<input type="password" name="password" minlength="8" required></label><div class="row"><button class="primary" value="signin">${T('Masuk','Sign in')}</button><button class="soft" value="signup">${T('Daftar','Sign up')}</button></div></form>${btn('github',T('Masuk dengan GitHub','Continue with GitHub'),'outline')}${btn('google',T('Masuk dengan Google','Continue with Google'),'outline')}<hr>`:`<h3>${T('Profil lokal','Local profile')}</h3><p>${T('Belajar tanpa kata sandi. Data tersimpan di browser ini. Login Google dan email memerlukan konfigurasi Supabase.','Learn without a password. Data stays in this browser. Google and email require Supabase setup.')}</p>`}${!user?link(p.name?'dashboard':'onboarding',T('Lanjut di perangkat ini','Continue on this device')+I('arrow'),'primary'):''}</div></div>`
+ const heading=title('DEVJOURNEY',T('Selamat datang','Welcome'),T('Masuk untuk belajar dan menyimpan progresmu.','Sign in to learn and save your progress.'))
+ const unavailable=T('Layanan akun belum tersedia. Pengelola perlu mengaktifkan Supabase.','Account service unavailable. Supabase setup is required.')
+ return `<div class="compact">${heading}<div class="panel">${user?btn('logout',T('Keluar','Sign out')):cloudError?'<p role="alert">'+T('Sesi atau database tidak dapat dimuat. Muat ulang atau masuk kembali.','Session or database unavailable. Reload or sign in again.')+'</p>'+btn('logout',T('Keluar','Sign out')):cloud?`<form id="auth"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>${T('Kata sandi','Password')}<input type="password" name="password" minlength="8" required autocomplete="current-password"></label><div class="row"><button class="primary" value="signin">${T('Masuk','Sign in')}</button><button class="soft" value="signup">${T('Daftar','Sign up')}</button></div></form><hr><div class="row">${btn('github','GitHub','outline')}${btn('google','Google','outline')}</div>`:'<p role="status">'+unavailable+'</p>'}<hr>${link('paths',T('Lihat katalog','View catalog'),'accent')}</div></div>`
 }
 function profile(){
  return `<div class="compact">${title(user?'CLOUD':'LOCAL',page==='settings'?T('Pengaturan','Settings'):T('Mulai perjalananmu','Start your journey'))}<section class="panel"><form id="profile"><label>${T('Nama pada sertifikat','Name on certificates')}<input name="name" maxlength="42" required pattern=".*\\S.*" value="${E(p.name)}" placeholder="Nama / Name"></label>
@@ -181,9 +192,10 @@ function input(e){
  else if(el.id==='play')p.drafts[playMode]=el.value
  else if(el.dataset.project)p.projects[el.dataset.project]=el.value
  else return
+ if(!user)return
  write(key,p)
  clearTimeout(input.timer)
- input.timer=setTimeout(save,500)
+ input.timer=setTimeout(save,350)
 }
 function download(data,name){
  const a=document.createElement('a')
@@ -201,7 +213,7 @@ async function submit(e){
    if(!values.name.trim())return
    if(focus!==p.focus)p.last=''
    Object.assign(p,{name:values.name.trim(),focus,target:+values.target});save()
-   if(pending){const back=pending;pending='';go(back)}else go('dashboard')
+   const back=intended();sessionStorage.removeItem('dj:next');go(back&&back!=='onboarding'?back:'dashboard')
   }else if(form.id==='auth'){
    sessionStorage.removeItem('dj:oauth')
    const signup=button?.value==='signup'
@@ -238,6 +250,7 @@ async function click(e){
  try{
  if(await processAction(op,arg,target))return
  switch(op){
+ case 'retrySync':$('#syncStatus').hidden=true;save();break
  case 'menu':$('#drawer').hidden=!$('#drawer').hidden;break
  case 'lang':case 'theme':case 'motion':
    if(op==='lang')pref.lang=pref.lang==='id'?'en':'id'
@@ -312,7 +325,7 @@ async function click(e){
    const {error}=await cloud.auth.signInWithOAuth({provider:op,options:{scopes:op==='github'?'read:user user:email':undefined,redirectTo:location.origin+'/login'}})
    if(error)throw error;break
  }
- case 'logout':sessionStorage.removeItem('dj:oauth');githubToken=null;save();await queue;await cloud.auth.signOut();location.assign('/');break
+ case 'logout':sessionStorage.removeItem('dj:oauth');sessionStorage.removeItem('dj:next');githubToken=null;save();await queue;subscription?.unsubscribe();const signedOut=await cloud.auth.signOut({scope:'local'});if(signedOut.error){location.reload();return}root.replaceChildren();location.replace('/');break
  case 'tickets':{
    const {data,error}=await cloud.from('feedback').select('*').order('created_at',{ascending:false}).limit(80)
    if(error)throw error
@@ -379,9 +392,9 @@ function learn(){
   body+=`<p class="lead">${E(parts.shift())}</p><div class="focus"><small>${T('TUJUAN PRAKTIK','PRACTICE GOAL')}</small><p>${E(L(l.task))}</p></div>
   <h3>${T('Memahami konsep','Understand the concept')}</h3><p>${E(L(l.concept))}</p><p>${E(parts.shift())}</p>
   <h3>${T('Contoh untuk ditelusuri','Worked example')}</h3><pre>${E(l.example)}</pre>
-  ${interactive(l)}${experiment()}
+  ${interactive(l)}${experiment()}${beginner(l)}
   ${parts.map(x=>`<p>${E(x)}</p>`).join('')}
-  <form id="knowledge" class="focus"><small>KNOWLEDGE CHECK</small><p>${E(L(w.check.prompt))}</p><label>${T('Jawaban singkat','Short answer')}<input name="value" maxlength="80" required autocomplete="off" value="${E(p.checks[id]||'')}"></label><button class="soft">${T('Cek jawaban','Check answer')}</button><div id="explain" role="status">${p.checks[id]?T('Tuntas','Complete'):''}</div></form>
+  <form id="knowledge" class="focus"><small>KNOWLEDGE CHECK</small><p>${E(L(w.check.prompt))}</p><label>${T('Jawaban singkat (ID atau EN)','Short answer (EN or ID)')}<input name="value" maxlength="80" required autocomplete="off" value="${E(p.checks[id]||'')}"></label><button class="soft">${T('Cek jawaban','Check answer')}</button><div id="explain" role="status">${p.checks[id]?T('Tuntas','Complete'):''}</div></form>
   <details><summary>${T('Referensi dan versi','Source and version')}</summary><a class="accent" href="${l.source}" target="_blank" rel="noreferrer">${E(new URL(l.source).hostname)} ${I('up',16)}</a><p>${T('Ulasan pengajar independen masih diperlukan.','Independent educator review pending.')}</p></details>
   <div id="afterCheck">${p.checks[id]?btn('stage:1',T('Masuk lab','Start lab')+I('arrow'),'primary'):''}</div>`
  }else if(stage===1){
@@ -474,14 +487,20 @@ function questionFields(questions,answers={}){
   return `<fieldset class="study-question"><legend>${i+1}. ${prompt}</legend>${controls}</fieldset>`
  }).join('')
 }
+function beginner(l){
+ const g=l.guide
+ if(!g)return ''
+ return `<section class="reading"><h3>${E(g.title)}</h3>${g.concept}${g.example}<div class="focus"><p>${E(g.question)}</p><details><summary>${T('Lihat pembahasan','Show explanation')}</summary><p>${E(g.why)}</p></details></div></section>`
+}
 function studyBody(l){
  const m=l.module,en=pref.lang==='en'
- const short=(q,name,value)=>`<p>${E(en&&q.en?q.en:q.prompt)}</p><label>${T('Jawaban singkat','Short answer')}<input required name="${name}" maxlength="240" autocomplete="off" value="${E(value||'')}"></label>`
+ const short=(q,name,value)=>`<p>${E(en&&q.en?q.en:q.prompt)}</p><label>${T('Jawaban singkat (ID atau EN)','Short answer (EN or ID)')}<input required name="${name}" maxlength="240" autocomplete="off" value="${E(value||'')}"></label>`
  if(stage===0){
   const read=m.lessons.every(x=>p.readParts[x.id])
   return `<p class="lead">${E(en?m.noteEn:m.note)}</p>
    <div class="focus"><small>${T('TUJUAN PRAKTIK','PRACTICE GOAL')}</small><p>${E(en?m.exercise.en:m.exercise.prompt)}</p></div>
    ${en?'<p>Some readings and assessments are available in Indonesian only.</p>':''}
+   ${beginner(l)}
    ${m.lessons.map((part,i)=>`<section class="reading"><h3>${m.lessons.length>1?(i+1)+'. ':''}${E(part.title.replace(/[*\x60]/g,''))}</h3>${part.body}<label class="answer"><input type="checkbox" data-part="${E(part.id)}" ${p.readParts[part.id]?'checked':''}>${T('Selesai membaca','Mark as read')}</label></section>`).join('')}
    ${m.worked.map(w=>`<section class="reading"><h3>${T('Contoh','Example')} · ${E(en?w.titleEn:w.title)}</h3>${en?w.bodyEn:w.body}${w.source?.startsWith('https://')?'<a class="accent" target="_blank" rel="noreferrer" href="'+E(w.source)+'">'+T('Sumber contoh','Example source')+'</a>':''}</section>`).join('')}
    ${studySimulation(m)}
@@ -509,7 +528,8 @@ async function gradeStudy(form,v){
  if(phase==='check'&&!l.module.lessons.every(x=>p.readParts[x.id]))return
  const {name,...values}=v
  const answers=phase==='quiz'?{...values,check:p.checks[id],lab:p.proof[id]}:values
- const res=await fetch('/api/academy',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({course:t.course.id,section,phase,answers})})
+ const res=await fetch('/api/academy',{method:'POST',headers:{...await authenticated(),'Content-Type':'application/json'},body:JSON.stringify({course:t.course.id,section,phase,answers})})
+ if(res.status===401){location.replace('/login');return}
  if(!res.ok)throw Error(T('Penilaian tidak tersedia. Coba lagi.','Grading unavailable. Try again.'))
  const {passed,score,feedback}=await res.json()
  if(!form.isConnected)return
@@ -676,7 +696,7 @@ async function handleForm(form,v){
  if(form.id==='final'){
   const t=tracks[id]
   if(!v.name.trim()||modules(t)!==t.lessons.length)return true
-  const valid=t.lessons.map(l=>match(v[l.id],l.work.exam.key)),score=Math.floor(100*valid.filter(Boolean).length/valid.length)
+  const valid=t.lessons.map(l=>match(v[l.id],l.work.exam.key,l.id)),score=Math.floor(100*valid.filter(Boolean).length/valid.length)
   p.attempts[id]={date:today(),score}
   if(score>=80&&!p.awards[id]){
     p.awards[id]={public:false,key:'LOCAL-'+crypto.randomUUID().slice(0,8).toUpperCase(),date:today(),who:v.name.trim(),answers:v,score}
@@ -718,7 +738,7 @@ function learner(){
  const daily={}
  for(const d of p.days)daily[d]=1
  for(const d of Object.values(p.done))if(d.date)daily[d.date]=(daily[d.date]||0)+1
- return title('DEVJOURNEY',E(p.name||T('Pengguna lokal','Local learner')))+`<div class="row">${link('dashboard',T('Dasbor','Dashboard'),'soft')}${link('settings',T('Pengaturan','Settings'),'soft')}${user?btn('shareProfile',p.shared?T('Tarik publikasi','Unpublish'):T('Publikasikan profil','Publish profile')):''}${p.shared&&user?link('member/'+user.id,T('Lihat publik','Public view'),'accent')+'<p>'+T('Tarik publikasi dan terbitkan kembali untuk membagikan perubahan.','Unpublish and publish again to share changes.')+'</p>':''}</div>
+ return title('DEVJOURNEY',E(p.name||T('Pelajar','Learner')))+`<div class="row">${link('dashboard',T('Dasbor','Dashboard'),'soft')}${link('settings',T('Pengaturan','Settings'),'soft')}${user?btn('shareProfile',p.shared?T('Tarik publikasi','Unpublish'):T('Publikasikan profil','Publish profile')):''}${p.shared&&user?link('member/'+user.id,T('Lihat publik','Public view'),'accent')+'<p>'+T('Tarik publikasi dan terbitkan kembali untuk membagikan perubahan.','Unpublish and publish again to share changes.')+'</p>':''}</div>
  <section class="panel activity"><h3>${T('Aktivitas belajar','Study activity')}</h3><p>${T('Satu poin per hari aktif ditambah modul baru yang selesai.','One point per active day plus newly finished modules.')}</p>${calendar(daily)}</section>
  <section class="panel activity"><h3>GitHub ${p.github?' · @'+E(p.github.login):''}</h3>${p.github?calendar(p.github.days,true)+`<p>${T('Sinkronisasi terakhir','Last sync')} · ${E(p.github.date)}</p><div class="row">${p.github.repos.map(repo=>repoAnchor(repo)).join('')}</div>`:`<p>${T('Hubungkan akun untuk melihat kontribusi GitHub. Kalender hanya muncul setelah data berhasil dimuat.','Connect to show your GitHub contributions. The calendar appears after a successful sync.')}</p>`}
  <div class="row">${cloud?user?btn('sync',T('Sinkronkan','Sync'))+btn('connect',T('Hubungkan GitHub','Connect GitHub')):link('login',T('Masuk dengan GitHub','Sign in with GitHub'),'soft'):T('OAuth tersedia pada server dengan Supabase.','OAuth requires a Supabase server.')}</div></section>
@@ -789,35 +809,57 @@ async function processAction(op,arg,target){
   const land=$('.terrain')
   if(land)land.style.transform=`translate(${(e.clientX/innerWidth-.5)*12}px,${(e.clientY/innerHeight-.5)*9}px)`
  },options)
+ document.addEventListener('visibilitychange',()=>{if(document.hidden&&input.timer){clearTimeout(input.timer);input.timer=null;save()}},options)
  window.addEventListener(local?'hashchange':'popstate',navigate,options)
+ let subscription
  async function boot(){
+  if(location.pathname==='/login'){
+   const next=new URLSearchParams(location.search).get('next')
+   if(next)sessionStorage.setItem('dj:next',next.replace(/^\//,''))
+  }
   if(cloud){
    try{
-    const {data}=await cloud.auth.getSession()
-    user=data.session?.user
-    if(!closed&&location.pathname==='/login'){
-      if(sessionStorage.getItem('dj:oauth')==='github')githubToken=data.session?.provider_token
-      sessionStorage.removeItem('dj:oauth')
+    const {data:{session}}=await cloud.auth.getSession()
+    if(session){
+     const r=await fetch('/api/learning',{headers:{Authorization:'Bearer '+session.access_token},cache:'no-store'})
+     if(!r.ok)throw Error('session')
+     const data=await r.json()
+     if(data.id!==session.user.id||closed)throw Error('identity')
+     const res=await cloud.from('journeys').select('state').eq('id',data.id).maybeSingle()
+     if(res.error)throw res.error
+     if(!res.data){
+      const created=await cloud.from('journeys').insert({id:data.id,state:blank()})
+      if(created.error)throw created.error
+     }
+     if(closed)return
+     key=data.id;user={id:data.id,app_metadata:{role:data.admin?'admin':'student'}}
+     p={...blank(),...res.data?.state}
+     for(const t of data.tracks)Object.assign(tracks[t.id],t)
+     lessons.splice(0,lessons.length,...tracks.flatMap(t=>t.lessons))
+     if(sessionStorage.getItem('dj:oauth')==='github')githubToken=session.provider_token
+     sessionStorage.removeItem('dj:oauth')
     }
-    if(user){
-      key=user.id;p={...blank(),...read(key,{})}
-      const res=await cloud.from('journeys').select('state').eq('id',key).maybeSingle()
-      if(res.data)p={...blank(),...res.data.state}
-      if(res.error){cloudError=true;volatile=true}
-    }
-   }catch{volatile=true}
+   }catch{cloudError=true}
   }
   if(closed)return
-  p.readParts??={}
-  importStudyProgress()
   if(user){
+   subscription=cloud.auth.onAuthStateChange((event,session)=>{
+    if(!closed&&(!session||session.user.id!==key)){root.replaceChildren();location.replace('/login')}
+   }).data.subscription
+   window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()},options)
+   p.readParts??={}
+   importStudyProgress()
    await loadRegistry()
    if(githubToken)await syncGitHub().catch(()=>false)
   }
-  if(user&&(location.pathname==='/login'||location.pathname==='/register'))return go(p.name?'dashboard':'onboarding')
+  if(closed)return
+  if(user&&['/login','/register'].includes(location.pathname)){
+   const back=intended()
+   if(p.name)sessionStorage.removeItem('dj:next')
+   history.replaceState({},'','/'+(p.name?back||'dashboard':'onboarding'))
+  }
   navigate()
  }
- boot()
- return ()=>{closed=true;events.abort();clearTimeout(toastTimer)}
+ boot().catch(()=>{root.textContent='Gagal memuat akun. Silakan muat ulang.'})
+ return ()=>{closed=true;subscription?.unsubscribe();events.abort();clearTimeout(input.timer);clearTimeout(toastTimer)}
 }
-

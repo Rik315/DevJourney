@@ -4,7 +4,7 @@ import fs from 'node:fs'
 import vm from 'node:vm'
 const context = vm.createContext({window:{},crypto:globalThis.crypto})
 for (const name of ['courses','academy','workshops','engine','art','app']) {
-  vm.runInContext(fs.readFileSync(new URL('../public/'+name+'.js',import.meta.url),'utf8'),context)
+  vm.runInContext(fs.readFileSync(new URL((['courses','academy','workshops'].includes(name)?'../curriculum/legacy/':'../public/')+name+'.js',import.meta.url),'utf8'),context)
 }
 const {tracks,engine,art}=context.window
 const lessons=tracks.flatMap(t=>t.lessons)
@@ -92,3 +92,19 @@ test('eight-module cybersecurity exam requires at least seven correct answers',(
  assert.equal(assess(t,records),null)
 })
 
+test('credential verification also recognizes bilingual CIA answers',()=>{
+ const t=tracks[5]
+ const records=t.lessons.map(l=>({check:l.work.check.key,lab:l.options[0],quiz:l.answers[0],exam:l.work.exam.key}))
+ records[0].check=' kerahasiaan '
+ records[0].exam='INTEGRITY'
+ assert.equal(assess(t,records)?.score,100)
+})
+
+import guides from '../curriculum/guides.json' with {type:'json'}
+test('each original module has a guided beginner exercise',()=>{
+ for(const l of lessons){
+  const g=guides[l.id]
+  assert.ok(g?.title&&g.concept&&g.example&&g.question&&g.why,l.id)
+  assert.ok(Object.values(g).join(' ').split(/\s+/).length>=70,l.id)
+ }
+})

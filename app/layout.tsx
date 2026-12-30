@@ -6,6 +6,6 @@ export const metadata = {
   icons: {icon:'/mark.svg'}
 }
 export default function RootLayout({ children }: {children: ReactNode}) {
-  return <html lang="id"><head><link rel="stylesheet" href="/journey.css" /></head><body>{children}</body></html>
+  return <html lang="id" data-scroll-behavior="smooth"><head><link rel="stylesheet" href="/journey.css" /></head><body>{children}</body></html>
 }
 
