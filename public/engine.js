@@ -21,7 +21,7 @@ window.engine = (function engine(){
  function isolated(python){
   onmessage=e=>{
    if(e.source!==parent)return
-   const worker=new Worker(URL.createObjectURL(new Blob([e.data],{type:'text/javascript'})),{type:python?'module':'classic'})
+   const worker=new Worker(URL.createObjectURL(new Blob([e.data],{type:'text/javascript'})),{type:'classic'})
    let replied=false
    function end(data){if(replied)return;replied=true;worker.terminate();parent.postMessage(data,'*')}
    worker.onmessage=m=>end(m.data)
@@ -47,15 +47,17 @@ window.engine = (function engine(){
     if(typeof m?.error==='string')return stop({error:m.error.slice(0,300)})
     if(Array.isArray(m?.output))stop({output:m.output.slice(0,80).map(x=>String(x).slice(0,900))})
    }
-   const cdn='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
-   const program=python?`import {loadPyodide} from "${cdn}pyodide.mjs"
+   const cdn=python && /^https?:$/.test(location.protocol)?location.origin+'/runtime/':'https://cdn.jsdelivr.net/pyodide/v0.28.3/full/'
+   const program=python?`(async function(){
 const output=[]
 function write(s){if(output.length<80)output.push(String(s).slice(0,900))}
 try{
- const py=await loadPyodide({indexURL:"${cdn}",stdout:write,stderr:write})
+ importScripts("${cdn}pyodide.js")
+ const py=await self.loadPyodide({indexURL:"${cdn}",stdout:write,stderr:write})
  await py.runPythonAsync(${JSON.stringify(code)})
  postMessage({output})
-}catch(e){postMessage({error:String(e).slice(-300)})}`:`const log=[];
+}catch(e){postMessage({error:String(e).slice(-300)})}
+})()`:`const log=[];
 console.log=(...a)=>{if(log.length<80)log.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ').slice(0,900))};
 try{
 ${code}
