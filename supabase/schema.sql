@@ -49,3 +49,4 @@ $$;
 revoke all on function public.take_tutor_credit() from public,anon;
 grant execute on function public.take_tutor_credit() to authenticated;
 commit;
+

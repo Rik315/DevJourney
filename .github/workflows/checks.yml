@@ -1,7 +1,7 @@
 name: DevJourney checks
 on:
   push:
-    branches: ['feat/devjourney']
+    branches: ['feat/devjourney-v2']
 permissions:
   contents: read
 jobs:
@@ -17,8 +17,9 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: 22
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm test
       - run: npm run build
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+

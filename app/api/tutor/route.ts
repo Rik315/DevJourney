@@ -38,3 +38,4 @@ export async function POST(request:Request) {
     return text ? Response.json({text},{headers:{'Cache-Control':'no-store'}}) : fail(502)
   }catch{return fail(502)}
 }
+

@@ -1,0 +1,33 @@
+import {test} from 'node:test'
+import assert from 'node:assert/strict'
+import {PGlite} from '@electric-sql/pglite'
+import fs from 'node:fs/promises'
+test('Postgres policies separate owners, public profiles and credentials',async()=>{
+ const db=new PGlite()
+ const id='00000000-0000-4000-8000-000000000001'
+ const other='00000000-0000-4000-8000-000000000002'
+ try{
+ await db.exec(`create schema auth;
+ create role anon; create role authenticated; create role service_role bypassrls;
+ create table auth.users(id uuid primary key);
+ insert into auth.users values ('${id}'), ('${other}');
+ create function auth.uid() returns uuid language sql stable as $$select '${id}'::uuid$$;
+ create function auth.jwt() returns jsonb language sql stable as $$select '{}'::jsonb$$;
+ grant usage on schema auth to authenticated,anon;
+ `)
+ for(const name of ['schema','v2'])await db.exec(await fs.readFile(new URL('../supabase/'+name+'.sql',import.meta.url),'utf8'))
+ const command="insert into credentials(owner_id,course,title,who,modules,score) values ($1,5,'Cybersecurity Fundamentals','Guest',8,100)"
+ await db.exec('set role authenticated')
+ await assert.rejects(db.query(command,[id]))
+ await db.query("insert into public_profiles(id,name,repos) values ($1,'Guest','[]')",[id])
+ await assert.rejects(db.query("insert into public_profiles(id,name,repos) values ($1,'Other','[]')",[other]))
+ await db.exec("set role anon")
+ await assert.rejects(db.query('select * from credentials'))
+ assert.equal((await db.query('select * from public_profiles')).rows.length,1)
+ await db.exec('set role service_role')
+ await db.query(command,[id])
+ await assert.rejects(db.query(command,[id]))
+ assert.match((await db.query('select key from credentials')).rows[0].key,/^DJ-[A-F0-9-]{36}$/)
+ }finally{await db.close()}
+})
+

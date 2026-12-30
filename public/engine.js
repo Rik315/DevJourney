@@ -1,6 +1,6 @@
 window.engine = (function engine(){
  const today=(d=new Date())=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
- const blank=()=>({name:'',focus:0,last:'',done:{},labs:{},notes:{},projects:{},drafts:{},favorites:[],days:[],owned:[],skin:0,target:1})
+ const blank=()=>({name:'',focus:0,last:'',done:{},labs:{},notes:{},projects:{},drafts:{},favorites:[],days:[],owned:[],skin:0,target:1,stage:{},checks:{},proof:{},completed:{},responses:{},awards:{},attempts:{},repos:{}})
  function stats(p){
   const count=Object.keys(p.done).length
   let streak=0,d=new Date()
@@ -10,9 +10,9 @@ window.engine = (function engine(){
   return {count,streak,xp,level:1+Math.floor(xp/400),gems:count*10-p.owned.length*30,daily:Object.values(p.done).filter(c=>c.date===today()).length}
  }
  function finish(p,id){
-  if(!p.name||!p.labs[id]||p.done[id])return false
+  if(!p.labs[id]||p.done[id])return false
   let date=today()
-  p.done[id]={date,who:p.name,key:'DJ-'+crypto.randomUUID().slice(0,13).toUpperCase()}
+  p.done[id]={date}
   if(!p.days.includes(date))p.days.push(date)
   return true
  }
@@ -71,3 +71,4 @@ ${tests?'postMessage({output:'+JSON.stringify(tests.map(t=>t[0]))+'.map(x=>JSON.
  }
  return {today,blank,stats,finish,escape,run}
 })()
+

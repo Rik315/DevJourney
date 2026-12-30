@@ -8,7 +8,7 @@ const client = typeof window !== 'undefined' && url && key ? createClient(url,ke
 let boot: Promise<void> | undefined
 
 async function scripts() {
-  for (const name of ['courses','engine','art','app']) {
+  for (const name of ['courses','academy','workshops','engine','art','app']) {
     await new Promise<void>((resolve,reject)=>{
       const script=document.createElement('script')
       script.src='/'+name+'.js'
@@ -35,3 +35,4 @@ export default function Journey(){
   },[])
   return <div id="app" ref={root} />
 }
+

@@ -1,7 +1,14 @@
 window.mountJourney = function mountJourney(root,cloud,makeQR){
  const {tracks,engine,art}=window,{blank,stats,finish,escape:E,today}=engine,{icon:I}=art
  const lessons=tracks.flatMap(t=>t.lessons),find=id=>lessons.find(l=>l.id===id)
- const local=!makeQR
+ const local=!makeQR, careers=window.careers
+ let registry=[], remote=null, cloudError=false
+ const modules=t=>t.lessons.filter(l=>p.completed[l.id]).length
+ const match=(x,y)=>typeof x==='string'&&x.trim().toLowerCase()===y.toLowerCase()
+ const credential=t=>registry.find(c=>c.course===t.id)||p.awards[t.id]
+ const rubric=l=>l.work
+ const stamp=()=>{const d=today();if(!p.days.includes(d))p.days.push(d)}
+ const authenticated=async()=>({Authorization:'Bearer '+(await cloud.auth.getSession()).data.session?.access_token})
  const read=(key,def)=>{try{return JSON.parse(localStorage.getItem('dj:'+key))??def}catch{return def}}
  let volatile=false
  const write=(key,val)=>{try{localStorage.setItem('dj:'+key,JSON.stringify(val))}catch{volatile=true}}
@@ -14,7 +21,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  const show=(msg)=>{const el=$('#notice');if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200)}
  const save=()=>{
    write(key,p)
-   if(user){
+   if(user&&!cloudError){
      const data={id:user.id,state:JSON.parse(JSON.stringify(p))}
      queue=queue.then(async()=>{
        const {error}=await cloud.from('journeys').upsert(data)
@@ -32,16 +39,16 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
    route=(local?location.hash.slice(1):location.pathname).replace(/^\/|\/$/g,'')
    ;[page,id]=route.split('/')
    current=find(id)
-   stage=0;filter='all';pending=''
+   stage=page==='learn'&&current?(p.stage[id]||0):0;filter='all';pending=''
    if(page==='learn'&&current){p.last=id;p.focus=current.track;save()}
    render();window.scrollTo(0,0)
  }
  const brand=()=>`<a class="brand" href="${address('')}"><img width="36" height="36" src="${local?'public/':'/'}mark.svg" alt="">Dev<span>Journey</span></a>`
- const link=(path,label,cls='')=>`<a class="${cls}" href="${address(path)}">${label}</a>`
+ const link=(path,label,cls='')=>`<a class="${cls}" href="${E(address(path))}">${label}</a>`
  const btn=(action,label,cls='soft',title='')=>`<button type="button" data-do="${action}" class="${cls}" ${title?`aria-label="${title}" title="${title}"`:''}>${label}</button>`
  const title=(k,h,desc='')=>`<div class="title"><small>${k}</small><h1>${h}</h1>${desc?`<p>${desc}</p>`:''}</div>`
  const tags=(icon,label)=>`<span class="tag">${I(icon,17)}${label}</span>`
- const navLinks=()=>[['',T('Beranda','Home')],['paths',T('Jalur Belajar','Learning Paths')],['playground','Playground'],['certificates',T('Sertifikat','Certificates')],['feedback',T('Kritik & Saran','Feedback')]].map(([url,name])=>link(url,name,page===url?'active':'')).join('')
+ const navLinks=()=>[['',T('Beranda','Home')],['careers',T('Karier','Careers')],['paths',T('Kursus','Courses')],['playground','Playground'],['certificates',T('Sertifikat','Certificates')],['feedback',T('Kritik & Saran','Feedback')]].map(([url,name])=>link(url,name,page===url?'active':'')).join('')
  function header(){
    return `<header><div class="wrap bar">${brand()}<nav>${navLinks()}</nav><div class="actions">${btn('lang',I('globe',17)+pref.lang.toUpperCase(),'plain','ID / EN')}${btn('theme',I(pref.light?'moon':'sun'),'plain',T('Ganti tema','Switch theme'))}${link(p.name?'dashboard':'login',p.name?I('user',17)+T('Dasbor','Dashboard'):T('Masuk','Sign in')+I('up',16),'outline account')}${btn('menu',I('menu'),'plain menu','Menu')}</div></div><nav id="drawer" hidden>${navLinks()}</nav></header>`
  }
@@ -53,7 +60,9 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
    let view=Object.hasOwn(views,page)?views[page]:missing
    root.innerHTML=header()+(page?`<main class="wrap inner">${view()}</main>`:home())+footer()+'<div id="notice" role="status" hidden></div><dialog id="dialog"></dialog>'
    if(stay)window.scrollTo(0,oldY)
-   if(page==='certificate'&&current&&p.done[id])qr()
+   if(page==='certificate'&&tracks[id]?.lessons)qr()
+   if(page==='verify'&&id)verify()
+   if(page==='member'&&id)member()
    
    if(volatile)show(T('Penyimpanan tidak tersedia. Progres hanya untuk sesi ini.','Storage unavailable. Progress lasts for this session.'))
  }
@@ -68,9 +77,9 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  <h1>${T('Belajar coding.','Learn to code.')}<br><em>${T('Naik level.','Level up.')}</em></h1>
  <p>${T('Dari baris kode pertama hingga proyek nyata. Pilih jalurmu, taklukkan lab, dan raih sertifikat di setiap langkah.','From your first line of code to real projects. Choose a path, solve hands-on labs and earn a certificate at every step.')}</p>
  <div class="row">${link(p.name?'dashboard':'onboarding',T(p.name?'Lanjut Belajar':'Mulai Belajar',p.name?'Continue':'Start Learning')+I('arrow'),'primary')}${btn('demo',I('play',17)+T('Coba Demo','Try Demo'),'glass')}</div>
- <div class="facts">${tags('map',T('8 jalur','8 paths'))}${tags('lab',T('24 lab','24 labs'))}${tags('badge',T('Sertifikat','Certificates'))}</div>
+ <div class="facts">${tags('map',T('8 karier','8 careers'))}${tags('lab',T('46 lab','46 labs'))}${tags('badge',T('Sertifikat','Certificates'))}</div>
  </div></div></section>
- <div class="wrap below"><div class="row spread"><div><small>${T('KURIKULUM','CURRICULUM')}</small><h2>${T('Pilih jalur belajarmu','Choose your path')}</h2></div>${link('paths',T('Lihat semua','View all')+I('arrow',18),'accent')}</div>
+ <div class="wrap below">${careerList(true)}<div class="row spread"><div><small>${T('KURIKULUM','CURRICULUM')}</small><h2>${T('Pilih jalur belajarmu','Choose your path')}</h2></div>${link('paths',T('Lihat semua','View all')+I('arrow',18),'accent')}</div>
  <div class="grid tracks">${cards([0,1,2,5])}</div>
  <section class="split feature"><div><small>LEARN. BUILD. EVOLVE.</small><h2>${T('Tulis, jalankan, pahami.','Write, run, understand.')}</h2><p>${T('Ubah nilai latihan, lalu lihat bagaimana fungsi menghitung XP. Eksperimen ini tidak mengubah progresmu.','Change the exercise count and see how the function computes XP. This demo leaves your progress untouched.')}</p>${link('playground',T('Buka Playground','Open Playground')+I('arrow'),'accent')}</div>
  <div class="panel editor"><small>● ● ●　 /　 demo.js</small><pre><code>function reward(n) {
@@ -78,7 +87,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
 }
 
 reward(<b id="num">3</b>)</code></pre><input aria-label="n" type="range" min="0" max="10" value="3" id="demoRange"><strong id="sum">60 XP</strong></div></section>
- <section class="split feature">${sample()}<div><small>AURORA TECHNOLOGY</small><h2>${T('Rayakan progresmu.','Celebrate your progress.')}</h2><p>${T('Selesaikan lab dan kuis untuk mendapatkan sertifikat belajar pribadi dari hemzstudio.','Complete a lab and quiz to earn a personal learning certificate from hemzstudio.')}</p>${link('certificates',T('Koleksi sertifikat','Certificates')+I('arrow'),'accent')}</div></section>
+ <section class="split feature">${sample()}<div><small>AURORA TECHNOLOGY</small><h2>${T('Rayakan progresmu.','Celebrate your progress.')}</h2><p>${T('Selesaikan semua modul dan lulus ujian akhir untuk memperoleh satu sertifikat kursus dari hemzstudio.','Complete all modules and the final exam to earn a course certificate from hemzstudio.')}</p>${link('certificates',T('Koleksi sertifikat','Certificates')+I('arrow'),'accent')}</div></section>
  ${about()}</div></main>`
 }
 function about(){
@@ -90,47 +99,20 @@ function about(){
 }
 function cards(indices){
  return indices.map(i=>{
-  const t=tracks[i],n=t.lessons.filter(l=>p.done[l.id]).length
-  return link('path/'+i,`<div class="row spread"><div class="stone">${I(t.icon,29)}</div>${I('up',19)}</div><h3>${t.name}</h3><p>${L(t.desc)}</p><div class="row spread"><span>0${i+1} / 08</span>${n?`${n}/3`:'3 '+T('materi','lessons')}</div><progress value="${n}" max="3"></progress>`,'panel card').replace('class="panel card"',`class="panel card" style="--a:${t.color}"`)
+  const t=tracks[i],n=t.lessons.filter(l=>p.completed[l.id]).length
+  return link('path/'+i,`<div class="row spread"><div class="stone">${I(t.icon,29)}</div>${I('up',19)}</div><h3>${t.name}</h3><p>${L(t.desc)}</p><div class="row spread"><span>${String(i+1).padStart(2,"0")} / ${tracks.length}</span>${n?`${n}/${t.lessons.length}`:t.lessons.length+' '+T('modul','modules')}</div><progress value="${n}" max="${t.lessons.length}"></progress>`,'panel card').replace('class="panel card"',`class="panel card" style="--a:${t.color}"`)
  }).join('')
-}
-function catalog(){
- const filters=[['all',T('Semua','All')],['dev','Development'],['cyber','Cybersecurity']]
- return title('01 — 08',T('Jalur belajar','Learning paths'),T('Pilih jalur bebas atau ikuti urutan yang disarankan. Tiap jalur berisi tiga materi pengantar.','Explore freely or follow the suggested sequence. Each track contains three introductory lessons.'))+
- `<div class="row filters">${filters.map(([k,label])=>btn('filter:'+k,label,k===filter?'primary':'soft')).join('')}</div><div class="grid tracks">${cards(tracks.map(t=>t.id).filter(i=>filter==='all'||(filter==='dev'?i<5:i>=5)))}</div>`
-}
-function roadmap(){
- const t=tracks[id];if(!t?.lessons)return missing()
- const first=t.lessons.find(l=>!p.done[l.id])||t.lessons[0]
- return link('paths',I('back')+T('Semua jalur','All paths'),'accent')+title('PATH / 0'+(+id+1),t.name,L(t.desc))+
- `<div class="split wide"><div>${t.lessons.map(l=>link('learn/'+l.id,`<b>${p.done[l.id]?I('check'):l.index+1}</b><div><h3>${L(l.title)}</h3><span>${l.tests?'JavaScript':T('Simulasi','Simulation')} · 100 XP</span></div>${I('right')}`,'panel step '+(p.done[l.id]?'passed':l===first?'next':''))).join('')}</div>
- <aside class="panel"><small>${T('PROYEK MANDIRI','INDEPENDENT PROJECT')}</small><p>${L(t.project)}</p>${link('projects/'+id,T('Catat proyek','Track project')+I('arrow'),'accent')}<hr>
- ${+id>=6?link('path/5',T('Prasyarat yang disarankan • Dasar keamanan','Recommended prerequisite • Security basics'),'accent'):T('Mulai dari materi pertama atau pilih topik yang kamu perlukan.','Start with the first lesson or select any topic.')}</aside></div>`
 }
 function choices(list,name){
  let n=(current.track+current.index+(name==='lab'?1:2))%list.length
  return list.map((_,i)=>{let k=(i+n)%list.length;return `<label class="answer"><input type="radio" name="${name}" value="${k}">${E(L(list[k]))}</label>`}).join('')
-}
-function learn(){
- const l=current
- if(!l)return missing()
- const t=tracks[l.track],done=p.done[id]
- let panes=[T('Materi','Lesson'),'Lab',T('Kuis','Quiz')]
- let main=''
- if(!stage)main=`<small>${T('KONSEP & KEGUNAAN','CONCEPT & USE CASE')}</small><h2>${L(l.title)}</h2><p>${E(L(l.concept))}</p><h3>${T('Contoh','Example')}</h3><pre>${E(l.example)}</pre><p><a class="accent" target="_blank" rel="noreferrer" href="${l.source}">${T('Baca referensi','Read the reference')} ${I('up',16)}</a></p><hr><h3>${T('Target lab','Lab objective')}</h3><p>${E(L(l.task))}</p>${btn('stage:1',T('Masuk lab','Start lab')+I('arrow'),'primary')}`
- else if(stage===1)main=`<small>${l.tests?'JAVASCRIPT':T('SIMULASI','SIMULATION')} / LAB 0${l.index+1}</small><h2>${L(l.title)}</h2><p>${E(L(l.task))}</p>${l.tests?`<textarea class="editor" aria-label="JavaScript" spellcheck="false" id="answer">${E(p.drafts[id]??l.options)}</textarea>`:`<pre>${E(l.example)}</pre>${choices(l.options,'lab')}`}<div class="row">${btn('test',I('play',16)+T('Periksa','Check'),'primary')}${btn('hint',I('spark',17)+T('Petunjuk','Hint'))}${l.tests?btn('reset',T('Ulang','Reset')):''}</div><div id="result" role="status"></div><div id="unlocked">${p.labs[id]?btn('stage:2',T('Buka kuis','Open quiz')+I('arrow'),'primary'):''}</div>`
- else main=`<small>QUIZ / 100 XP</small><h2>${L(l.question)}</h2>${choices(l.answers,'quiz')}${btn('grade',T('Kirim jawaban','Submit answer'),'primary')}<div id="result" role="status"></div>${done?link('certificate/'+id,I('badge')+T('Lihat sertifikat','View certificate'),'accent'):''}`
- return link('path/'+t.id,I('back')+t.name,'accent')+`<div class="row filters">${panes.map((label,i)=>btn('stage:'+i,(i+1)+'. '+label+(i===2&&!p.labs[id]?' '+I('lock',14):''),i===stage?'primary':'soft')).join('')}</div>
- <div class="split wide"><article class="panel prose">${main}</article><aside><section class="panel"><div class="row spread"><small>${T('CATATAN','NOTES')}</small>${btn('fav',I('star',20),p.favorites.includes(id)?'selected plain':'plain',T('Tandai','Bookmark'))}</div><textarea id="note" aria-label="Notes" placeholder="${T('Tulis catatan…','Write a note…')}">${E(p.notes[id])}</textarea><span>${T('Tersimpan otomatis','Autosaved')}</span></section>
- <section class="panel"><h3>${I('spark')} Journey AI</h3><p>${T('Petunjuk sesuai materi tersedia tanpa akun.','Lesson hints work without an account.')}</p>${btn('hint',T('Lihat petunjuk','Show hint'))}${user?`<form id="ai"><label>${T('Pertanyaan untuk Gemini (tanpa data pribadi)','Ask Gemini (omit personal data)')}<textarea name="question" required maxlength="800"></textarea></label><button class="soft">${T('Tanya AI','Ask AI')}</button></form><p id="reply"></p>`:''}</section>
- ${link('feedback/'+id,T('Laporkan kesalahan materi','Report a content issue'),'accent')}</aside></div>`
 }
 function playground(){
  let example=playMode==='py'?`def reward(n):\n    return n * 20\n\nprint(reward(3), 'XP')`:playMode==='js'?`const xp = [20, 30, 50];\nconst total = xp.reduce((a, b) => a + b, 0);\nconsole.log("DevJourney", total, "XP");`:`<style>\n  body { background:#15152c; color:white; font:18px system-ui; padding:24px }\n  h1 { color:#af98ff }\n</style>\n<h1>DevJourney</h1>\n<p>Learn. Build. Evolve.</p>`
  return title('SANDBOX','Playground',T('Uji JavaScript di konsol atau lihat pratinjau HTML dan CSS.','Try JavaScript in the console or preview HTML and CSS.'))+`<div class="row filters">${btn('mode:js','JavaScript',playMode==='js'?'primary':'soft')}${btn('mode:py','Python',playMode==='py'?'primary':'soft')}${btn('mode:html','HTML + CSS',playMode==='html'?'primary':'soft')}</div><div class="split"><div class="panel">${playMode==='py'?'<p>'+T('Gunakan print() untuk output. Versi file memuat Pyodide dari jsDelivr dan perlu internet.','Use print() for output. The file edition loads Pyodide from jsDelivr and needs internet.')+'</p>':''}<textarea id="play" class="editor tall" spellcheck="false" aria-label="Code">${E(p.drafts[playMode]??example)}</textarea><div class="row">${btn('run',I('play',16)+T('Jalankan','Run'),'primary')}${btn('resetPlay','Reset')}</div></div><section class="panel"><small>${playMode!=='html'?'CONSOLE':'PREVIEW'}</small><div id="output" role="status"><p>${T('Klik Jalankan untuk melihat hasil.','Press Run to see the result.')}</p></div></section></div>`
 }
 function login(){
- return `<div class="compact">${title('DEVJOURNEY',T('Selamat datang','Welcome'))}<div class="panel">${user?btn('logout',T('Keluar','Sign out')):cloud?`<form id="auth"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>${T('Kata sandi','Password')}<input type="password" name="password" minlength="8" required></label><div class="row"><button class="primary" value="signin">${T('Masuk','Sign in')}</button><button class="soft" value="signup">${T('Daftar','Sign up')}</button></div></form>${btn('google',T('Masuk dengan Google','Continue with Google'),'outline')}<hr>`:`<h3>${T('Profil lokal','Local profile')}</h3><p>${T('Belajar tanpa kata sandi. Data tersimpan di browser ini. Login Google dan email memerlukan konfigurasi Supabase.','Learn without a password. Data stays in this browser. Google and email require Supabase setup.')}</p>`}${!user?link(p.name?'dashboard':'onboarding',T('Lanjut di perangkat ini','Continue on this device')+I('arrow'),'primary'):''}</div></div>`
+ return `<div class="compact">${title('DEVJOURNEY',T('Selamat datang','Welcome'))}<div class="panel">${user?btn('logout',T('Keluar','Sign out')):cloud?`<form id="auth"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>${T('Kata sandi','Password')}<input type="password" name="password" minlength="8" required></label><div class="row"><button class="primary" value="signin">${T('Masuk','Sign in')}</button><button class="soft" value="signup">${T('Daftar','Sign up')}</button></div></form>${btn('github',T('Masuk dengan GitHub','Continue with GitHub'),'outline')}${btn('google',T('Masuk dengan Google','Continue with Google'),'outline')}<hr>`:`<h3>${T('Profil lokal','Local profile')}</h3><p>${T('Belajar tanpa kata sandi. Data tersimpan di browser ini. Login Google dan email memerlukan konfigurasi Supabase.','Learn without a password. Data stays in this browser. Google and email require Supabase setup.')}</p>`}${!user?link(p.name?'dashboard':'onboarding',T('Lanjut di perangkat ini','Continue on this device')+I('arrow'),'primary'):''}</div></div>`
 }
 function profile(){
  return `<div class="compact">${title(user?'CLOUD':'LOCAL',page==='settings'?T('Pengaturan','Settings'):T('Mulai perjalananmu','Start your journey'))}<section class="panel"><form id="profile"><label>${T('Nama pada sertifikat','Name on certificates')}<input name="name" maxlength="42" required pattern=".*\\S.*" value="${E(p.name)}" placeholder="Nama / Name"></label>
@@ -141,48 +123,30 @@ function profile(){
 }
 function dashboard(){
  if(!p.name)return profile()
- const s=stats(p),next=(p.last&&!p.done[p.last]&&find(p.last))||tracks[p.focus].lessons.find(l=>!p.done[l.id])||lessons.find(l=>!p.done[l.id])
- return `${title(user?'CLOUD':'LOCAL',T('Halo, ','Hello, ')+E(p.name)+'!')}<div class="grid stats">${[['bolt',s.xp,'XP'],['flame',s.streak,T('Hari beruntun','Day streak')],['gem',s.gems,'Gems'],['badge',s.count,T('Sertifikat','Certificates')]].map(([i,v,l])=>`<section class="panel">${I(i,24)}<h2>${v}</h2>${l}</section>`).join('')}</div>
- <div class="split"><div class="panel"><small>LEVEL ${s.level} / ${['Beginner','Explorer','Builder','Developer','Specialist','Expert','Master'][s.level-1]}</small><progress max="400" value="${s.xp%400}"></progress>${next?`<h2>${L(next.title)}</h2><p>${tracks[next.track].name}</p>${link('learn/'+next.id,T('Lanjut belajar','Continue')+I('arrow'),'primary')}`:`<h2>${T('Semua materi selesai','All lessons completed')}</h2>`}</div>
+ const s=stats(p),next=(p.last&&!p.completed[p.last]&&find(p.last))||tracks[p.focus].lessons.find(l=>!p.completed[l.id])||lessons.find(l=>!p.completed[l.id])
+ return `${title(user?'CLOUD':'LOCAL',T('Halo, ','Hello, ')+E(p.name)+'!')}<div class="grid stats">${[['bolt',s.xp,'XP'],['flame',s.streak,T('Hari beruntun','Day streak')],['gem',s.gems,'Gems'],['badge',tracks.filter(t=>credential(t)).length,T('Sertifikat','Certificates')]].map(([i,v,l])=>`<section class="panel">${I(i,24)}<h2>${v}</h2>${l}</section>`).join('')}</div>
+ <div class="split"><div class="panel"><small>LEVEL ${s.level} / ${['Beginner','Explorer','Builder','Developer','Specialist','Expert','Master'][Math.min(6,s.level-1)]}</small><progress max="400" value="${s.xp%400}"></progress>${next?`<h2>${L(next.title)}</h2><p>${tracks[next.track].name}</p>${link('learn/'+next.id,T('Lanjut belajar','Continue')+I('arrow'),'primary')}`:`<h2>${T('Semua materi selesai','All lessons completed')}</h2>`}</div>
  <div class="panel"><small>${T('MISI HARI INI','DAILY QUEST')}</small><h2>${s.daily} / ${p.target}</h2><p>${T('Materi selesai hari ini','Lessons completed today')}</p><progress max="${p.target}" value="${s.daily}"></progress><div class="row">${link('rewards',I('cup')+' Rewards','soft')}${link('settings',T('Pengaturan','Settings'),'soft')}</div></div></div>
- <div class="row filters">${user?.app_metadata?.role==='admin'?link('admin','Admin Studio','soft'):''}${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
- <section class="panel"><small>${T('AKTIVITAS 28 HARI','28-DAY ACTIVITY')}</small><div class="heat">${Array.from({length:28},(_,i)=>{let d=new Date;d.setDate(d.getDate()+i-27);return `<i title="${today(d)}" class="${p.days.includes(today(d))?'hit':''}"></i>`}).join('')}</div>${tracks.map(t=>`<div class="row spread"><span>${t.name}</span><progress max="3" value="${t.lessons.filter(l=>p.done[l.id]).length}"></progress></div>`).join('')}</section>`
+ <div class="row filters">${link('profile',I('user')+T('Profil','Profile'),'soft')}${link('careers',I('map')+T('Karier','Careers'),'soft')}${user?.app_metadata?.role==='admin'?link('admin','Admin Studio','soft'):''}${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
+ <section class="panel"><small>${T('AKTIVITAS 28 HARI','28-DAY ACTIVITY')}</small><div class="heat">${Array.from({length:28},(_,i)=>{let d=new Date;d.setDate(d.getDate()+i-27);return `<i title="${today(d)}" class="${p.days.includes(today(d))?'hit':''}"></i>`}).join('')}</div>${tracks.map(t=>`<div class="row spread"><span>${t.name}</span><progress max="${t.lessons.length}" value="${t.lessons.filter(l=>p.completed[l.id]).length}"></progress></div>`).join('')}</section>`
 }
 function rewards(){
  const s=stats(p)
  return title('LEVEL '+s.level,'Rewards',s.gems+' gems · '+T('10 gems per materi baru','10 gems per new lesson'))+
- `<div class="grid">${[['code','Hello World',s.count>=1],['flame','On Fire',s.streak>=7],['cup','Summit',s.count===24]].map(([i,t,v],j)=>`<div class="panel ${v?'won':''}">${I(v?i:'lock',32)}<h3>${t}</h3>${['1 '+T('materi','lesson'),'7 '+T('hari berturut','consecutive days'),'24 '+T('materi','lessons')][j]}</div>`).join('')}</div><h2>${T('Warna aksen','Accent colors')}</h2><div class="row">${['Aurora','Lagoon','Rose'].map((x,i)=>btn('skin:'+i,x+(p.skin===i?' ✓':!i||p.owned.includes(i)?'':' · 30 gems'),'soft')).join('')}</div>`
+ `<div class="grid">${[['code','Hello World',s.count>=1],['flame','On Fire',s.streak>=7],['cup','Summit',s.count>=lessons.length]].map(([i,t,v],j)=>`<div class="panel ${v?'won':''}">${I(v?i:'lock',32)}<h3>${t}</h3>${['1 '+T('materi','lesson'),'7 '+T('hari berturut','consecutive days'),lessons.length+' '+T('materi','lessons')][j]}</div>`).join('')}</div><h2>${T('Warna aksen','Accent colors')}</h2><div class="row">${['Aurora','Lagoon','Rose'].map((x,i)=>btn('skin:'+i,x+(p.skin===i?' ✓':!i||p.owned.includes(i)?'':' · 30 gems'),'soft')).join('')}</div>`
 }
 function notebook(){
  return title('DASHBOARD',T('Catatan & marka','Notes & bookmarks'))+(lessons.filter(l=>p.notes[l.id]||p.favorites.includes(l.id)).map(l=>link('learn/'+l.id,`<h3>${p.favorites.includes(l.id)?I('star'):''} ${L(l.title)}</h3><p>${E(p.notes[l.id])}</p>`,'panel note')).join('')||link('paths',T('Buka materi untuk menambahkan catatan','Open a lesson to add notes')+I('arrow'),'accent'))
 }
 function projects(){
- return title('PORTFOLIO',T('Proyek mandiri','Independent projects'),T('Simpan rancangan, hasil, dan tautan proyek.','Save your plans, findings and project links.'))+tracks.map(t=>`<details ${String(t.id)===id?'open':''}><summary>${t.name}${p.projects[t.id]?' •':''}</summary><p>${L(t.project)}</p><textarea aria-label="${t.name}" data-project="${t.id}">${E(p.projects[t.id])}</textarea></details>`).join('')
+ return title('PORTFOLIO',T('Proyek mandiri','Independent projects'),T('Simpan rancangan, hasil, dan tautan proyek.','Save your plans, findings and project links.'))+tracks.map(t=>`<details ${String(t.id)===id?'open':''}><summary>${t.name}${p.projects[t.id]?' •':''}</summary><p>${L(t.project)}</p><textarea aria-label="${t.name}" data-project="${t.id}">${E(p.projects[t.id])}</textarea><div class="row">${btn('readme:'+t.id,I('down')+' README.md')}${repoAnchor(p.repos[t.id])}<a class="soft" href="https://github.com/new" target="_blank" rel="noreferrer">GitHub ${I('up')}</a></div></details>`).join('')
 }
 function sample(c,l){
  return `<div class="cert"><div class="row spread"><b>Dev<span>Journey</span></b><svg width="9%" viewBox="0 0 54 30" stroke="white" stroke-width="4" fill="none"><path d="M3 2v26M3 15h17M20 2v26M51 4H35L29 10l19 10-5 6H27"/></svg></div>
  <div class="certTitle">Certificate of Completion</div>
  <div>This certificate is awarded to</div><strong>${c?E(c.who):T('Nama Kamu','Your Name')}</strong>
- <div>For completing the lesson and practical assessment</div><b>${l?E(L(l.title)):'Programming Fundamentals'}</b><hr><div class="row spread"><div>${c?E(c.key)+' · '+E(c.date):'PREVIEW'}<br>Issued by hemzstudio · Personal learning</div>${c&&makeQR?'<img id="qr" alt="QR" hidden>':''}</div></div>`
+ <div>For completing the course and its final assessment</div><b>${l?E(l.name):'Programming Fundamentals'}</b><hr><div class="row spread"><div>${c?E(c.key)+' · '+E(c.date):'PREVIEW'}<br>${c&&!c.public?T('Catatan lokal · Tidak terdaftar','Local record · Unregistered'):'Issued by hemzstudio · DevJourney'}</div>${c?.public&&makeQR?'<img id="qr" alt="QR" hidden>':''}</div></div>`
 }
-function certificates(){
- const list=lessons.filter(l=>p.done[l.id])
- return title('AURORA TECHNOLOGY',T('Sertifikat saya','My certificates'),T('Bukti belajar mandiri dari hemzstudio. Tidak terakreditasi.','Personal learning records from hemzstudio. No formal accreditation.'))+(!list.length?`<div class="split">${sample()}<div><h2>${T('Koleksimu masih kosong','Your collection is empty')}</h2><p>${T('Lulus lab dan kuis pertama untuk membuka sertifikat.','Pass a lab and quiz to unlock a certificate.')}</p>${link('paths',T('Pilih materi','Choose a lesson'),'primary')}</div></div>`:`<div class="grid">${list.map(l=>link('certificate/'+l.id,`${I('badge',32)}<h3>${L(l.title)}</h3>${E(p.done[l.id].date)} · ${T('Buka','Open')} →`,'panel')).join('')}</div>`)
-}
-function certificate(){
- if(!current||!p.done[id])return certificates()
- return `<div class="award">${sample(p.done[id],current)}<p>${T('Bukti belajar mandiri. Verifikasi hanya berlaku di profil penerbit.','Personal learning record. Verification only works in the issuing profile.')}</p><div class="row">${btn('print',I('down')+T('Cetak / simpan PDF','Print / Save PDF'),'primary')}${link('verify/'+p.done[id].key,T('Periksa ID','Check ID'),'soft')}${link('dashboard',T('Lanjut','Continue')+I('arrow'),'soft')}</div></div>`
-}
-async function qr(){
- const img=$('#qr')
- if(!img||!makeQR)return
- try{img.src=await makeQR(location.origin+'/verify/'+p.done[id].key);img.hidden=false}catch{img.hidden=true}
-}
-function verification(){
- const l=lessons.find(l=>p.done[l.id]?.key===id)
- return title('HEMZSTUDIO',l?T('ID ditemukan di profil ini','ID found in this profile'):T('ID tidak ditemukan di profil ini','ID absent from this profile'))+(l?link('certificate/'+l.id,L(l.title),'primary'):'')
-}
-
 function feedback(){
  return `<div class="compact">${title('HEMZSTUDIO',T('Kritik dan saran','Feedback'),cloud?T('Masukan dikirim ke pengelola DevJourney.','Feedback goes to the DevJourney team.'):T('Mode lokal menyimpan masukan di browser. Unduh salinan untuk dibagikan ke pengelola.','Local mode keeps feedback in this browser. Download a copy to share with the maintainer.'))}
  <form id="feedback" class="panel"><label>${T('Kategori','Category')}<select name="category">${['Content','Bug','UI/UX','Feature','Other'].map((x,i)=>`<option ${current?i===0?'selected':'':i===3?'selected':''} value="${x}">${[T('Koreksi materi','Content'), 'Bug','UI/UX',T('Usulan fitur','Feature'),T('Lainnya','Other')][i]}</option>`).join('')}</select></label>
@@ -201,6 +165,7 @@ function modal(html){
 }
 function input(e){
  const el=e.target
+ if(el.id==='simulate'){$('#live').textContent=simulation(+el.value);return}
  if(el.id==='demoRange'){$('#num').textContent=el.value;$('#sum').textContent=(el.value*20)+' XP';return}
  if(el.id==='note')p.notes[id]=el.value
  else if(el.id==='answer')p.drafts[id]=el.value
@@ -221,12 +186,13 @@ async function submit(e){
  const form=e.target,values=Object.fromEntries(new FormData(form)),button=e.submitter
  if(button)button.disabled=true
  try{
+  if(await handleForm(form,values))return
   if(form.id==='profile'){
    const focus=+values.focus
    if(!values.name.trim())return
    if(focus!==p.focus)p.last=''
    Object.assign(p,{name:values.name.trim(),focus,target:+values.target});save()
-   if(pending&&current&&finish(p,current.id)){save();pending='';go('certificate/'+current.id)}else{go(pending||'dashboard');pending=''}
+   if(pending){const back=pending;pending='';go(back)}else go('dashboard')
   }else if(form.id==='auth'){
    const signup=button?.value==='signup'
    const {data,error}=signup?await cloud.auth.signUp({...values,options:{emailRedirectTo:location.origin+'/login'}}):await cloud.auth.signInWithPassword(values)
@@ -260,6 +226,7 @@ async function click(e){
  const [op,arg]=target.dataset.do.split(':')
  const l=current
  try{
+ if(await processAction(op,arg,target))return
  switch(op){
  case 'menu':$('#drawer').hidden=!$('#drawer').hidden;break
  case 'lang':case 'theme':case 'motion':
@@ -274,8 +241,9 @@ async function click(e){
    $('#response').innerHTML=arg==='60'?T('Tepat! 20 × 3 menghasilkan 60.','Correct! 20 × 3 yields 60.')+'<br>'+link('learn/0-0',T('Mulai materi pertama','Try the first lesson')+I('arrow'),'accent'):T('Coba lagi. Tanda * berarti perkalian.','Try again. The * operator multiplies.');break
  case 'filter':filter=arg;render(true);break
  case 'stage':
-   if(arg==='2'&&!p.labs[id])return show(T('Lulus lab terlebih dahulu.','Pass the lab first.'))
-   stage=+arg;render();window.scrollTo(0,0);break
+   if(+arg>=1&&!p.checks[id])return show(T('Selesaikan cek pemahaman.','Complete the knowledge check first.'))
+   if(arg==='2'&&!p.proof[id])return show(T('Lulus lab terlebih dahulu.','Pass the lab first.'))
+   stage=p.stage[id]=+arg;save();render();window.scrollTo(0,0);break
  case 'hint':modal(`<small>DEVJOURNEY</small><h2>${T('Petunjuk','Hint')}</h2><p>${E(L(l.hint))}</p><pre>${E(l.example)}</pre>`);break
  case 'fav':
    p.favorites=p.favorites.includes(id)?p.favorites.filter(x=>x!==id):[...p.favorites,id]
@@ -298,22 +266,12 @@ async function click(e){
     result.textContent=ok?'':T('Belum tepat. ','Try again. ')+L(l.hint)
    }
    if(ok){
-    p.labs[id]=true;save()
+    p.labs[id]=true;p.proof[id]=l.tests?$('#answer').value:l.options[+$('input[name=lab]:checked').value];stamp();save()
     $('#unlocked').innerHTML=`<p class="good">${T('Lab lulus. Saatnya kuis.','Lab passed. Quiz unlocked.')}</p>`+btn('stage:2',T('Buka kuis','Open quiz')+I('arrow'),'primary')
    }
    break
  }
- case 'grade':{
-   if($('input[name=quiz]:checked')?.value!=='0'){
-     $('#result').textContent=T('Belum tepat. Tinjau contoh lalu coba lagi.','Review the example and retry.');return
-   }
-   if(!p.name){pending='learn/'+id;modal(`<h2>${T('Nama sertifikat','Certificate name')}</h2>${profile()}`);return}
-   if(finish(p,id)){
-     save()
-     modal(`<div class="win">${I('cup',68)}<h2>${T('Materi tuntas!','Lesson complete!')}</h2><p>+100 XP　 +10 gems</p>${link('certificate/'+id,T('Buka sertifikat','View certificate')+I('arrow'),'primary')}</div>`)
-   }else go('certificate/'+id)
-   break
- }
+ case 'grade':{gradeModule(l);break}
  case 'mode':playMode=arg;render(true);break
  case 'resetPlay':delete p.drafts[playMode];save();render(true);break
  case 'run':{
@@ -339,8 +297,8 @@ async function click(e){
     p.owned.push(+arg)
    }
    p.skin=+arg;save();render(true);break
- case 'google':{
-   const {error}=await cloud.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/login'}})
+ case 'github': case 'google':{
+   const {error}=await cloud.auth.signInWithOAuth({provider:op,scopes:op==='github'?'read:user user:email':undefined,options:{redirectTo:location.origin+'/login'}})
    if(error)throw error;break
  }
  case 'logout':save();await queue;await cloud.auth.signOut();location.assign('/');break
@@ -359,7 +317,256 @@ async function click(e){
  }catch(error){target.disabled=false;show(error.message)}
 }
 
- const views={paths:catalog,journey:catalog,path:roadmap,learn:learn,playground:playground,login:login,onboarding:profile,settings:profile,dashboard:dashboard,certificates:certificates,certificate:certificate,feedback:feedback,about:about,notebook:notebook,projects:projects,verify:verification,rewards:rewards,admin:admin}
+function careerList(inside=false){
+ return `<section class="careers"><small>CAREER ROADMAP / 08</small><h2>${T('Kamu ingin jadi apa?','Where do you want to go?')}</h2><p>${T('Pilih satu profesi untuk melihat urutan kursus. Progres yang sudah kamu capai berlaku di semua jalur.','Pick a role to see the recommended course sequence. Progress carries across paths.')}</p>
+ <div class="grid tracks">${careers.map(([slug,name,icon,list],i)=>link('career/'+slug,`<div class="row spread">${I(icon,26)}${I('up',18)}</div><h3>${name}</h3><span>${list.length} ${T('kursus','courses')} · ${list.reduce((s,n)=>s+tracks[n].lessons.length,0)} ${T('modul','modules')}</span>`,'panel job tone'+(i%4))).join('')}</div></section>`
+}
+function careerDetail(){
+ const item=careers.find(x=>x[0]===id)
+ if(!item)return missing()
+ const [,name,icon,list,project]=item
+ const complete=list.filter(i=>credential(tracks[i])).length
+ return link('careers',I('back')+' Career Roadmap','accent')+title('CAREER ROADMAP',name,T('Ikuti urutan ini jika baru mulai. Setiap kursus dapat dibuka secara mandiri.','New here? Start at the top. You can also open any course directly.'))+
+ `<div class="split wide"><div class="route">${list.map((i,k)=>{
+ const t=tracks[i]
+ return link('path/'+i,`<b>${credential(t)?I('check'):k+1}</b><div><h3>${t.name}</h3><span>${L(t.desc)}</span><small>${modules(t)}/${t.lessons.length} ${T('modul','modules')} · ±${t.lessons.length*25} ${T('menit','min')}</small></div>${I('right')}`,'panel step')}).join('')}</div>
+ <aside class="panel sticky">${I(icon,34)}<h3>${complete} / ${list.length} ${T('kursus','courses')}</h3><progress max="${list.length}" value="${complete}"></progress><hr><small>PORTFOLIO</small><p>${L(project)}</p>${link('projects/'+list.at(-1),T('Buka jurnal proyek','Open project journal')+I('arrow'),'accent')}</aside></div>`
+}
+function catalog(){
+ const groups=[['all',T('Semua','All')],['dev','Development'],['cyber',T('Sistem & keamanan','Systems & security')]]
+ const security=[5,6,7,8,9,12,13]
+ return title('DEVJOURNEY / 15',T('Katalog kursus','Course catalog'),T('Pelajari satu bidang dalam satu waktu. Setiap kursus memiliki ujian akhir dan satu sertifikat.','Focus on one subject at a time. Each course has one final exam and one certificate.'))+`<div class="row filters">${groups.map(([k,v])=>btn('filter:'+k,v,k===filter?'primary':'soft')).join('')}${link('careers','Career Roadmap '+I('arrow'),'accent')}</div><div class="grid tracks">${cards(tracks.map(t=>t.id).filter(i=>filter==='all'||security.includes(i)===(filter==='cyber')))}</div>`
+}
+function syllabus(t){
+ return `<div class="syllabus">${t.lessons.map((l,i)=>link('learn/'+l.id,`<b>${p.completed[l.id]?I('check',16):i+1}</b><span>${L(l.title)}</span>`,'step '+(current?.id===l.id?'next':'')+(p.completed[l.id]?' passed':''))).join('')}</div>`
+}
+function roadmap(){
+ const t=tracks[id]
+ if(!t?.lessons)return missing()
+ const total=t.lessons.length,count=modules(t)
+ return link('paths',I('back')+T('Katalog kursus','Catalog'),'accent')+title('COURSE / 2.0',t.name,L(t.desc))+
+ `<div class="split wide"><div class="panel"><small>${T('SILABUS','SYLLABUS')} · ${total} ${T('MODUL','MODULES')} · ±${25*total} MIN</small><p>${T('Setiap modul berisi pembahasan kasus, cek pemahaman, praktikum dan ujian modul. Ulangi bagian yang belum dikuasai tanpa batas.','Each module contains a case study, knowledge check, lab and module exam. Repeat as often as you need.')}</p>${syllabus(t)}<hr>${link('exam/'+id,I(count===total?'cup':'lock')+T('Ujian akhir','Final exam'),'soft')}</div>
+ <aside class="panel"><small>${T('PROGRES','PROGRESS')}</small><h2>${count} / ${total}</h2><progress value="${count}" max="${total}"></progress>${credential(t)?link('certificate/'+id,I('badge')+T('Sertifikat','Certificate'),'primary'):count===total?link('exam/'+id,T('Ikuti ujian','Take exam'),'primary'):link('learn/'+t.lessons.find(l=>!p.completed[l.id]).id,T('Lanjut belajar','Continue learning')+I('arrow'),'primary')}
+ <hr><small>${T('PROYEK MANDIRI','PERSONAL PROJECT')}</small><p>${L(t.project)}</p>${link('projects/'+id,T('Jurnal proyek','Project journal'),'accent')}</aside></div>`
+}
+function learn(){
+ const l=current
+ if(!l)return missing()
+ const t=tracks[l.track],w=l.work
+ const labels=[T('Pelajaran','Lesson'),'Lab',T('Ujian modul','Module exam')]
+ let body=`<small>${T('MODUL','MODULE')} ${l.index+1} / ${t.lessons.length}　 ·　 ${t.name}</small><h2>${E(L(l.title))}</h2>`
+ if(stage===0){
+  const parts=L(w.body).split('~')
+  body+=`<p class="lead">${E(parts.shift())}</p><div class="focus"><small>${T('TUJUAN PRAKTIK','PRACTICE GOAL')}</small><p>${E(L(l.task))}</p></div>
+  <h3>${T('Memahami konsep','Understand the concept')}</h3><p>${E(L(l.concept))}</p><p>${E(parts.shift())}</p>
+  <h3>${T('Contoh untuk ditelusuri','Worked example')}</h3><pre>${E(l.example)}</pre>
+  ${interactive(l)}
+  ${parts.map(x=>`<p>${E(x)}</p>`).join('')}
+  <form id="knowledge" class="focus"><small>KNOWLEDGE CHECK</small><p>${E(L(w.check.prompt))}</p><label>${T('Jawaban singkat','Short answer')}<input name="value" maxlength="80" required autocomplete="off" value="${E(p.checks[id]||'')}"></label><button class="soft">${T('Cek jawaban','Check answer')}</button><div id="explain" role="status">${p.checks[id]?T('Tuntas','Complete'):''}</div></form>
+  <details><summary>${T('Referensi dan versi','Source and version')}</summary><a class="accent" href="${l.source}" target="_blank" rel="noreferrer">${E(new URL(l.source).hostname)} ${I('up',16)}</a><p>v2.0 · 30 Dec 2026 · ${T('Ulasan pengajar independen masih diperlukan.','Independent educator review pending.')}</p></details>
+  <div id="afterCheck">${p.checks[id]?btn('stage:1',T('Masuk lab','Start lab')+I('arrow'),'primary'):''}</div>`
+ }else if(stage===1){
+  body+=`<small>${l.tests?'JAVASCRIPT':T('SIMULASI','SIMULATION')}</small><p>${E(L(l.task))}</p>${l.tests?`<textarea class="editor" aria-label="JavaScript" spellcheck="false" id="answer">${E(p.drafts[id]??l.options)}</textarea><p>${T('Untuk penilaian terverifikasi gunakan fungsi solve sederhana, operator dasar, Math.max atau for…of.','For verified grading use a simple solve function, basic operators, Math.max or for…of.')}</p>`:`<pre>${E(l.example)}</pre>${choices(l.options,'lab')}`}
+  <div class="row">${btn('test',I('play',16)+T('Periksa','Check'),'primary')}${btn('hint',T('Petunjuk','Hint'))}${l.tests?btn('reset','Reset'):''}</div><div id="result" role="status"></div><div id="unlocked">${p.proof[id]?btn('stage:2',T('Ujian modul','Module exam')+I('arrow'),'primary'):''}</div>`
+ }else{
+  body+=`<p>${E(L(l.question))}</p>${choices(l.answers,'quiz')}${btn('grade',T('Periksa jawaban','Check answer'),'primary')}<div id="result" role="status"></div>${p.completed[id]?nextStep(l):''}`
+ }
+ return link('path/'+l.track,I('back')+t.name,'accent')+`<div class="row filters">${labels.map((label,i)=>btn('stage:'+i,(i+1)+'. '+label,i===stage?'primary':'soft')).join('')}</div>
+ <div class="split wide"><article class="panel prose">${body}</article><aside><section class="panel"><small>${T('ISI KURSUS','COURSE OUTLINE')}</small>${syllabus(t)}${link('exam/'+t.id,T('Ujian akhir','Final exam')+' '+I('right'),'accent')}</section>
+ <section class="panel"><div class="row spread"><small>${T('CATATAN','NOTES')}</small>${btn('fav',I('star',20),p.favorites.includes(id)?'selected plain':'plain',T('Tandai','Bookmark'))}</div><textarea id="note" aria-label="Notes" placeholder="${T('Tulis catatan…','Write a note…')}">${E(p.notes[id])}</textarea><span>${T('Tersimpan otomatis','Autosaved')}</span></section>
+ <section class="panel"><h3>${I('spark')} Journey AI</h3>${btn('hint',T('Petunjuk mandiri','Study hint'))}${user?`<form id="ai"><label>${T('Tanya Gemini tanpa data pribadi','Ask Gemini without personal data')}<textarea name="question" required maxlength="800"></textarea></label><button class="soft">${T('Kirim','Send')}</button></form><p id="reply"></p>`:''}</section>
+ ${link('feedback/'+id,T('Laporkan kesalahan materi','Report an issue'),'accent')}</aside></div>`
+}
+function interactive(l){
+ const flows={'8-0':['Laptop','Gateway','Server'],'8-1':['09:00 · 300 s','09:03 · 120 s','09:05 · 0 s'],'8-2':['DNS','TCP','TLS','HTTP'],'6-1':['09:10 WIB','02:10 UTC','02:14 UTC'],'5-7':['14:00','14:05','14:12'],'14-0':['Working tree','Index','Commit'],'0-2':['0','+8','−3','+2','= 7'],'1-2':['app','produk','baru','page.tsx']}
+ const seq=flows[l.id]
+ if(l.id==='0-0'||l.id==='9-2'||l.id==='5-2'){
+ const [max,n,label]=l.id==='0-0'?[10,3,T('Jumlah barang','Item count')]:l.id==='9-2'?[20,12,T('Alert relevan dari 20','Relevant alerts out of 20')]:[120,72,T('Durasi pemulihan (menit)','Recovery time (minutes)')]
+ return `<div class="focus"><label>${label}<input type="range" id="simulate" min="0" max="${max}" value="${n}"></label><output id="live">${simulation(n)}</output></div>`
+ }
+ return seq?`<div class="flow">${seq.map(x=>`<b>${x}</b>`).join(I('arrow',15))}</div>`:''
+}
+function simulation(n){return id==='0-0'?`${n} × Rp4.000 = Rp${(n*4000).toLocaleString('id-ID')}`:id==='9-2'?`${n} / 20 = ${n*5}%`:`${n} − 60 = ${n-60} min`}
+function nextStep(l){
+ const t=tracks[l.track],next=t.lessons.find(x=>!p.completed[x.id])
+ return `<p>${next?link('learn/'+next.id,T('Lanjut','Continue')+' · '+L(next.title)+I('right'),'accent'):link('exam/'+t.id,T('Ujian akhir','Final exam')+I('arrow'),'primary')}</p>`
+}
+function gradeModule(l){
+ if(!p.proof[id]||!p.checks[id])return
+ if($('input[name=quiz]:checked')?.value!=='0'){
+  $('#result').textContent=T('Belum tepat. Baca lagi bagian ini. ','Review this part. ')+L(l.concept);return
+ }
+ const first=!p.done[id]
+ p.responses[id]=l.answers[0]
+ p.completed[id]=today()
+ finish(p,id);stamp();save()
+ modal(`<div class="win">${I('check',44)}<h2>${T('Modul tuntas','Module complete')}</h2><p>${first?'+100 XP · +10 gems':T('Progres diperbarui','Progress updated')}</p>${nextStep(l)}</div>`)
+}
+function exam(){
+ const t=tracks[id]
+ if(!t?.lessons)return missing()
+ const ready=modules(t)===t.lessons.length
+ return link('path/'+id,I('back')+t.name,'accent')+title('FINAL EXAM',t.name,T('Nilai kelulusan 80%. Setiap soal menguji satu modul. Kamu bisa mengulang ujian tanpa biaya.','Pass at 80%. Each question covers a different module. Retakes are free.'))+
+ (!ready?`<p>${T('Selesaikan semua modul dahulu.','Complete all modules first.')}</p>${syllabus(t)}`:
+ `<form id="final" class="panel prose">${t.lessons.map((l,i)=>`<label>${i+1}. ${E(L(l.work.exam.prompt))}<input autocomplete="off" name="${l.id}" maxlength="90" required></label>`).join('')}
+ <label>${T('Nama di sertifikat','Certificate name')}<input name="name" required maxlength="42" value="${E(p.name)}"></label>
+ <button class="primary">${T('Nilai ujian','Grade exam')}</button><div id="review" role="status"></div></form>`)
+}
+function certificates(){
+ const list=tracks.filter(credential)
+ return title('AURORA TECHNOLOGY',T('Sertifikat kursus','Course certificates'),T('Satu sertifikat untuk setiap kursus yang lulus. Catatan lokal bersifat pribadi.','One certificate for each passed course. Local records are private.'))+
+ `<div class="row filters">${link('verify',I('shield')+T('Verifikasi ID','Verify ID'),'soft')}</div>`+
+ (list.length?`<div class="grid">${list.map(t=>link('certificate/'+t.id,`${I('badge',32)}<h3>${t.name}</h3>${E(credential(t).date)}`,'panel')).join('')}</div>`:`<div class="split">${sample()}<div><h2>${T('Mulai dari satu kursus','Start with one course')}</h2>${link('paths',T('Pilih kursus','Choose course'),'primary')}</div></div>`)
+}
+function certificate(){
+ const t=tracks[id]
+ if(!t?.lessons||!credential(t))return certificates()
+ const c=credential(t),url=location.origin+'/verify/'+encodeURIComponent(c.key)
+ if(c.revoked)return title('HEMZSTUDIO',T('Sertifikat dicabut','Revoked credential'))
+ return `<div class="award">${sample(c,t)}<p>${T('Bukti penyelesaian kursus internal hemzstudio. Tidak terakreditasi.','Internal completion record issued by hemzstudio. Not accredited.')}</p>
+ <div class="row">${btn('print',I('down')+T('Cetak / PDF','Print / PDF'),'primary')}${c.public?link('verify/'+c.key,T('Verifikasi','Verify'),'soft')+`<a class="soft" target="_blank" rel="noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}">LinkedIn ${I('up',16)}</a>`:link('dashboard',T('Dasbor','Dashboard'),'soft')}</div>
+ ${!c.public?`<p>${T('Versi lokal tidak memiliki QR publik. Penerbitan publik memerlukan akun, validasi server dan situs HTTPS yang dapat dijangkau.','Local records have no public QR. Publication requires an account, server validation and reachable HTTPS hosting.')}</p>${user?`<form class="panel" id="issue"><label><input type="checkbox" name="allow" required> ${T('Saya setuju nama, kursus, ID dan tanggal dapat dibaca siapa pun yang memiliki tautan. Nilai tetap privat.','I agree that my name, course, ID and date will be visible to anyone with the link. Scores remain private.')}</label><button class="primary">${T('Validasi dan terbitkan','Validate and issue')}</button></form>`:''}`:''}</div>`
+}
+async function qr(){
+ const img=$('#qr')
+ if(!img||!makeQR)return
+ try{img.src=await makeQR(location.origin+'/verify/'+encodeURIComponent(credential(tracks[id]).key));await img.decode();img.hidden=false}catch{show(T('QR gagal dimuat. Gunakan ID.','QR unavailable. Use ID.'))}
+}
+function verification(){
+ return title('HEMZSTUDIO / DEVJOURNEY',T('Verifikasi sertifikat','Certificate verification'))+
+ `<form class="panel compact" id="lookup"><label>Credential ID<input required maxlength="48" name="key" value="${E(id)}" placeholder="DJ-…"></label><button class="primary">${T('Periksa','Verify')}</button><div id="validity" role="status"></div></form>`
+}
+async function verify(){
+ const box=$('#validity')
+ if(local){box.textContent=T('Verifikasi hanya di situs penerbit.','Use the issuer website.');return}
+ box.textContent=T('Memeriksa…','Checking…')
+ try{
+  const r=await fetch('/api/awards?id='+encodeURIComponent(id),{cache:'no-store'})
+  if(r.status===404){box.textContent=T('ID tidak ditemukan.','ID not found.');return}
+  if(r.status===410){box.textContent=T('Sertifikat dicabut.','Certificate revoked.');return}
+  if(!r.ok)throw Error()
+  const c=await r.json()
+  box.innerHTML=`<hr><h2 class="good">${I('shield',29)} ${T('Terverifikasi','Verified')}</h2><h3>${E(c.who)}</h3><p>${E(c.title)}</p><small>${E(c.key)} · ${E(c.date)}</small><p>${c.modules}/${c.modules} ${T('modul selesai · Ujian akhir lulus','modules completed · Passed final exam')}</p><p>${T('Bukti belajar mandiri, tanpa akreditasi industri.','Self-study credential without industry accreditation.')}</p>`
+ }catch{box.textContent=T('Registri tidak tersedia. Status belum dapat dipastikan.','Registry unavailable. Status unknown.')}
+}
+async function loadRegistry(){
+ if(!user)return
+ try{
+  const r=await fetch('/api/awards',{headers:await authenticated(),cache:'no-store'})
+  if(r.ok)registry=(await r.json()).map(c=>({...c,public:true}))
+ }catch{registry=[]}
+}
+async function handleForm(form,v){
+ if(form.id==='knowledge'){
+  let correct=match(v.value,current.work.check.key)
+  if(correct){
+   p.checks[id]=v.value;stamp();save()
+   $('#afterCheck').innerHTML=btn('stage:1',T('Masuk lab','Start lab')+I('arrow'),'primary')
+  }
+  $('#explain').textContent=correct?T('Tepat. Lanjutkan ke lab.','Correct. Continue to the lab.'):T('Belum tepat. Periksa satuan, urutan kejadian atau istilah pada contoh.','Check the units, sequence or term in the example.')
+  return true
+ }
+ if(form.id==='final'){
+  const t=tracks[id]
+  if(!v.name.trim()||modules(t)!==t.lessons.length)return true
+  const valid=t.lessons.map(l=>match(v[l.id],l.work.exam.key)),score=Math.floor(100*valid.filter(Boolean).length/valid.length)
+  p.attempts[id]={date:today(),score}
+  if(score>=80&&!p.awards[id]){
+    p.awards[id]={public:false,key:'LOCAL-'+crypto.randomUUID().slice(0,8).toUpperCase(),date:today(),who:v.name.trim(),answers:v,score}
+    if(!p.name)p.name=v.name.trim()
+    stamp()
+  }
+  save()
+  $('#review').innerHTML=`<h2>${score}% · ${score>=80?T('Lulus','Passed'):T('Coba lagi','Try again')}</h2>`+t.lessons.map((l,i)=>`<p>${valid[i]?I('check'):I('book')} ${link('learn/'+l.id,E(L(l.title)),'accent')}<br>${E(L(l.work.why))}</p>`).join('')+(score>=80?link('certificate/'+id,T('Buka sertifikat','View certificate'),'primary'):'')
+  $('#review').scrollIntoView({block:'start'})
+  return true
+ }
+ if(form.id==='issue'&&user&&v.allow){
+   const t=tracks[id],a=p.awards[id],course=t.id
+   const records=t.lessons.map(l=>({check:p.checks[l.id],lab:p.proof[l.id],quiz:p.responses[l.id],exam:a.answers[l.id]}))
+   const res=await fetch('/api/awards',{method:'POST',headers:{...await authenticated(),'Content-Type':'application/json'},body:JSON.stringify({course,records,name:a.who,consent:true})})
+   if(!res.ok)show(res.status===422?T('Bukti belum lolos. Periksa kembali lab dan jawaban.','Check your labs and answers.'):T('Penerbitan belum tersedia. Periksa konfigurasi server dan HTTPS.','Issuance unavailable. Check HTTPS and server settings.'))
+   else{await loadRegistry();render(true)}
+   return true
+ }
+ if(form.id==='lookup'){go('verify/'+encodeURIComponent(v.key.trim().toUpperCase()));return true}
+ if(form.id==='repo'){
+  if(!/^[a-z\d-]{1,39}\/[a-z\d_.-]{1,100}$/i.test(v.repo)||v.repo.includes('..'))return true
+  p.repos[v.course]=v.repo;save();render(true);return true
+ }
+ return false
+}
+function calendar(entries,green=false){
+ const end=new Date(),start=new Date()
+ start.setDate(end.getDate()-364)
+ const days=[]
+ for(let d=new Date(start);d<=end;d.setDate(d.getDate()+1)){
+   const key=today(d),n=Number(entries[key])||0
+   days.push(`<i class="h${Math.max(0,Math.min(4,Math.ceil(n)))}" title="${key} · ${n}"></i>`)
+ }
+ return `<div class="calendar ${green?'git':''}"><div style="--offset:${(start.getDay()+6)%7+1}">${days.join('')}</div></div><div class="row spread"><small>${today(start)}</small><span>${T('Sedikit','Less')} ░ ▒ ▓ ${T('Banyak','More')}</span><small>${today(end)}</small></div>`
+}
+function learner(){
+ const daily={}
+ for(const d of p.days)daily[d]=1
+ for(const d of Object.values(p.done))daily[d.date]=(daily[d.date]||0)+1
+ return title('DEVJOURNEY',E(p.name||T('Pengguna lokal','Local learner')))+`<div class="row">${link('dashboard',T('Dasbor','Dashboard'),'soft')}${link('settings',T('Pengaturan','Settings'),'soft')}${user?btn('shareProfile',p.shared?T('Jadikan privat','Make private'):T('Publikasikan profil','Publish profile')):''}${p.shared&&user?link('member/'+user.id,T('Lihat publik','Public view'),'accent'):''}</div>
+ <section class="panel activity"><h3>${T('Aktivitas belajar','Study activity')}</h3><p>${T('Satu poin per hari aktif ditambah modul baru yang selesai.','One point per active day plus newly finished modules.')}</p>${calendar(daily)}</section>
+ <section class="panel activity"><h3>GitHub ${p.github?' · @'+E(p.github.login):''}</h3>${p.github?calendar(p.github.days,true)+`<p>${T('Sinkronisasi terakhir','Last sync')} · ${E(p.github.date)}</p><div class="row">${p.github.repos.map(repo=>repoAnchor(repo)).join('')}</div>`:`<p>${T('Hubungkan akun untuk melihat kontribusi GitHub. Kalender hanya muncul setelah data berhasil dimuat.','Connect to show your GitHub contributions. The calendar appears after a successful sync.')}</p>`}
+ <div class="row">${cloud?user?btn('sync',T('Sinkronkan','Sync'))+btn('connect',T('Hubungkan GitHub','Connect GitHub')):link('login',T('Masuk dengan GitHub','Sign in with GitHub'),'soft'):T('OAuth tersedia pada server dengan Supabase.','OAuth requires a Supabase server.')}</div></section>
+ <section class="panel activity"><h3>${T('Proyek pilihan','Pinned projects')}</h3><div class="row">${Object.values(p.repos).map(repoAnchor).join('')}</div><p>${T('Hubungkan repository milikmu. Buat commit di GitHub setelah meninjau perubahan.','Link a repository you control. Commit on GitHub after reviewing your changes.')}</p>
+ <form id="repo"><select name="course" aria-label="Course">${tracks.map(t=>`<option value="${t.id}">${t.name}</option>`).join('')}</select><input name="repo" required placeholder="owner/repository" aria-label="Repository"><button class="soft">${T('Sematkan','Pin')}</button></form>
+ ${link('projects',T('Jurnal & README','Journal & README'),'accent')}</section>`
+}
+function repoAnchor(repo){
+ return typeof repo==='string'&&/^[a-z\d-]{1,39}\/[a-z\d_.-]{1,100}$/i.test(repo)&&!repo.includes('..')?`<a class="soft" href="https://github.com/${repo}" target="_blank" rel="noreferrer">${I('branch',15)}${E(repo)}</a>`:''
+}
+async function syncGitHub(){
+ const {data}=await cloud.auth.getSession()
+ const token=data.session?.provider_token
+ if(!token||data.session?.user?.app_metadata?.provider!=='github')return false
+ const res=await fetch('https://api.github.com/graphql',{method:'POST',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({query:`query { viewer { login contributionsCollection { contributionCalendar { weeks { contributionDays { date contributionCount } } } } repositories(first:6,privacy:PUBLIC,ownerAffiliations:[OWNER],orderBy:{field:UPDATED_AT,direction:DESC}){ nodes{nameWithOwner} } } }`})})
+ const v=(await res.json())?.data?.viewer
+ if(!res.ok||!v?.contributionsCollection?.contributionCalendar)return false
+ const days={}
+ for(const w of v.contributionsCollection.contributionCalendar.weeks)for(const d of w.contributionDays)days[d.date]=d.contributionCount
+ p.github={login:v.login,repos:v.repositories.nodes.map(x=>x.nameWithOwner),date:today(),days}
+ save();return true
+}
+function publicProfile(){return `<section id="member" class="panel">…</section>`}
+async function member(){
+ const el=$('#member')
+ if(!cloud||!/^[\da-f-]{36}$/i.test(id)){el.textContent=T('Profil tidak tersedia','Profile unavailable');return}
+ const {data}=await cloud.from('public_profiles').select('name,repos').eq('id',id).maybeSingle()
+ el.innerHTML=data?`<h1>${E(data.name)}</h1><div class="row">${data.repos.map(repoAnchor).join('')}</div>`:T('Profil privat atau tidak tersedia','Private or unavailable')
+}
+async function processAction(op,arg,target){
+ if(op==='shareProfile'&&user){
+  if(!p.shared&&!confirm(T('Publikasikan nama dan tautan proyek yang disematkan?','Make name and pinned repository links public?')))return true
+  const table=cloud.from('public_profiles')
+  const {error}=await(p.shared?table.delete().eq('id',user.id):table.upsert({id:user.id,name:p.name,repos:Object.values(p.repos)}))
+  if(error)throw error
+  p.shared=!p.shared;save();render(true);return true
+ }
+ if(op==='sync'){
+  if(await syncGitHub())render(true)
+  else show(T('Masuk ulang dengan GitHub untuk menyegarkan izin.','Sign in again using GitHub to refresh access.'))
+  return true
+ }
+ if(op==='connect'){
+  const {error}=await cloud.auth.linkIdentity({provider:'github',options:{scopes:'read:user user:email',redirectTo:location.origin+'/login'}})
+  if(error)throw error
+  return true
+ }
+ if(op==='readme'){
+  const t=tracks[arg],anchor=document.createElement('a')
+  const text='# '+t.name+'\n\n'+L(t.project)+'\n\n'+(p.projects[arg]||'')+'\n'
+  anchor.href=URL.createObjectURL(new Blob([text],{type:'text/markdown'}))
+  anchor.download='README.md';anchor.click();setTimeout(()=>URL.revokeObjectURL(anchor.href),2000);return true
+ }
+ return false
+}
+ const views={careers:careerList,career:careerDetail,profile:learner,member:publicProfile,exam:exam,paths:catalog,journey:catalog,path:roadmap,learn:learn,playground:playground,login:login,onboarding:profile,settings:profile,dashboard:dashboard,certificates:certificates,certificate:certificate,feedback:feedback,about:about,notebook:notebook,projects:projects,verify:verification,rewards:rewards,admin:admin}
  const events=new AbortController(),options={signal:events.signal}
  root.addEventListener('click',click,options)
  root.addEventListener('submit',submit,options)
@@ -379,14 +586,19 @@ async function click(e){
       key=user.id;p={...blank(),...read(key,{})}
       const res=await cloud.from('journeys').select('state').eq('id',key).maybeSingle()
       if(res.data)p={...blank(),...res.data.state}
-      if(res.error){user=null;key='guest';p={...blank(),...read(key,{})};volatile=true}
+      if(res.error){cloudError=true;volatile=true}
     }
    }catch{volatile=true}
   }
   if(closed)return
+  if(user){
+   await loadRegistry()
+   if(location.pathname==='/login')await syncGitHub().catch(()=>false)
+  }
   if(user&&(location.pathname==='/login'||location.pathname==='/register'))return go(p.name?'dashboard':'onboarding')
   navigate()
  }
  boot()
  return ()=>{closed=true;events.abort();clearTimeout(toastTimer)}
 }
+

@@ -3,14 +3,14 @@ import assert from 'node:assert/strict'
 import fs from 'node:fs'
 import vm from 'node:vm'
 const context = vm.createContext({window:{},crypto:globalThis.crypto})
-for (const name of ['courses','engine','art','app']) {
+for (const name of ['courses','academy','workshops','engine','art','app']) {
   vm.runInContext(fs.readFileSync(new URL('../public/'+name+'.js',import.meta.url),'utf8'),context)
 }
 const {tracks,engine,art}=context.window
 const lessons=tracks.flatMap(t=>t.lessons)
 test('curriculum integrity',()=>{
- assert.equal(tracks.length,8)
- assert.equal(new Set(lessons.map(x=>x.id)).size,24)
+ assert.equal(tracks.length,15)
+ assert.equal(new Set(lessons.map(x=>x.id)).size,46)
  for(const l of lessons){
   assert.ok(l.source.startsWith('https://'))
   assert.ok(l.concept.includes('|')&&l.hint.includes('|'))
@@ -28,10 +28,10 @@ test('require lab and award once',()=>{
   assert.equal(engine.finish(p,id),false)
  }
  const s=engine.stats(p)
- assert.equal(s.xp,2400)
- assert.equal(s.gems,240)
+ assert.equal(s.xp,4600)
+ assert.equal(s.gems,460)
  assert.equal(s.streak,1)
- assert.equal(s.daily,24)
+ assert.equal(s.daily,46)
 })
 test('programming labs contain executable cases',()=>{
  const solutions={'0-0':n=>n*20,'0-1':n=>n>=80,'0-2':ns=>ns.reduce((x,y)=>x+y,0),'4-2':n=>Math.max(0,n)}
@@ -40,3 +40,37 @@ test('programming labs contain executable cases',()=>{
  }
 })
 test('escape saved text',()=>assert.equal(engine.escape('<br>'),'&lt;br&gt;'))
+
+import {assess} from '../lib/grading.mjs'
+test('all server rubrics accept model answers and require complete records',()=>{
+ const code={
+ '0-0':'function solve(n){return n*20}',
+ '0-1':'function solve(n){return n>=80}',
+ '0-2':'function solve(items){ let total=0; for(const x of items){total+=x} return total }',
+ '4-2':'function solve(stock){return Math.max(stock,0)}'
+ }
+ for(const t of tracks){
+  const records=t.lessons.map(l=>({check:l.work.check.key,lab:code[l.id]||l.options[0],quiz:l.answers[0],exam:l.work.exam.key}))
+  assert.equal(assess(t,records)?.score,100,t.name)
+  assert.equal(assess(t,records.slice(1)),null)
+  for(const k of ['check','lab','quiz']){
+   const edited=structuredClone(records)
+   edited[0][k]=''
+   assert.equal(assess(t,edited),null)
+  }
+  for(const r of records)r.exam=''
+  assert.equal(assess(t,records),null)
+ }
+})
+test('all module references and workshop sections are present',()=>{
+ for(const l of lessons){
+   assert.ok(new URL(l.source).protocol==='https:')
+   assert.ok(l.work.body.split('|').every(s=>s.split('~').length>=3))
+   assert.ok(l.work.check.prompt.includes('|')&&l.work.exam.prompt.includes('|'))
+ }
+ for(const path of context.window.careers){
+   assert.equal(new Set(path[3]).size,path[3].length)
+   assert.ok(path[3].every(i=>tracks[i]))
+ }
+})
+

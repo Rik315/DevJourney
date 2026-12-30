@@ -159,3 +159,4 @@ lesson('Pelaporan bertanggung jawab|Responsible reporting','https://cheatsheetse
 'Kanal pertama untuk detail sensitif?|First channel for sensitive details?', ['Kanal privat resmi|Official private channel','Forum publik|Public forum','Komentar umum|Public comment'])]}
 ].map((t,i)=>({...t,id:i,lessons:t.lessons.map((l,j)=>({...l,id:i+'-'+j,track:i,index:j}))}))
 })()
+

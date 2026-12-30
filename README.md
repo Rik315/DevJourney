@@ -72,3 +72,4 @@ Hentikan server dev sebelum pengujian browser. Playwright akan menjalankan serve
 - `public/engine.js` mengelola skor dan runtime browser. `public/app.js` menangani navigasi, profil dan interaksi.
 - `public/art.js` menggambar pemandangan dan ikon. `public/journey.css` berisi tema, responsivitas, gerakan dan format cetak.
 - `supabase/` dan `tests/` memuat skema database dan pengujian.
+

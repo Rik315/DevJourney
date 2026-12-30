@@ -8,3 +8,4 @@ export const metadata = {
 export default function RootLayout({ children }: {children: ReactNode}) {
   return <html lang="id"><head><link rel="stylesheet" href="/journey.css" /></head><body>{children}</body></html>
 }
+
