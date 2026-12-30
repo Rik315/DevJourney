@@ -9,7 +9,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
  const T=(id,en)=>pref.lang==='id'?id:en??String(id).split('|')[1]??id
  const L=x=>T(...x.split('|'))
  let key='guest',p={...blank(),...read(key,{})},queue=Promise.resolve(),closed=false
- let route='',page='',id='',current,toastTimer,scene='',filter='all',pending='',busy=false,playMode='js',stage=0,quizChecked=false
+ let route='',page='',id='',current,toastTimer,scene='',filter='all',pending='',playMode='js',stage=0
  const $=s=>root.querySelector(s)
  const show=(msg)=>{const el=$('#notice');if(!el)return;el.textContent=msg;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.hidden=true,4200)}
  const save=()=>{
@@ -32,7 +32,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
    route=(local?location.hash.slice(1):location.pathname).replace(/^\/|\/$/g,'')
    ;[page,id]=route.split('/')
    current=find(id)
-   stage=0;quizChecked=false;filter='all'
+   stage=0;filter='all';pending=''
    if(page==='learn'&&current){p.last=id;p.focus=current.track;save()}
    render();window.scrollTo(0,0)
  }
@@ -50,7 +50,7 @@ window.mountJourney = function mountJourney(root,cloud,makeQR){
    document.documentElement.lang=pref.lang
    document.documentElement.className=(pref.light?'light ':'')+(pref.quiet?'quiet ':'')+'skin'+p.skin
    const oldY=scrollY
-   let view=views[page]||missing
+   let view=Object.hasOwn(views,page)?views[page]:missing
    root.innerHTML=header()+(page?`<main class="wrap inner">${view()}</main>`:home())+footer()+'<div id="notice" role="status" hidden></div><dialog id="dialog"></dialog>'
    if(stay)window.scrollTo(0,oldY)
    if(page==='certificate'&&current&&p.done[id])qr()
@@ -126,8 +126,8 @@ function learn(){
  ${link('feedback/'+id,T('Laporkan kesalahan materi','Report a content issue'),'accent')}</aside></div>`
 }
 function playground(){
- let example=playMode==='js'?`const xp = [20, 30, 50];\nconst total = xp.reduce((a, b) => a + b, 0);\nconsole.log("DevJourney", total, "XP");`:`<style>\n  body { background:#15152c; color:white; font:18px system-ui; padding:24px }\n  h1 { color:#af98ff }\n</style>\n<h1>DevJourney</h1>\n<p>Learn. Build. Evolve.</p>`
- return title('SANDBOX','Playground',T('Uji JavaScript di konsol atau lihat pratinjau HTML dan CSS.','Try JavaScript in the console or preview HTML and CSS.'))+`<div class="row filters">${btn('mode:js','JavaScript',playMode==='js'?'primary':'soft')}${btn('mode:html','HTML + CSS',playMode==='html'?'primary':'soft')}</div><div class="split"><div class="panel"><textarea id="play" class="editor tall" spellcheck="false" aria-label="Code">${E(p.drafts[playMode]??example)}</textarea><div class="row">${btn('run',I('play',16)+T('Jalankan','Run'),'primary')}${btn('resetPlay','Reset')}</div></div><section class="panel"><small>${playMode==='js'?'CONSOLE':'PREVIEW'}</small><div id="output" role="status"><p>${T('Klik Jalankan untuk melihat hasil.','Press Run to see the result.')}</p></div></section></div>`
+ let example=playMode==='py'?`def reward(n):\n    return n * 20\n\nprint(reward(3), 'XP')`:playMode==='js'?`const xp = [20, 30, 50];\nconst total = xp.reduce((a, b) => a + b, 0);\nconsole.log("DevJourney", total, "XP");`:`<style>\n  body { background:#15152c; color:white; font:18px system-ui; padding:24px }\n  h1 { color:#af98ff }\n</style>\n<h1>DevJourney</h1>\n<p>Learn. Build. Evolve.</p>`
+ return title('SANDBOX','Playground',T('Uji JavaScript di konsol atau lihat pratinjau HTML dan CSS.','Try JavaScript in the console or preview HTML and CSS.'))+`<div class="row filters">${btn('mode:js','JavaScript',playMode==='js'?'primary':'soft')}${btn('mode:py','Python',playMode==='py'?'primary':'soft')}${btn('mode:html','HTML + CSS',playMode==='html'?'primary':'soft')}</div><div class="split"><div class="panel">${playMode==='py'?'<p>'+T('Python memakai Pyodide dari jsDelivr. Unduhan pertama perlu internet. Gunakan print() untuk output.','Python loads Pyodide from jsDelivr. The first download needs internet. Use print() for output.')+'</p>':''}<textarea id="play" class="editor tall" spellcheck="false" aria-label="Code">${E(p.drafts[playMode]??example)}</textarea><div class="row">${btn('run',I('play',16)+T('Jalankan','Run'),'primary')}${btn('resetPlay','Reset')}</div></div><section class="panel"><small>${playMode!=='html'?'CONSOLE':'PREVIEW'}</small><div id="output" role="status"><p>${T('Klik Jalankan untuk melihat hasil.','Press Run to see the result.')}</p></div></section></div>`
 }
 function login(){
  return `<div class="compact">${title('DEVJOURNEY',T('Selamat datang','Welcome'))}<div class="panel">${user?btn('logout',T('Keluar','Sign out')):cloud?`<form id="auth"><label>Email<input type="email" name="email" autocomplete="email" required></label><label>${T('Kata sandi','Password')}<input type="password" name="password" minlength="8" required></label><div class="row"><button class="primary" value="signin">${T('Masuk','Sign in')}</button><button class="soft" value="signup">${T('Daftar','Sign up')}</button></div></form>${btn('google',T('Masuk dengan Google','Continue with Google'),'outline')}<hr>`:`<h3>${T('Profil lokal','Local profile')}</h3><p>${T('Belajar tanpa kata sandi. Data tersimpan di browser ini. Login Google dan email memerlukan konfigurasi Supabase.','Learn without a password. Data stays in this browser. Google and email require Supabase setup.')}</p>`}${!user?link(p.name?'dashboard':'onboarding',T('Lanjut di perangkat ini','Continue on this device')+I('arrow'),'primary'):''}</div></div>`
@@ -145,7 +145,7 @@ function dashboard(){
  return `${title(user?'CLOUD':'LOCAL',T('Halo, ','Hello, ')+E(p.name)+'!')}<div class="grid stats">${[['bolt',s.xp,'XP'],['flame',s.streak,T('Hari beruntun','Day streak')],['gem',s.gems,'Gems'],['badge',s.count,T('Sertifikat','Certificates')]].map(([i,v,l])=>`<section class="panel">${I(i,24)}<h2>${v}</h2>${l}</section>`).join('')}</div>
  <div class="split"><div class="panel"><small>LEVEL ${s.level} / ${['Beginner','Explorer','Builder','Developer','Specialist','Expert','Master'][s.level-1]}</small><progress max="400" value="${s.xp%400}"></progress>${next?`<h2>${L(next.title)}</h2><p>${tracks[next.track].name}</p>${link('learn/'+next.id,T('Lanjut belajar','Continue')+I('arrow'),'primary')}`:`<h2>${T('Semua materi selesai','All lessons completed')}</h2>`}</div>
  <div class="panel"><small>${T('MISI HARI INI','DAILY QUEST')}</small><h2>${s.daily} / ${p.target}</h2><p>${T('Materi selesai hari ini','Lessons completed today')}</p><progress max="${p.target}" value="${s.daily}"></progress><div class="row">${link('rewards',I('cup')+' Rewards','soft')}${link('settings',T('Pengaturan','Settings'),'soft')}</div></div></div>
- <div class="row filters">${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
+ <div class="row filters">${user?.app_metadata?.role==='admin'?link('admin','Admin Studio','soft'):''}${link('paths',I('map')+T('Jalur belajar','Paths'),'soft')}${link('notebook',I('book')+T('Catatan','Notes'),'soft')}${link('projects',I('branch')+T('Proyek','Projects'),'soft')}${link('certificates',I('badge')+T('Sertifikat','Certificates'),'soft')}</div>
  <section class="panel"><small>${T('AKTIVITAS 28 HARI','28-DAY ACTIVITY')}</small><div class="heat">${Array.from({length:28},(_,i)=>{let d=new Date;d.setDate(d.getDate()+i-27);return `<i title="${today(d)}" class="${p.days.includes(today(d))?'hit':''}"></i>`}).join('')}</div>${tracks.map(t=>`<div class="row spread"><span>${t.name}</span><progress max="3" value="${t.lessons.filter(l=>p.done[l.id]).length}"></progress></div>`).join('')}</section>`
 }
 function rewards(){
@@ -267,7 +267,7 @@ async function click(e){
    else if(op==='theme')pref.light=!pref.light
    else pref.quiet=!pref.quiet
    write('ui',pref);render(true);break
- case 'close':$('#dialog').close();break
+ case 'close':pending='';$('#dialog').close();break
  case 'demo':
    modal(`<small>DEVJOURNEY / DEMO</small><h2>${T('Coba satu tantangan','Try a challenge')}</h2><pre>const xp = 20;\nconsole.log(xp * 3);</pre><p>${T('Apa yang muncul di konsol?','What appears in the console?')}</p><div class="row">${[23,60,203].map(n=>btn('try:'+n,n)).join('')}</div><p id="response" role="status"></p>`);break
  case 'try':
@@ -325,7 +325,7 @@ async function click(e){
     out.replaceChildren(frame)
    }else{
     target.disabled=true;out.textContent='…'
-    const {error,output}=await engine.run(code)
+    const {error,output}=await engine.run(code,null,playMode==='py')
     out.textContent=error||output.join('\n')||T('Selesai tanpa output.','Done without output.');target.disabled=false
    }
    break

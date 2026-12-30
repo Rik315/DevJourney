@@ -18,18 +18,18 @@ window.engine = (function engine(){
  }
  const escape=(str='')=>String(str).replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]))
  // User JavaScript runs in a disposable worker within an opaque-origin iframe.
- function isolated(){
+ function isolated(python){
   onmessage=e=>{
    if(e.source!==parent)return
-   const worker=new Worker(URL.createObjectURL(new Blob([e.data],{type:'text/javascript'})))
+   const worker=new Worker(URL.createObjectURL(new Blob([e.data],{type:'text/javascript'})),{type:python?'module':'classic'})
    let replied=false
    function end(data){if(replied)return;replied=true;worker.terminate();parent.postMessage(data,'*')}
    worker.onmessage=m=>end(m.data)
    worker.onerror=m=>end({error:m.message||'Syntax error'})
-   setTimeout(()=>end({error:'Timeout (2s)'}),2000)
+   setTimeout(()=>end({error:'Timeout'}),python?45000:2000)
   }
  }
- function run(code,tests){
+ function run(code,tests,python=false){
   return new Promise(resolve=>{
    const frame=document.createElement('iframe')
    frame.hidden=true
@@ -40,14 +40,22 @@ window.engine = (function engine(){
     frame.remove()
     resolve(data)
    }
-   const timer=setTimeout(()=>stop({error:'Runtime unavailable'}),5000)
+   const timer=setTimeout(()=>stop({error:'Runtime unavailable'}),python?47000:5000)
    function listen(e){
     if(e.source!==frame.contentWindow)return
     const m=e.data
     if(typeof m?.error==='string')return stop({error:m.error.slice(0,300)})
     if(Array.isArray(m?.output))stop({output:m.output.slice(0,80).map(x=>String(x).slice(0,900))})
    }
-   const program=`const log=[];
+   const cdn='https://cdn.jsdelivr.net/pyodide/v314.0.8/full/'
+   const program=python?`import {loadPyodide} from "${cdn}pyodide.mjs"
+const output=[]
+function write(s){if(output.length<80)output.push(String(s).slice(0,900))}
+try{
+ const py=await loadPyodide({indexURL:"${cdn}",stdout:write,stderr:write})
+ await py.runPythonAsync(${JSON.stringify(code)})
+ postMessage({output})
+}catch(e){postMessage({error:String(e).slice(-300)})}`:`const log=[];
 console.log=(...a)=>{if(log.length<80)log.push(a.map(x=>typeof x==='object'?JSON.stringify(x):String(x)).join(' ').slice(0,900))};
 try{
 ${code}
@@ -55,7 +63,7 @@ ${tests?'postMessage({output:'+JSON.stringify(tests.map(t=>t[0]))+'.map(x=>JSON.
 }catch(e){postMessage({error:String(e)})}`
    window.addEventListener('message',listen)
    frame.onload=()=>frame.contentWindow.postMessage(program,'*')
-   frame.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob:; worker-src blob:; connect-src 'none'"><script>(${isolated.toString()})()<\/script>`
+   frame.srcdoc=`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' blob: ${python?cdn+" 'unsafe-eval'":''}; worker-src blob:; connect-src ${python?cdn:"'none'"}"><script>(${isolated.toString()})(${python})<\/script>`
    document.body.appendChild(frame)
   })
  }
